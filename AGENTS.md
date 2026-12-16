@@ -20,7 +20,8 @@ Design goals, in order: **fast** (static, no framework, < 700 KB first view),
 build.py                 builds src/ → _site/   (python3 build.py [--serve])
 src/site.json            settings: languages, nav, photos+layout, form_endpoint, map, property facts
 src/i18n/<lang>.json     ALL visible text. es.json is the reference; others mirror its keys exactly
-src/pages/<id>.html      one Jinja template per page. index.html = home. New file = new page
+src/pages/<id>.html      one Jinja template per page. index.html = home, huespedes = guest area,
+                         privacidad = privacy/cookies/legal. New file = new page
 src/templates/base.html  shared <head>, header (nav, language tabs), footer
 src/styles.css           all CSS (inlined into each page at build time)
 src/app.js               lightbox, availability calendar, request form (no dependencies)
@@ -82,6 +83,11 @@ The GitHub integration used by agents cannot re-run workflows or change Pages se
 - **Add a page** (e.g. guest guide, house rules) → skill `new-page`.
 - **Guest area** (private contacts, WiFi, users/passwords) → skill `guest-area`, ADR 0007, `docs/guest-data.md`.
 - **Connect the form / calendar** → `apps-script/README.md`, then set `form_endpoint` in `src/site.json`.
+- **Minimum stay** → `site.json › min_days` (form + calendar) and `MIN_DAYS` in `apps-script/Code.gs`; the
+  text "mínimo 11 días" in `prices.rows` mentions it too. Keep all three in sync. Don't explain *why* on the site.
+- **Privacy / cookies** → page `privacidad`, strings `legal` and `cookie`. The site only uses technical storage
+  (consent choice, language after "accept", guest key in sessionStorage). Adding any tracker, embed or
+  third-party request needs an update of that page and an ADR.
 - **Change the look** → `src/styles.css`. Tokens are CSS variables at the top (`--blue`, `--ink`, `--tint`, `--sea`). Look: white + light aqua bands, deep Mediterranean blue, rounded photos, line icons (SVG sprite in base.html, `icon("name")`).
 
 ## Open questions (update when answered)

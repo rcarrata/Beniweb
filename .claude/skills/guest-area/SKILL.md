@@ -25,7 +25,8 @@ Ask the owners for it if you don't have it. Pass passwords through environment v
 ## Users and passwords
 
 - List: `python3 tools/guest_vault.py users`
-- Suggest a password: `python3 tools/guest_vault.py genpass` (≥ 12 characters required; prefer 4+ words).
+- Suggest a password: `python3 tools/guest_vault.py genpass` → English words in CamelCase + 2 digits, no dashes
+  (owners' preference: international, easy to type). Guest: 3 words; admin: 4 words. ≥ 12 characters enforced.
 - Add: `GUEST_VAULT_PASSWORD=<admin pw> GUEST_VAULT_NEW_PASSWORD=<new pw> python3 tools/guest_vault.py add-user ana --as admin`
 - Change a password: same with `passwd <user>`.
 - Remove: `python3 tools/guest_vault.py remove-user <user>`. Old copies of the vault stay readable with

@@ -4,14 +4,14 @@
   "iter": 600000,
   "users": {
     "admin": {
-      "salt": "V8Gw1wXCb8XgltMCIaoHQw==",
-      "iv": "M2P+DxU0F7H+Jis5",
-      "key": "GGWlGouAzg3amD1btRqtQAHIY8YamBxTPYHQGyoAFFfVzg/Uypt+3e03gxbaUWgf"
+      "salt": "HWFg8XL+/clt3csMHICm/Q==",
+      "iv": "Fe1yRFzTkJFNMNVa",
+      "key": "XbfwAWvSWFYpDlFVn5xSJC495dcZiGF/r2uyh6D70yzB1C42lLYH7Jh3e4WFC/qA"
     },
     "invitado": {
-      "salt": "oWB4mDAwj84h0ynNeqzCXA==",
-      "iv": "x9A6W7xDzaYIPeGU",
-      "key": "DOX6MgkdC8h+dyuUwvbh7Z3Psfht2RYLMARr78JRfwCNosYwcSyYXLOQF3WL/Aho"
+      "salt": "RAK17hB5dgpHo4k+O8xFow==",
+      "iv": "Ci3LjiVcxFUxc+ay",
+      "key": "7hlHPAfi2GoXoYV8Uz/zdaE4FvHXBFpBXz0x4i2exm5OEqA/nqomf4C9RXlGx3zC"
     }
   },
   "iv": "ggpw0lkTokNrIF64",

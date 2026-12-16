@@ -10,6 +10,7 @@
     "va"
   ],
   "default_language": "es",
+  "min_days": 11,
   "form_endpoint": "",
   "registration": "ESFCNT0000120200001000000000000000000000007",
   "map": {

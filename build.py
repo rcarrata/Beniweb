@@ -137,7 +137,7 @@ def build(src: Path = SRC, out: Path = OUT) -> dict:
                 a += ' fetchpriority="high"' if eager else ' loading="lazy"'
                 return Markup(f"<img {a}>")
 
-            js = {"endpoint": site["form_endpoint"], "t": {"lang": t["lang"], **t["book"]}, "g": t["guest"]}
+            js = {"endpoint": site["form_endpoint"], "min": site["min_days"], "t": {"lang": t["lang"], **t["book"]}, "g": t["guest"], "c": {"saved": t["cookie"]["saved"]}}
             page_css = Markup(css.replace("url(../fonts/", f"url({root}fonts/"))
             html = tpl.render(
                 t=t, p=t["pages"][page["id"]], page=page, site=site, langs=langs,

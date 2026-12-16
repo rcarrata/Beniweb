@@ -11,6 +11,10 @@
     "huespedes": {
       "title": "Zona de huéspedes · Miraplaya",
       "description": "Acceso privado para huéspedes de Miraplaya: contactos y datos útiles para tu estancia."
+    },
+    "privacidad": {
+      "title": "Privacidad, cookies y aviso legal · Miraplaya",
+      "description": "Cómo tratamos tus datos en la web del piso en Apartamentos Miraplaya, Benicàssim."
     }
   },
   "skip": "Saltar al contenido",
@@ -230,7 +234,7 @@
         "Octubre – junio",
         "700 €",
         "al mes",
-        "Estancias de temporada a partir de 3 meses."
+        "Estancias de temporada, mínimo 11 días."
       ],
       [
         "Julio, agosto y septiembre",
@@ -273,7 +277,7 @@
     "f_to": "Salida",
     "f_type": "Tipo de estancia",
     "f_types": [
-      "Temporada (3 meses o más)",
+      "Temporada (octubre – junio)",
       "Quincena de verano",
       "Mes de verano",
       "Otra"
@@ -288,12 +292,15 @@
     "ok_body": "Gracias. Te responderemos lo antes posible. Te hemos mandado una copia a tu correo.",
     "err_body": "No se ha podido enviar. Prueba de nuevo en un momento o escríbenos directamente.",
     "err_dates": "La salida tiene que ser posterior a la llegada.",
-    "err_busy": "Esas fechas incluyen días ocupados. Puedes enviarla igualmente y lo miramos."
+    "err_min": "La estancia mínima es de {n} días.",
+    "err_busy": "Esas fechas incluyen días ocupados. Puedes enviarla igualmente y lo miramos.",
+    "f_privacy": "Política de privacidad"
   },
   "footer": {
     "reg": "Nº de registro de alquiler de temporada",
     "contact": "Contacto",
-    "made": "Benicàssim, Castelló"
+    "made": "Benicàssim, Castelló",
+    "privacy": "Privacidad y cookies"
   },
   "guest": {
     "eyebrow": "Acceso privado",
@@ -317,5 +324,48 @@
     "notes": "Durante tu estancia",
     "copy": "Copiar",
     "copied": "Copiado"
+  },
+  "cookie": {
+    "text": "Usamos solo almacenamiento técnico para recordar tu idioma y para la zona de huéspedes. Sin publicidad ni analítica.",
+    "accept": "Aceptar",
+    "reject": "Rechazar",
+    "more": "Más información",
+    "change": "Cambiar mis preferencias de cookies",
+    "saved": "Preferencias guardadas."
+  },
+  "legal": {
+    "eyebrow": "Información legal",
+    "title": "Privacidad y cookies",
+    "updated": "Última actualización: 16 de diciembre de 2026",
+    "sections": [
+      [
+        "Quiénes somos",
+        "Esta web informa sobre el alquiler de temporada de un piso en Apartamentos Miraplaya (Benicàssim), propiedad de Roberto y Raquel, que son los responsables del tratamiento de tus datos. Puedes contactar con nosotros con el formulario de solicitud o respondiendo a cualquiera de nuestros correos."
+      ],
+      [
+        "Qué datos tratamos",
+        "Solo los que nos envías con el formulario: nombre, correo electrónico, teléfono (opcional), fechas, número de personas, tipo de estancia y tu mensaje."
+      ],
+      [
+        "Para qué y con qué base",
+        "Para responder a tu solicitud y, si llegamos a un acuerdo, preparar la estancia y el contrato. La base legal es tu consentimiento y la aplicación de medidas precontractuales a petición tuya (art. 6.1.a y 6.1.b del RGPD)."
+      ],
+      [
+        "Quién más interviene",
+        "Recibimos las solicitudes en nuestro correo de Gmail mediante Google Apps Script; Google actúa como encargado del tratamiento y puede tratar datos fuera de la UE con las garantías del Marco de Privacidad de Datos UE-EE. UU. La web está alojada en GitHub Pages (GitHub, Inc.), que registra direcciones IP por seguridad. No vendemos ni cedemos tus datos a nadie."
+      ],
+      [
+        "Cuánto tiempo los guardamos",
+        "Mientras gestionamos tu solicitud y como máximo un año después. Si firmamos un contrato, durante los plazos que marca la ley."
+      ],
+      [
+        "Tus derechos",
+        "Puedes pedir acceso, rectificación, supresión, oposición, limitación o portabilidad de tus datos, y retirar tu consentimiento cuando quieras, escribiéndonos por correo. Si crees que no lo hemos hecho bien, puedes reclamar ante la Agencia Española de Protección de Datos (www.aepd.es)."
+      ],
+      [
+        "Cookies y almacenamiento",
+        "No usamos cookies de analítica ni de publicidad. Si aceptas, guardamos en tu navegador el idioma que eliges (localStorage). Tu elección sobre este aviso también se guarda ahí. Al entrar en la zona de huéspedes se guarda una clave temporal que se borra al cerrar la pestaña (sessionStorage); es imprescindible para ese servicio. El mapa de OpenStreetMap solo se carga si pulsas su botón, y entonces OpenStreetMap recibe tu dirección IP según su propia política. Las fuentes y las fotos se sirven desde esta misma web."
+      ]
+    ]
   }
 }

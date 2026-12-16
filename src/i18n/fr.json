@@ -11,6 +11,10 @@
     "huespedes": {
       "title": "Espace hôtes · Miraplaya",
       "description": "Accès privé pour les hôtes de Miraplaya : contacts et informations utiles pour votre séjour."
+    },
+    "privacidad": {
+      "title": "Confidentialité, cookies et mentions légales · Miraplaya",
+      "description": "Comment nous traitons vos données sur le site de l'appartement à la Résidence Miraplaya, Benicàssim."
     }
   },
   "skip": "Aller au contenu",
@@ -230,7 +234,7 @@
         "Octobre – juin",
         "700 €",
         "par mois",
-        "Location saisonnière à partir de 3 mois."
+        "Location saisonnière, minimum 11 jours."
       ],
       [
         "Juillet, août et septembre",
@@ -273,7 +277,7 @@
     "f_to": "Départ",
     "f_type": "Type de séjour",
     "f_types": [
-      "Saisonnier (3 mois ou plus)",
+      "Saisonnier (octobre – juin)",
       "Quinzaine d'été",
       "Mois d'été",
       "Autre"
@@ -288,12 +292,15 @@
     "ok_body": "Merci. Nous vous répondrons dès que possible. Une copie vous a été envoyée par e-mail.",
     "err_body": "L'envoi a échoué. Réessayez dans un instant ou écrivez-nous directement.",
     "err_dates": "Le départ doit être après l'arrivée.",
-    "err_busy": "Ces dates comprennent des jours occupés. Vous pouvez l'envoyer quand même, nous regarderons."
+    "err_min": "Le séjour minimum est de {n} jours.",
+    "err_busy": "Ces dates comprennent des jours occupés. Vous pouvez l'envoyer quand même, nous regarderons.",
+    "f_privacy": "Politique de confidentialité"
   },
   "footer": {
     "reg": "N° d'enregistrement de location saisonnière",
     "contact": "Contact",
-    "made": "Benicàssim, Castelló, Espagne"
+    "made": "Benicàssim, Castelló, Espagne",
+    "privacy": "Confidentialité et cookies"
   },
   "guest": {
     "eyebrow": "Accès privé",
@@ -317,5 +324,48 @@
     "notes": "Pendant votre séjour",
     "copy": "Copier",
     "copied": "Copié"
+  },
+  "cookie": {
+    "text": "Nous utilisons uniquement un stockage technique pour retenir votre langue et pour l'espace invités. Ni publicité ni statistiques.",
+    "accept": "Accepter",
+    "reject": "Refuser",
+    "more": "En savoir plus",
+    "change": "Modifier mes préférences de cookies",
+    "saved": "Préférences enregistrées."
+  },
+  "legal": {
+    "eyebrow": "Informations légales",
+    "title": "Confidentialité et cookies",
+    "updated": "Dernière mise à jour : 16 décembre 2026",
+    "sections": [
+      [
+        "Qui sommes-nous",
+        "Ce site présente la location saisonnière d'un appartement de la Résidence Miraplaya (Benicàssim), propriété de Roberto et Raquel, responsables du traitement de vos données. Vous pouvez nous contacter via le formulaire de demande ou en répondant à l'un de nos e-mails."
+      ],
+      [
+        "Données traitées",
+        "Uniquement celles que vous nous envoyez via le formulaire : nom, e-mail, téléphone (facultatif), dates, nombre de personnes, type de séjour et votre message."
+      ],
+      [
+        "Finalité et base légale",
+        "Répondre à votre demande et, si nous trouvons un accord, préparer le séjour et le contrat. La base légale est votre consentement et les mesures précontractuelles prises à votre demande (art. 6.1.a et 6.1.b du RGPD)."
+      ],
+      [
+        "Autres intervenants",
+        "Les demandes arrivent dans notre boîte Gmail via Google Apps Script ; Google agit en tant que sous-traitant et peut traiter des données hors de l'UE dans le cadre du Data Privacy Framework UE-États-Unis. Le site est hébergé sur GitHub Pages (GitHub, Inc.), qui enregistre les adresses IP par sécurité. Nous ne vendons ni ne cédons jamais vos données."
+      ],
+      [
+        "Durée de conservation",
+        "Le temps de traiter votre demande et un an au maximum ensuite. En cas de contrat, pendant les délais prévus par la loi."
+      ],
+      [
+        "Vos droits",
+        "Vous pouvez demander l'accès, la rectification, l'effacement, l'opposition, la limitation ou la portabilité de vos données, et retirer votre consentement à tout moment, en nous écrivant par e-mail. Vous pouvez aussi saisir l'autorité espagnole de protection des données (www.aepd.es)."
+      ],
+      [
+        "Cookies et stockage",
+        "Aucun cookie de statistiques ni de publicité. Si vous acceptez, la langue choisie est enregistrée dans votre navigateur (localStorage), ainsi que votre choix sur cet avis. La connexion à l'espace invités enregistre une clé temporaire supprimée à la fermeture de l'onglet (sessionStorage) ; elle est indispensable à ce service. La carte OpenStreetMap ne se charge que si vous cliquez sur son bouton ; OpenStreetMap reçoit alors votre adresse IP selon sa propre politique. Les polices et les photos sont servies par ce site."
+      ]
+    ]
   }
 }

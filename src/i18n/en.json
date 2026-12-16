@@ -11,6 +11,10 @@
     "huespedes": {
       "title": "Guest area · Miraplaya",
       "description": "Private access for Miraplaya guests: contacts and useful details for your stay."
+    },
+    "privacidad": {
+      "title": "Privacy, cookies and legal notice · Miraplaya",
+      "description": "How we handle your data on the website of the flat at Apartamentos Miraplaya, Benicàssim."
     }
   },
   "skip": "Skip to content",
@@ -230,7 +234,7 @@
         "October – June",
         "€700",
         "per month",
-        "Seasonal stays of 3 months or more."
+        "Seasonal stays, minimum 11 days."
       ],
       [
         "July, August and September",
@@ -273,7 +277,7 @@
     "f_to": "Departure",
     "f_type": "Type of stay",
     "f_types": [
-      "Seasonal (3 months or more)",
+      "Seasonal (October – June)",
       "Summer fortnight",
       "Summer month",
       "Other"
@@ -288,12 +292,15 @@
     "ok_body": "Thank you. We will answer you as soon as possible. A copy has been sent to your email.",
     "err_body": "It could not be sent. Please try again in a moment or write to us directly.",
     "err_dates": "Departure must be after arrival.",
-    "err_busy": "Those dates include taken days. You can still send it and we will look into it."
+    "err_min": "The minimum stay is {n} days.",
+    "err_busy": "Those dates include taken days. You can still send it and we will look into it.",
+    "f_privacy": "Privacy policy"
   },
   "footer": {
     "reg": "Seasonal rental registration no.",
     "contact": "Contact",
-    "made": "Benicàssim, Castelló, Spain"
+    "made": "Benicàssim, Castelló, Spain",
+    "privacy": "Privacy and cookies"
   },
   "guest": {
     "eyebrow": "Private access",
@@ -317,5 +324,48 @@
     "notes": "During your stay",
     "copy": "Copy",
     "copied": "Copied"
+  },
+  "cookie": {
+    "text": "We only use technical storage to remember your language and for the guest area. No ads, no analytics.",
+    "accept": "Accept",
+    "reject": "Reject",
+    "more": "More information",
+    "change": "Change my cookie preferences",
+    "saved": "Preferences saved."
+  },
+  "legal": {
+    "eyebrow": "Legal information",
+    "title": "Privacy and cookies",
+    "updated": "Last updated: 16 December 2026",
+    "sections": [
+      [
+        "Who we are",
+        "This website presents the seasonal rental of a flat at Apartamentos Miraplaya (Benicàssim), owned by Roberto and Raquel, who are the controllers of your data. You can contact us through the request form or by replying to any of our emails."
+      ],
+      [
+        "What data we process",
+        "Only what you send us with the form: name, email, phone (optional), dates, number of guests, type of stay and your message."
+      ],
+      [
+        "Why and on what basis",
+        "To answer your request and, if we reach an agreement, to prepare your stay and the contract. The legal basis is your consent and steps taken at your request before a contract (Art. 6.1.a and 6.1.b GDPR)."
+      ],
+      [
+        "Who else is involved",
+        "Requests reach our Gmail inbox through Google Apps Script; Google acts as our processor and may process data outside the EU under the EU-US Data Privacy Framework. The website is hosted on GitHub Pages (GitHub, Inc.), which logs IP addresses for security. We never sell or share your data."
+      ],
+      [
+        "How long we keep it",
+        "While we handle your request and for one year at most afterwards. If we sign a contract, for the periods required by law."
+      ],
+      [
+        "Your rights",
+        "You can ask for access, rectification, erasure, objection, restriction or portability of your data, and withdraw your consent at any time, by emailing us. If you think we got it wrong, you can complain to the Spanish Data Protection Agency (www.aepd.es)."
+      ],
+      [
+        "Cookies and storage",
+        "We use no analytics or advertising cookies. If you accept, your chosen language is saved in your browser (localStorage), along with your choice on this notice. Signing in to the guest area stores a temporary key that is deleted when you close the tab (sessionStorage); that service needs it. The OpenStreetMap map only loads if you press its button, and OpenStreetMap then receives your IP address under its own policy. Fonts and photos are served from this website."
+      ]
+    ]
   }
 }

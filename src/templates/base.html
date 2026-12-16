@@ -80,10 +80,21 @@
     <p class="foot-label">{{ t.footer.reg }}</p>
     <p class="reg">{{ site.registration }}</p>
   </div>
+  <div class="foot-links">
+    <a href="{{ home }}privacidad/">{{ t.footer.privacy }}</a>
+  </div>
   <div class="langs">
     {% for l in langs %}<a href="{{ root }}{{ l.path }}/{{ page.url_path }}" hreflang="{{ l.lang }}" lang="{{ l.lang }}"{% if l.lang == t.lang %} aria-current="page"{% endif %} data-lang="{{ l.path }}">{{ l.label }}</a>{% endfor %}
   </div>
 </footer>
+
+<div class="cookie" role="region" aria-label="{{ t.footer.privacy }}" hidden>
+  <p>{{ t.cookie.text }} <a href="{{ home }}privacidad/">{{ t.cookie.more }}</a></p>
+  <div class="cookie-btns">
+    <button type="button" class="btn btn-ghost btn-sm cookie-no">{{ t.cookie.reject }}</button>
+    <button type="button" class="btn btn-sm cookie-yes">{{ t.cookie.accept }}</button>
+  </div>
+</div>
 
 <script>window.SITE={{ js_config }};</script>
 <script src="{{ root }}app.js" defer></script>

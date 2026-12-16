@@ -22,9 +22,32 @@
     watch.forEach(el => io.observe(el));
   }
 
-  /* remember chosen language */
+  /* cookie / storage notice. Only technical storage exists; the language is remembered only after "accept". */
+  const store = {
+    get: k => { try { return localStorage.getItem(k); } catch (e) { return null; } },
+    put: (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} },
+    drop: k => { try { localStorage.removeItem(k); } catch (e) {} },
+  };
+  const notice = $(".cookie");
+  const choose = yes => {
+    store.put("consent", yes ? "yes" : "no");
+    if (!yes) store.drop("lang");
+    if (notice) notice.hidden = true;
+    const st = $(".cookie-status"); if (st) st.textContent = SITE.c.saved;
+  };
+  if (notice) {
+    if (!store.get("consent")) notice.hidden = false;
+    $(".cookie-yes", notice).onclick = () => choose(true);
+    $(".cookie-no", notice).onclick = () => choose(false);
+  }
+  $(".cookie-change")?.addEventListener("click", () => {
+    store.drop("consent");
+    if (notice) { notice.hidden = false; $(".cookie-yes", notice).focus(); }
+  });
+
+  /* remember chosen language (only with consent) */
   $$("[data-lang]").forEach(a => a.addEventListener("click", () => {
-    try { localStorage.setItem("lang", a.dataset.lang); } catch (e) {}
+    if (store.get("consent") === "yes") store.put("lang", a.dataset.lang);
   }));
 
   /* lightbox */
@@ -141,10 +164,12 @@
       const o = (a.getFullYear() - today.getFullYear()) * 12 + a.getMonth() - today.getMonth();
       offset = Math.min(Math.max(0, o), MAX - 2);
     }
-    if (pickA) inTo.min = pickA;
+    if (pickA) inTo.min = plusMin(pickA);
     checkRange(); render();
   }));
 
+  const days = (a, b) => Math.round((parse(b) - parse(a)) / 864e5);
+  const plusMin = a => { const d = parse(a); d.setDate(d.getDate() + S.min); return iso(d); };
   function overlapsBusy(a, b) {
     for (let d = parse(a); iso(d) < b; d.setDate(d.getDate() + 1)) if (busy.has(iso(d))) return true;
     return false;
@@ -153,6 +178,7 @@
   function say(text, err) { msg.textContent = text || ""; msg.classList.toggle("err", !!err); }
   function checkRange() {
     if (pickA && pickB && pickB <= pickA) { say(T.err_dates, true); return false; }
+    if (pickA && pickB && days(pickA, pickB) < S.min) { say(T.err_min.replace("{n}", S.min), true); return false; }
     if (pickA && pickB && overlapsBusy(pickA, pickB)) { say(T.err_busy, false); return true; }
     say(""); return true;
   }
@@ -161,7 +187,7 @@
   const search = $(".search");
   if (search) {
     search.elements.from.min = search.elements.to.min = todayIso;
-    search.elements.from.addEventListener("change", () => { search.elements.to.min = search.elements.from.value || todayIso; });
+    search.elements.from.addEventListener("change", () => { const f = search.elements.from.value; search.elements.to.min = f ? plusMin(f) : todayIso; });
     search.addEventListener("submit", e => {
       e.preventDefault();
       const s = search.elements;

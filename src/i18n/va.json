@@ -11,6 +11,10 @@
     "huespedes": {
       "title": "Zona d'hostes · Miraplaya",
       "description": "Accés privat per als hostes de Miraplaya: contactes i dades útils per a la teua estada."
+    },
+    "privacidad": {
+      "title": "Privacitat, galetes i avís legal · Miraplaya",
+      "description": "Com tractem les teues dades a la web del pis als Apartaments Miraplaya, Benicàssim."
     }
   },
   "skip": "Salta al contingut",
@@ -230,7 +234,7 @@
         "Octubre – juny",
         "700 €",
         "al mes",
-        "Estades de temporada a partir de 3 mesos."
+        "Estades de temporada, mínim 11 dies."
       ],
       [
         "Juliol, agost i setembre",
@@ -273,7 +277,7 @@
     "f_to": "Eixida",
     "f_type": "Tipus d'estada",
     "f_types": [
-      "Temporada (3 mesos o més)",
+      "Temporada (octubre – juny)",
       "Quinzena d'estiu",
       "Mes d'estiu",
       "Una altra"
@@ -288,12 +292,15 @@
     "ok_body": "Gràcies. Et respondrem com més prompte millor. T'hem enviat una còpia al correu.",
     "err_body": "No s'ha pogut enviar. Torna-ho a provar d'ací a un moment o escriu-nos directament.",
     "err_dates": "L'eixida ha de ser posterior a l'arribada.",
-    "err_busy": "Eixes dates inclouen dies ocupats. Pots enviar-la igualment i ho mirem."
+    "err_min": "L'estada mínima és de {n} dies.",
+    "err_busy": "Eixes dates inclouen dies ocupats. Pots enviar-la igualment i ho mirem.",
+    "f_privacy": "Política de privacitat"
   },
   "footer": {
     "reg": "Núm. de registre de lloguer de temporada",
     "contact": "Contacte",
-    "made": "Benicàssim, Castelló"
+    "made": "Benicàssim, Castelló",
+    "privacy": "Privacitat i galetes"
   },
   "guest": {
     "eyebrow": "Accés privat",
@@ -317,5 +324,48 @@
     "notes": "Durant la teua estada",
     "copy": "Copia",
     "copied": "Copiat"
+  },
+  "cookie": {
+    "text": "Només fem servir emmagatzematge tècnic per a recordar el teu idioma i per a la zona d'hostes. Sense publicitat ni analítica.",
+    "accept": "Acceptar",
+    "reject": "Rebutjar",
+    "more": "Més informació",
+    "change": "Canviar les meues preferències de galetes",
+    "saved": "Preferències guardades."
+  },
+  "legal": {
+    "eyebrow": "Informació legal",
+    "title": "Privacitat i galetes",
+    "updated": "Última actualització: 16 de desembre de 2026",
+    "sections": [
+      [
+        "Qui som",
+        "Aquesta web informa sobre el lloguer de temporada d'un pis als Apartaments Miraplaya (Benicàssim), propietat de Roberto i Raquel, que són els responsables del tractament de les teues dades. Pots contactar amb nosaltres amb el formulari de sol·licitud o responent a qualsevol dels nostres correus."
+      ],
+      [
+        "Quines dades tractem",
+        "Només les que ens envies amb el formulari: nom, correu electrònic, telèfon (opcional), dates, nombre de persones, tipus d'estada i el teu missatge."
+      ],
+      [
+        "Per a què i amb quina base",
+        "Per a respondre la teua sol·licitud i, si arribem a un acord, preparar l'estada i el contracte. La base legal és el teu consentiment i l'aplicació de mesures precontractuals a petició teua (art. 6.1.a i 6.1.b del RGPD)."
+      ],
+      [
+        "Qui més hi intervé",
+        "Rebem les sol·licituds al nostre correu de Gmail mitjançant Google Apps Script; Google actua com a encarregat del tractament i pot tractar dades fora de la UE amb les garanties del Marc de Privacitat de Dades UE-EUA. La web està allotjada a GitHub Pages (GitHub, Inc.), que registra adreces IP per seguretat. No venem ni cedim mai les teues dades."
+      ],
+      [
+        "Quant de temps les guardem",
+        "Mentre gestionem la teua sol·licitud i com a màxim un any després. Si signem un contracte, durant els terminis que marca la llei."
+      ],
+      [
+        "Els teus drets",
+        "Pots demanar accés, rectificació, supressió, oposició, limitació o portabilitat de les teues dades, i retirar el consentiment quan vulgues, escrivint-nos per correu. Si creus que no ho hem fet bé, pots reclamar davant l'Agència Espanyola de Protecció de Dades (www.aepd.es)."
+      ],
+      [
+        "Galetes i emmagatzematge",
+        "No fem servir galetes d'analítica ni de publicitat. Si acceptes, guardem al teu navegador l'idioma que tries (localStorage), i també la teua elecció sobre aquest avís. En entrar a la zona d'hostes es guarda una clau temporal que s'esborra en tancar la pestanya (sessionStorage); és imprescindible per a aquest servei. El mapa d'OpenStreetMap només es carrega si prems el seu botó, i llavors OpenStreetMap rep la teua adreça IP segons la seua pròpia política. Les fonts i les fotos se serveixen des d'aquesta mateixa web."
+      ]
+    ]
   }
 }

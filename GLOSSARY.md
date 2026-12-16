@@ -24,3 +24,5 @@ Words used in the code, the copy and conversations with the owners.
 | **Zona de huéspedes** | Private guest area, `/<lang>/huespedes/`. Page id `huespedes`; in code `guest`. |
 | **Vault** | `src/guest/vault.json`: the guest data, encrypted. Each user unlocks it with their own password. |
 | **admin / invitado** | The two vault users: owners (`admin`) and the shared guest login (`invitado`). |
+| **Estancia mínima** | Minimum stay: 11 days (`site.json › min_days`). Required for seasonal rental; the reason is not shown on the site. |
+| **Aviso de cookies** | The cookie/storage notice (`.cookie` in base.html). Accept / Reject; choice kept in `localStorage.consent`. |

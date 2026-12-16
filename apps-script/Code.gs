@@ -23,6 +23,8 @@ const CONFIG = {
   // true: every request also creates a "[Pendiente] …" all-day event in the calendar.
   ADD_PENDING_EVENTS: false,
   SHEET_ID: PROPS.SHEET_ID || '',
+  // Shortest stay accepted, in days (departure - arrival). Same value as site.json › min_days.
+  MIN_DAYS: 11,
   SITE_NAME: 'Miraplaya · Benicàssim',
   MONTHS_AHEAD: 18,
   // Anti-spam
@@ -110,6 +112,7 @@ function validate_(r) {
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(r.email)) return 'email';
   if (!/^\d{4}-\d{2}-\d{2}$/.test(r.from) || !/^\d{4}-\d{2}-\d{2}$/.test(r.to)) return 'dates';
   if (r.to <= r.from) return 'dates';
+  if (nights_(r.from, r.to) < CONFIG.MIN_DAYS) return 'short';
   return '';
 }
 

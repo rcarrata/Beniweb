@@ -36,9 +36,9 @@ from cryptography.hazmat.primitives.kdf.pbkdf2 import PBKDF2HMAC
 ROOT = Path(__file__).resolve().parents[1]
 VAULT = ROOT / "src" / "guest" / "vault.json"
 ITERATIONS = 600_000
-WORDS = ("ancla arena barca bahia brisa cala coral delfin duna espuma estrella faro gaviota isla "
-         "lima marea medusa menta mirlo naranja nube ola palmera perla pino playa puerto roca "
-         "salina sardina sol sombra tomillo vela verano viento vino azahar algas atardecer").split()
+WORDS = ("anchor beach breeze bay cliff coral dolphin dune harbor island lemon lime mango marina "
+         "ocean olive orange palm pearl pine port reef sail salt sand shell summer sunny sunset "
+         "tide wave wind blue golden green silver sky star cove lagoon").split()
 
 
 def b64(b: bytes) -> str:
@@ -88,7 +88,8 @@ def save(vault: dict, path: Path = VAULT) -> None:
 
 
 def genpass(words: int = 4) -> str:
-    return "-".join(secrets.choice(WORDS) for _ in range(words)) + "-" + str(secrets.randbelow(90) + 10)
+    """English words in CamelCase plus two digits, no separators: easy to type on any keyboard."""
+    return "".join(secrets.choice(WORDS).capitalize() for _ in range(words)) + str(secrets.randbelow(90) + 10)
 
 
 def ask(env: str, prompt: str, confirm: bool = False) -> str:

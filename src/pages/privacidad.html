@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{#- Privacy, cookies and legal notice. Text: `legal` and `cookie` in src/i18n/*.json. -#}
+{% block body_class %}page-legal{% endblock %}
+{% block content %}
+<section class="sec legal" aria-labelledby="h-legal">
+  <header class="legal-top">
+    <p class="eyebrow">{{ icon("info") }}{{ t.legal.eyebrow }}</p>
+    <h1 id="h-legal">{{ t.legal.title }}</h1>
+    <p class="muted">{{ t.legal.updated }}</p>
+  </header>
+  {% for s in t.legal.sections %}
+  <h2>{{ s[0] }}</h2>
+  <p>{{ s[1] }}</p>
+  {% endfor %}
+  <p class="legal-actions"><button type="button" class="btn btn-ghost btn-sm cookie-change">{{ t.cookie.change }}</button> <span class="cookie-status" role="status"></span></p>
+  <p class="muted">{{ t.footer.reg }}: {{ site.registration }}</p>
+</section>
+{% endblock %}

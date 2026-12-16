@@ -16,6 +16,7 @@ test("valid request passes", () => assert.strictEqual(validate_(clean_(ok)), "")
 test("missing name", () => assert.strictEqual(validate_(clean_({ ...ok, name: " " })), "name"));
 test("bad email", () => assert.strictEqual(validate_(clean_({ ...ok, email: "ana@" })), "email"));
 test("departure before arrival", () => assert.strictEqual(validate_(clean_({ ...ok, to: "2027-06-30" })), "dates"));
+test("stay shorter than the minimum", () => assert.strictEqual(validate_(clean_({ ...ok, to: "2027-07-10" })), "short"));
 test("garbage dates", () => assert.strictEqual(validate_(clean_({ ...ok, from: "mañana" })), "dates"));
 test("fields are trimmed and capped", () => {
   const r = clean_({ ...ok, email: "  ANA@Example.com ", message: "x".repeat(5000) });

@@ -168,7 +168,7 @@
       <label>{{ t.book.f_type }}<select name="type">{% for o in t.book.f_types %}<option>{{ o }}</option>{% endfor %}</select></label>
       <label>{{ t.book.f_message }}<textarea name="message" rows="4" maxlength="3000" placeholder="{{ t.book.f_message_ph }}"></textarea></label>
       <label class="hp" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label>
-      <label class="check"><input type="checkbox" name="consent" required><span>{{ t.book.f_consent }}</span></label>
+      <label class="check"><input type="checkbox" name="consent" required><span>{{ t.book.f_consent }} <a href="{{ home }}privacidad/">{{ t.book.f_privacy }}</a></span></label>
       <p class="form-msg" role="status"></p>
       <button class="btn btn-block" type="submit">{{ t.book.f_submit }}</button>
     </form>

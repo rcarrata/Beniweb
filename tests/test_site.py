@@ -288,3 +288,13 @@ def test_public_pages_keep_private_details_out(out):
         html = page.read_text()
         for bad in ("Salvador, 308", "Salvador 308", "marker=", "mlat=", "plaza 52", "nº 52"):
             assert bad.lower() not in html.lower(), f"{page.relative_to(out)} shows private detail {bad!r}"
+
+
+def test_privacy_page_and_cookie_notice_everywhere(out):
+    for t in LANGS:
+        assert (out / t["path"] / "privacidad" / "index.html").exists()
+        for page in (out / t["path"]).rglob("index.html"):
+            html = page.read_text()
+            assert 'class="cookie"' in html and "privacidad/" in html, f"{page} lacks notice or privacy link"
+        home = (out / t["path"] / "index.html").read_text()
+        assert re.search(r'name="consent".*?privacidad/', home, re.S), "form consent must link the privacy policy"
