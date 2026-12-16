@@ -1,0 +1,261 @@
+{
+  "lang": "es",
+  "path": "es",
+  "label": "Español",
+  "short": "ES",
+  "pages": {
+    "index": {
+      "title": "Piso junto a la playa de Heliópolis · Benicàssim",
+      "description": "Piso de un dormitorio con terraza y vistas al mar, a dos minutos de la playa de Heliópolis (Apartamentos Miraplaya, Benicàssim). Piscina, parking y alquiler de temporada."
+    }
+  },
+  "skip": "Saltar al contenido",
+  "nav_label": "Secciones",
+  "nav": {
+    "flat": "El piso",
+    "gallery": "Fotos",
+    "community": "Urbanización",
+    "location": "Ubicación",
+    "prices": "Precios",
+    "book": "Solicitar fechas"
+  },
+  "hero": {
+    "place": "Benicàssim · Playa de Heliópolis",
+    "title": "Un piso pequeño, <em>a dos minutos</em> del mar.",
+    "lead": "Apartamentos Miraplaya, cuarta planta, en la playa de Heliópolis. Terraza abierta al Mediterráneo y a la montaña, y acceso directo a la arena. Se alquila por meses de octubre a junio, y por quincenas o meses en verano.",
+    "cta": "Consultar disponibilidad",
+    "facts": [
+      "2 min a la playa, acceso directo",
+      "Terraza de 12 m²",
+      "Piscina y parking",
+      "Hasta 4 personas"
+    ]
+  },
+  "flat": {
+    "title": "El piso",
+    "body": [
+      "Un apartamento luminoso y fácil de vivir. El salón-comedor da a una terraza de 12 m² con vistas despejadas al mar y a la montaña; la cocina, independiente, también sale a ella. Es el sitio donde acaba pasando todo: el café de la mañana, la cena con la brisa de la tarde.",
+      "Aire acondicionado nuevo, ventiladores de techo, ventanas de aluminio y suelo de gres: fresco en verano y cómodo el resto del año."
+    ],
+    "rooms_title": "Distribución",
+    "rooms": [
+      [
+        "Salón-dormitorio",
+        "Sofá-cama nido para dos y salida a la terraza."
+      ],
+      [
+        "Terraza",
+        "12 m², vistas al mar y a la montaña."
+      ],
+      [
+        "Cocina",
+        "Independiente y equipada: lavavajillas, vitrocerámica, microondas, lavadora y menaje completo. Acceso directo a la terraza."
+      ],
+      [
+        "Dormitorio",
+        "12 m², dos camas y armario empotrado."
+      ],
+      [
+        "Baño",
+        "Completo."
+      ]
+    ],
+    "specs_title": "Ficha",
+    "specs": [
+      [
+        "Superficie",
+        "94 m² construidos · 59 m² útiles"
+      ],
+      [
+        "Planta",
+        "4ª exterior, con ascensor"
+      ],
+      [
+        "Accesibilidad",
+        "Acceso adaptado a movilidad reducida"
+      ],
+      [
+        "Orientación",
+        "Norte"
+      ],
+      [
+        "Clima",
+        "Aire acondicionado, calefacción y ventiladores de techo"
+      ],
+      [
+        "Garaje",
+        "Plaza incluida en el precio"
+      ]
+    ]
+  },
+  "gallery": {
+    "title": "Fotos",
+    "hint": "Pulsa una foto para verla en grande.",
+    "close": "Cerrar",
+    "prev": "Anterior",
+    "next": "Siguiente",
+    "captions": {
+      "playa-2": "Playa de Heliópolis",
+      "playa-3": "Paseo marítimo de Heliópolis",
+      "playa-1": "Acceso directo a la playa desde la urbanización",
+      "vistas-1": "El mar desde el piso",
+      "vistas-2": "Vistas a la montaña desde la terraza",
+      "terraza-1": "Terraza",
+      "terraza-2": "Terraza de 12 m²",
+      "cocina-2": "Cocina",
+      "cocina-3": "Cocina",
+      "dormitorio-1": "Dormitorio",
+      "dormitorio-2": "Dormitorio",
+      "piscina-1": "Piscina grande y piscina infantil",
+      "piscina-2": "Piscina de la urbanización",
+      "piscina-3": "La piscina de noche",
+      "parking-1": "Plaza de garaje"
+    }
+  },
+  "community": {
+    "title": "La urbanización",
+    "lead": "Un residencial privado, tranquilo y bien cuidado, con conserjería todo el año.",
+    "items": [
+      [
+        "Piscina grande y piscina infantil",
+        "Abiertas todo el verano, entre jardines."
+      ],
+      [
+        "Jardines y parque infantil",
+        "Espacio para que los pequeños jueguen sin salir del recinto."
+      ],
+      [
+        "Salón social",
+        "Para reuniones o días de lluvia."
+      ],
+      [
+        "Plaza de aparcamiento",
+        "Incluida, dentro de la urbanización."
+      ],
+      [
+        "Conserjería",
+        "Durante todo el año."
+      ]
+    ]
+  },
+  "location": {
+    "title": "Ubicación",
+    "lead": "Los Apartamentos Miraplaya están en el tramo sur de la playa de Heliópolis, en La Curva: la zona más tranquila de Benicàssim. Bajas en bañador por el acceso directo a la playa.",
+    "distances": [
+      [
+        "Playa de Heliópolis",
+        "2 min a pie, acceso directo"
+      ],
+      [
+        "Bares y restaurantes",
+        "en la misma avenida"
+      ],
+      [
+        "Centro de Benicàssim",
+        "unos 5 km"
+      ],
+      [
+        "Castelló de la Plana",
+        "unos 10 min en coche"
+      ]
+    ],
+    "map_load": "Cargar mapa",
+    "map_open": "Abrir en OpenStreetMap",
+    "address": "Apartamentos Miraplaya · Av. Ferrandis Salvador, 308 · 12560 Benicàssim",
+    "food_title": "Para comer cerca",
+    "food": [
+      [
+        "L'Etrusquino",
+        "Pizzería italiana, frente a la urbanización."
+      ],
+      [
+        "Bar La Curva",
+        "Bar de toda la vida, Av. Ferrandis Salvador 296."
+      ],
+      [
+        "Chiringuito de Heliópolis",
+        "En verano, en la arena delante de Miraplaya."
+      ],
+      [
+        "La Suculenta",
+        "En el pueblo. Cocina valenciana, recomendada en la Guía Michelin."
+      ],
+      [
+        "Taverna de Joan Forés",
+        "En el pueblo. Tapas y cocina de siempre."
+      ]
+    ]
+  },
+  "prices": {
+    "title": "Precios y condiciones",
+    "rows": [
+      [
+        "Octubre – junio",
+        "700 €",
+        "al mes",
+        "Estancias de temporada a partir de 3 meses."
+      ],
+      [
+        "Julio, agosto y septiembre",
+        "Consultar",
+        "",
+        "Por quincenas o por mes completo."
+      ]
+    ],
+    "notes": [
+      "Agua y luz aparte, según consumo.",
+      "Fuera del verano se alquila como alquiler de temporada, justificando el motivo de la estancia.",
+      "No se fuma dentro del piso.",
+      "No se admiten mascotas."
+    ]
+  },
+  "book": {
+    "title": "Solicitar fechas",
+    "lead": "Elige las fechas en el calendario o escríbelas en el formulario. No es una reserva todavía: te contestamos lo antes posible para confirmarla.",
+    "legend_busy": "Ocupado",
+    "legend_free": "Libre",
+    "legend_pick": "Tu selección",
+    "cal_loading": "Cargando disponibilidad…",
+    "cal_offline": "La disponibilidad no se ha podido cargar. Puedes enviar la solicitud igualmente.",
+    "cal_prev": "Meses anteriores",
+    "cal_next": "Meses siguientes",
+    "weekdays": [
+      "L",
+      "M",
+      "X",
+      "J",
+      "V",
+      "S",
+      "D"
+    ],
+    "f_name": "Nombre",
+    "f_email": "Correo electrónico",
+    "f_phone": "Teléfono",
+    "f_optional": "opcional",
+    "f_from": "Llegada",
+    "f_to": "Salida",
+    "f_type": "Tipo de estancia",
+    "f_types": [
+      "Temporada (3 meses o más)",
+      "Quincena de verano",
+      "Mes de verano",
+      "Otra"
+    ],
+    "f_guests": "Personas",
+    "f_message": "Mensaje",
+    "f_message_ph": "Cuéntanos quién viene, el motivo de la estancia o cualquier duda.",
+    "f_consent": "Acepto que usemos estos datos solo para responder a mi solicitud.",
+    "f_submit": "Enviar solicitud",
+    "f_sending": "Enviando…",
+    "ok_title": "Solicitud enviada.",
+    "ok_body": "Gracias. Te responderemos lo antes posible. Te hemos mandado una copia a tu correo.",
+    "err_body": "No se ha podido enviar. Prueba de nuevo en un momento o escríbenos directamente.",
+    "err_dates": "La salida tiene que ser posterior a la llegada.",
+    "err_busy": "Esas fechas incluyen días ocupados. Puedes enviarla igualmente y lo miramos."
+  },
+  "footer": {
+    "reg": "Nº de registro de alquiler de temporada",
+    "contact": "Contacto",
+    "made": "Benicàssim, Castelló"
+  }
+}

@@ -1,0 +1,261 @@
+{
+  "lang": "de",
+  "path": "de",
+  "label": "Deutsch",
+  "short": "DE",
+  "pages": {
+    "index": {
+      "title": "Wohnung am Strand von Heliópolis · Benicàssim",
+      "description": "Wohnung mit einem Schlafzimmer und Terrasse mit Meerblick, zwei Minuten vom Strand Heliópolis (Anlage Miraplaya, Benicàssim). Pool, Stellplatz, Monats- und Saisonmiete."
+    }
+  },
+  "skip": "Zum Inhalt",
+  "nav_label": "Abschnitte",
+  "nav": {
+    "flat": "Die Wohnung",
+    "gallery": "Fotos",
+    "community": "Anlage",
+    "location": "Lage",
+    "prices": "Preise",
+    "book": "Termine anfragen"
+  },
+  "hero": {
+    "place": "Benicàssim · Strand Heliópolis",
+    "title": "Eine kleine Wohnung, <em>zwei Minuten</em> vom Meer.",
+    "lead": "Anlage Miraplaya, vierter Stock, am Strand Heliópolis. Eine Terrasse zum Mittelmeer und zu den Bergen, und ein direkter Weg zum Sand. Von Oktober bis Juni monatsweise zu mieten, im Sommer für zwei Wochen oder einen Monat.",
+    "cta": "Verfügbarkeit prüfen",
+    "facts": [
+      "2 Min. zum Strand, direkter Zugang",
+      "12 m² Terrasse",
+      "Pool und Stellplatz",
+      "Bis zu 4 Personen"
+    ]
+  },
+  "flat": {
+    "title": "Die Wohnung",
+    "body": [
+      "Eine helle, unkomplizierte Wohnung. Das Wohn- und Esszimmer öffnet sich auf eine 12 m² große Terrasse mit freiem Blick auf Meer und Berge; auch die separate Küche hat einen Zugang dorthin. Hier spielt sich alles ab: der Kaffee am Morgen, das Abendessen in der Abendbrise.",
+      "Neue Klimaanlage, Deckenventilatoren, Aluminiumfenster und Fliesenböden: kühl im Sommer, angenehm das ganze Jahr."
+    ],
+    "rooms_title": "Aufteilung",
+    "rooms": [
+      [
+        "Wohnzimmer / zweites Schlafzimmer",
+        "Ausziehbares Schlafsofa für zwei, Zugang zur Terrasse."
+      ],
+      [
+        "Terrasse",
+        "12 m², Meer- und Bergblick."
+      ],
+      [
+        "Küche",
+        "Separat und voll ausgestattet: Geschirrspüler, Ceranfeld, Mikrowelle, Waschmaschine und komplettes Geschirr. Direkter Zugang zur Terrasse."
+      ],
+      [
+        "Schlafzimmer",
+        "12 m², zwei Betten und Einbauschrank."
+      ],
+      [
+        "Bad",
+        "Vollbad."
+      ]
+    ],
+    "specs_title": "Eckdaten",
+    "specs": [
+      [
+        "Fläche",
+        "94 m² Bruttofläche · 59 m² Wohnfläche"
+      ],
+      [
+        "Etage",
+        "4. Stock, Außenseite, mit Aufzug"
+      ],
+      [
+        "Zugang",
+        "Barrierefrei"
+      ],
+      [
+        "Ausrichtung",
+        "Norden"
+      ],
+      [
+        "Klima",
+        "Klimaanlage, Heizung und Deckenventilatoren"
+      ],
+      [
+        "Parken",
+        "Garagenstellplatz inklusive"
+      ]
+    ]
+  },
+  "gallery": {
+    "title": "Fotos",
+    "hint": "Foto antippen, um es groß zu sehen.",
+    "close": "Schließen",
+    "prev": "Zurück",
+    "next": "Weiter",
+    "captions": {
+      "playa-2": "Strand Heliópolis",
+      "playa-3": "Strandpromenade Heliópolis",
+      "playa-1": "Direkter Strandzugang aus der Anlage",
+      "vistas-1": "Das Meer von der Wohnung aus",
+      "vistas-2": "Bergblick von der Terrasse",
+      "terraza-1": "Terrasse",
+      "terraza-2": "Die 12 m² große Terrasse",
+      "cocina-2": "Küche",
+      "cocina-3": "Küche",
+      "dormitorio-1": "Schlafzimmer",
+      "dormitorio-2": "Schlafzimmer",
+      "piscina-1": "Großer Pool und Kinderbecken",
+      "piscina-2": "Pool der Anlage",
+      "piscina-3": "Der Pool am Abend",
+      "parking-1": "Garagenstellplatz"
+    }
+  },
+  "community": {
+    "title": "Die Anlage",
+    "lead": "Eine ruhige, gepflegte private Wohnanlage mit ganzjährigem Hausmeisterservice.",
+    "items": [
+      [
+        "Großer Pool und Kinderbecken",
+        "Den ganzen Sommer geöffnet, inmitten von Gärten."
+      ],
+      [
+        "Gärten und Spielplatz",
+        "Kinder spielen, ohne die Anlage zu verlassen."
+      ],
+      [
+        "Gemeinschaftsraum",
+        "Für Treffen oder Regentage."
+      ],
+      [
+        "Stellplatz",
+        "Inklusive, innerhalb der Anlage."
+      ],
+      [
+        "Hausmeister",
+        "Das ganze Jahr."
+      ]
+    ]
+  },
+  "location": {
+    "title": "Lage",
+    "lead": "Die Anlage Miraplaya liegt am südlichen Abschnitt des Strandes Heliópolis, in La Curva, dem ruhigsten Teil von Benicàssim. Über den direkten Strandzugang geht man in Badesachen hinunter.",
+    "distances": [
+      [
+        "Strand Heliópolis",
+        "2 Min. zu Fuß, direkter Zugang"
+      ],
+      [
+        "Bars und Restaurants",
+        "an derselben Straße"
+      ],
+      [
+        "Ortszentrum Benicàssim",
+        "ca. 5 km"
+      ],
+      [
+        "Castelló de la Plana",
+        "ca. 10 Min. mit dem Auto"
+      ]
+    ],
+    "map_load": "Karte laden",
+    "map_open": "In OpenStreetMap öffnen",
+    "address": "Anlage Miraplaya · Av. Ferrandis Salvador, 308 · 12560 Benicàssim, Spanien",
+    "food_title": "Essen in der Nähe",
+    "food": [
+      [
+        "L'Etrusquino",
+        "Italienische Pizzeria, gegenüber der Anlage."
+      ],
+      [
+        "Bar La Curva",
+        "Klassische Bar, Av. Ferrandis Salvador 296."
+      ],
+      [
+        "Strandbar Heliópolis",
+        "Im Sommer, am Strand vor Miraplaya."
+      ],
+      [
+        "La Suculenta",
+        "Im Ort. Valencianische Küche, im Guide Michelin empfohlen."
+      ],
+      [
+        "Taverna de Joan Forés",
+        "Im Ort. Tapas und traditionelle Küche."
+      ]
+    ]
+  },
+  "prices": {
+    "title": "Preise und Bedingungen",
+    "rows": [
+      [
+        "Oktober – Juni",
+        "700 €",
+        "pro Monat",
+        "Saisonmiete ab 3 Monaten."
+      ],
+      [
+        "Juli, August und September",
+        "Auf Anfrage",
+        "",
+        "Für zwei Wochen oder den ganzen Monat."
+      ]
+    ],
+    "notes": [
+      "Wasser und Strom werden nach Verbrauch extra berechnet.",
+      "Außerhalb des Sommers als Saisonmiete mit begründetem Aufenthaltszweck (Arbeit, Studium usw.).",
+      "Rauchen in der Wohnung nicht erlaubt.",
+      "Keine Haustiere."
+    ]
+  },
+  "book": {
+    "title": "Termine anfragen",
+    "lead": "Wählen Sie Ihre Daten im Kalender oder tragen Sie sie im Formular ein. Das ist noch keine Buchung: Wir antworten Ihnen so schnell wie möglich und bestätigen dann.",
+    "legend_busy": "Belegt",
+    "legend_free": "Frei",
+    "legend_pick": "Ihre Auswahl",
+    "cal_loading": "Verfügbarkeit wird geladen…",
+    "cal_offline": "Die Verfügbarkeit konnte nicht geladen werden. Sie können Ihre Anfrage trotzdem senden.",
+    "cal_prev": "Frühere Monate",
+    "cal_next": "Spätere Monate",
+    "weekdays": [
+      "M",
+      "D",
+      "M",
+      "D",
+      "F",
+      "S",
+      "S"
+    ],
+    "f_name": "Name",
+    "f_email": "E-Mail",
+    "f_phone": "Telefon",
+    "f_optional": "optional",
+    "f_from": "Anreise",
+    "f_to": "Abreise",
+    "f_type": "Art des Aufenthalts",
+    "f_types": [
+      "Saison (3 Monate oder mehr)",
+      "Zwei Wochen im Sommer",
+      "Ein Sommermonat",
+      "Andere"
+    ],
+    "f_guests": "Personen",
+    "f_message": "Nachricht",
+    "f_message_ph": "Wer kommt, warum der Aufenthalt, oder Ihre Fragen.",
+    "f_consent": "Ich bin einverstanden, dass diese Daten nur zur Beantwortung meiner Anfrage verwendet werden.",
+    "f_submit": "Anfrage senden",
+    "f_sending": "Wird gesendet…",
+    "ok_title": "Anfrage gesendet.",
+    "ok_body": "Vielen Dank. Wir antworten Ihnen so schnell wie möglich. Eine Kopie ging an Ihre E-Mail-Adresse.",
+    "err_body": "Senden fehlgeschlagen. Bitte gleich noch einmal versuchen oder uns direkt schreiben.",
+    "err_dates": "Die Abreise muss nach der Anreise liegen.",
+    "err_busy": "Diese Daten enthalten belegte Tage. Sie können trotzdem senden, wir schauen es uns an."
+  },
+  "footer": {
+    "reg": "Registrierungsnummer Saisonvermietung",
+    "contact": "Kontakt",
+    "made": "Benicàssim, Castelló, Spanien"
+  }
+}

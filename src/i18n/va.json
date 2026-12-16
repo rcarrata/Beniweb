@@ -1,0 +1,261 @@
+{
+  "lang": "ca",
+  "path": "va",
+  "label": "Valencià",
+  "short": "VA",
+  "pages": {
+    "index": {
+      "title": "Pis al costat de la platja d'Heliòpolis · Benicàssim",
+      "description": "Pis d'un dormitori amb terrassa i vistes a la mar, a dos minuts de la platja d'Heliòpolis (Apartaments Miraplaya, Benicàssim). Piscina, aparcament i lloguer de temporada."
+    }
+  },
+  "skip": "Salta al contingut",
+  "nav_label": "Seccions",
+  "nav": {
+    "flat": "El pis",
+    "gallery": "Fotos",
+    "community": "Urbanització",
+    "location": "Ubicació",
+    "prices": "Preus",
+    "book": "Sol·licitar dates"
+  },
+  "hero": {
+    "place": "Benicàssim · Platja d'Heliòpolis",
+    "title": "Un pis menudet, <em>a dos minuts</em> de la mar.",
+    "lead": "Apartaments Miraplaya, quarta planta, a la platja d'Heliòpolis. Terrassa oberta a la Mediterrània i a la muntanya, i accés directe a l'arena. Es lloga per mesos d'octubre a juny, i per quinzenes o mesos a l'estiu.",
+    "cta": "Consultar disponibilitat",
+    "facts": [
+      "2 min a la platja, accés directe",
+      "Terrassa de 12 m²",
+      "Piscina i aparcament",
+      "Fins a 4 persones"
+    ]
+  },
+  "flat": {
+    "title": "El pis",
+    "body": [
+      "Un apartament lluminós i fàcil de viure. El saló-menjador dona a una terrassa de 12 m² amb vistes netes a la mar i a la muntanya; la cuina, independent, també hi ix. És on acaba passant tot: el café del matí, el sopar amb la marinada de la vesprada.",
+      "Aire condicionat nou, ventiladors de sostre, finestres d'alumini i sòl de gres: fresc a l'estiu i còmode la resta de l'any."
+    ],
+    "rooms_title": "Distribució",
+    "rooms": [
+      [
+        "Saló-dormitori",
+        "Sofà-llit niu per a dos i eixida a la terrassa."
+      ],
+      [
+        "Terrassa",
+        "12 m², vistes a la mar i a la muntanya."
+      ],
+      [
+        "Cuina",
+        "Independent i equipada: rentaplats, vitroceràmica, microones, rentadora i parament complet. Accés directe a la terrassa."
+      ],
+      [
+        "Dormitori",
+        "12 m², dos llits i armari encastat."
+      ],
+      [
+        "Bany",
+        "Complet."
+      ]
+    ],
+    "specs_title": "Fitxa",
+    "specs": [
+      [
+        "Superfície",
+        "94 m² construïts · 59 m² útils"
+      ],
+      [
+        "Planta",
+        "4a exterior, amb ascensor"
+      ],
+      [
+        "Accessibilitat",
+        "Accés adaptat a mobilitat reduïda"
+      ],
+      [
+        "Orientació",
+        "Nord"
+      ],
+      [
+        "Clima",
+        "Aire condicionat, calefacció i ventiladors de sostre"
+      ],
+      [
+        "Garatge",
+        "Plaça inclosa en el preu"
+      ]
+    ]
+  },
+  "gallery": {
+    "title": "Fotos",
+    "hint": "Prem una foto per a veure-la en gran.",
+    "close": "Tanca",
+    "prev": "Anterior",
+    "next": "Següent",
+    "captions": {
+      "playa-2": "Platja d'Heliòpolis",
+      "playa-3": "Passeig marítim d'Heliòpolis",
+      "playa-1": "Accés directe a la platja des de la urbanització",
+      "vistas-1": "La mar des del pis",
+      "vistas-2": "Vistes a la muntanya des de la terrassa",
+      "terraza-1": "Terrassa",
+      "terraza-2": "La terrassa de 12 m²",
+      "cocina-2": "Cuina",
+      "cocina-3": "Cuina",
+      "dormitorio-1": "Dormitori",
+      "dormitorio-2": "Dormitori",
+      "piscina-1": "Piscina gran i piscina infantil",
+      "piscina-2": "Piscina de la urbanització",
+      "piscina-3": "La piscina de nit",
+      "parking-1": "Plaça de garatge"
+    }
+  },
+  "community": {
+    "title": "La urbanització",
+    "lead": "Un residencial privat, tranquil i ben cuidat, amb consergeria tot l'any.",
+    "items": [
+      [
+        "Piscina gran i piscina infantil",
+        "Obertes tot l'estiu, entre jardins."
+      ],
+      [
+        "Jardins i parc infantil",
+        "Espai perquè els menuts juguen sense eixir del recinte."
+      ],
+      [
+        "Saló social",
+        "Per a reunions o dies de pluja."
+      ],
+      [
+        "Plaça d'aparcament",
+        "Inclosa, dins de la urbanització."
+      ],
+      [
+        "Consergeria",
+        "Durant tot l'any."
+      ]
+    ]
+  },
+  "location": {
+    "title": "Ubicació",
+    "lead": "Els Apartaments Miraplaya són al tram sud de la platja d'Heliòpolis, a La Curva: la zona més tranquil·la de Benicàssim. Baixes en banyador per l'accés directe a la platja.",
+    "distances": [
+      [
+        "Platja d'Heliòpolis",
+        "2 min a peu, accés directe"
+      ],
+      [
+        "Bars i restaurants",
+        "a la mateixa avinguda"
+      ],
+      [
+        "Centre de Benicàssim",
+        "uns 5 km"
+      ],
+      [
+        "Castelló de la Plana",
+        "uns 10 min en cotxe"
+      ]
+    ],
+    "address": "Apartaments Miraplaya · Av. Ferrandis Salvador, 308 · 12560 Benicàssim",
+    "food_title": "Per a menjar a prop",
+    "food": [
+      [
+        "L'Etrusquino",
+        "Pizzeria italiana, davant de la urbanització."
+      ],
+      [
+        "Bar La Curva",
+        "Bar de tota la vida, Av. Ferrandis Salvador 296."
+      ],
+      [
+        "Xiringuito d'Heliòpolis",
+        "A l'estiu, a l'arena davant de Miraplaya."
+      ],
+      [
+        "La Suculenta",
+        "Al poble. Cuina valenciana, recomanada a la Guia Michelin."
+      ],
+      [
+        "Taverna de Joan Forés",
+        "Al poble. Tapes i cuina de sempre."
+      ]
+    ],
+    "map_load": "Carrega el mapa",
+    "map_open": "Obri a OpenStreetMap"
+  },
+  "prices": {
+    "title": "Preus i condicions",
+    "rows": [
+      [
+        "Octubre – juny",
+        "700 €",
+        "al mes",
+        "Estades de temporada a partir de 3 mesos."
+      ],
+      [
+        "Juliol, agost i setembre",
+        "Consultar",
+        "",
+        "Per quinzenes o per mes complet."
+      ]
+    ],
+    "notes": [
+      "Aigua i llum a banda, segons consum.",
+      "Fora de l'estiu es lloga com a lloguer de temporada, justificant el motiu de l'estada.",
+      "No es fuma dins del pis.",
+      "No s'admeten mascotes."
+    ]
+  },
+  "book": {
+    "title": "Sol·licitar dates",
+    "lead": "Tria les dates al calendari o escriu-les al formulari. Encara no és una reserva: et respondrem com més prompte millor per a confirmar-la.",
+    "legend_busy": "Ocupat",
+    "legend_free": "Lliure",
+    "legend_pick": "La teua selecció",
+    "cal_loading": "Carregant disponibilitat…",
+    "cal_offline": "No s'ha pogut carregar la disponibilitat. Pots enviar la sol·licitud igualment.",
+    "cal_prev": "Mesos anteriors",
+    "cal_next": "Mesos següents",
+    "weekdays": [
+      "Dl",
+      "Dt",
+      "Dc",
+      "Dj",
+      "Dv",
+      "Ds",
+      "Dg"
+    ],
+    "f_name": "Nom",
+    "f_email": "Correu electrònic",
+    "f_phone": "Telèfon",
+    "f_optional": "opcional",
+    "f_from": "Arribada",
+    "f_to": "Eixida",
+    "f_type": "Tipus d'estada",
+    "f_types": [
+      "Temporada (3 mesos o més)",
+      "Quinzena d'estiu",
+      "Mes d'estiu",
+      "Una altra"
+    ],
+    "f_guests": "Persones",
+    "f_message": "Missatge",
+    "f_message_ph": "Conta'ns qui ve, el motiu de l'estada o qualsevol dubte.",
+    "f_consent": "Accepte que estes dades s'usen només per a respondre la meua sol·licitud.",
+    "f_submit": "Envia la sol·licitud",
+    "f_sending": "S'està enviant…",
+    "ok_title": "Sol·licitud enviada.",
+    "ok_body": "Gràcies. Et respondrem com més prompte millor. T'hem enviat una còpia al correu.",
+    "err_body": "No s'ha pogut enviar. Torna-ho a provar d'ací a un moment o escriu-nos directament.",
+    "err_dates": "L'eixida ha de ser posterior a l'arribada.",
+    "err_busy": "Eixes dates inclouen dies ocupats. Pots enviar-la igualment i ho mirem."
+  },
+  "footer": {
+    "reg": "Núm. de registre de lloguer de temporada",
+    "contact": "Contacte",
+    "made": "Benicàssim, Castelló"
+  }
+}

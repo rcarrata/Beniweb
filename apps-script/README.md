@@ -1,0 +1,42 @@
+# Form and availability backend (Google Apps Script)
+
+The website is static, so it can't send email by itself. `Code.gs` is a small
+Google Apps Script web app that runs under Roberto's Google account:
+
+- **POST** from the request form: emails Roberto and Raquel (reply-to = the guest),
+  and sends the guest an automatic "we will answer you as soon as possible" email
+  in their language. Optional: logs to a Google Sheet and adds a `[Pendiente]` event.
+- **GET `?action=busy`**: returns the taken dates from the shared Google Calendar,
+  so the site's calendar can grey them out without making the calendar public.
+
+## Set up (once, about 5 minutes)
+
+1. Go to <https://script.google.com> → **New project**. Name it `Miraplaya web`.
+2. Replace the contents of `Code.gs` with this folder's `Code.gs`.
+3. **Project Settings (⚙️) → Script properties → Add**. These stay private
+   (the GitHub repo is public, so emails never go in the code):
+   - `OWNERS` = `you@gmail.com,raquel@…` (comma-separated)
+   - `CALENDAR_ID` = Google Calendar → the shared calendar → Settings →
+     *Integrate calendar* → Calendar ID. Skip it to hide availability.
+   - `SHEET_ID` (optional) = ID of a Google Sheet to log every request.
+   - `SIGNATURE` (optional) = how the guest email is signed, e.g. `Roberto y Raquel`.
+4. Run the `selfTest` function once (▶). Google asks for permission to send mail
+   and read the calendar: accept.
+5. **Deploy → New deployment → Web app**
+   - Execute as: **Me**
+   - Who has access: **Anyone**
+6. Copy the web app URL (`https://script.google.com/macros/s/…/exec`) into
+   `src/site.json` → `form_endpoint`, commit and push. The site redeploys itself.
+
+## Changing the script later
+
+Edit in the Apps Script editor, then **Deploy → Manage deployments → ✏️ → Version: New version**.
+Keeping the same deployment keeps the same URL, so the site needs no change.
+Copy the final code back into this folder so the repo stays the source of truth.
+
+## Limits
+
+Free Gmail accounts can send about 100 emails a day from Apps Script. Each request
+uses 2 (owners + guest). The script rate-limits to 3 requests per email per hour and
+30 per hour in total, and silently drops obvious bots (hidden honeypot field,
+form sent in under 3 seconds).

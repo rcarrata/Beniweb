@@ -1,0 +1,130 @@
+{
+  "base_url": "https://rcarrata.github.io/beniweb",
+  "brand": "Miraplaya",
+  "brand_sub": "Benicàssim",
+  "languages": [
+    "es",
+    "en",
+    "fr",
+    "de",
+    "va"
+  ],
+  "default_language": "es",
+  "form_endpoint": "",
+  "registration": "ESFCNT0000120200001000000000000000000000007",
+  "map": {
+    "lat": 40.0169,
+    "lon": 0.0396,
+    "zoom": 17
+  },
+  "hero_photo": "playa-2",
+  "photos": [
+    [
+      "playa-2",
+      "big"
+    ],
+    [
+      "vistas-2",
+      ""
+    ],
+    [
+      "piscina-1",
+      ""
+    ],
+    [
+      "terraza-2",
+      "wide"
+    ],
+    [
+      "cocina-3",
+      "wide"
+    ],
+    [
+      "terraza-1",
+      "tall"
+    ],
+    [
+      "cocina-2",
+      "tall"
+    ],
+    [
+      "dormitorio-2",
+      "tall"
+    ],
+    [
+      "dormitorio-1",
+      "wide"
+    ],
+    [
+      "playa-3",
+      "wide"
+    ],
+    [
+      "piscina-3",
+      "tall"
+    ],
+    [
+      "vistas-1",
+      ""
+    ],
+    [
+      "playa-1",
+      ""
+    ],
+    [
+      "piscina-2",
+      ""
+    ],
+    [
+      "parking-1",
+      ""
+    ]
+  ],
+  "flat_photo": "terraza-2",
+  "community_photo": "piscina-2",
+  "location_photo": "playa-1",
+  "nav": [
+    {
+      "key": "flat",
+      "href": "#piso"
+    },
+    {
+      "key": "gallery",
+      "href": "#fotos"
+    },
+    {
+      "key": "location",
+      "href": "#ubicacion"
+    },
+    {
+      "key": "prices",
+      "href": "#precios"
+    }
+  ],
+  "property": {
+    "name": "Apartamentos Miraplaya",
+    "street": "Av. Ferrandis Salvador, 308",
+    "postal_code": "12560",
+    "locality": "Benicàssim",
+    "region": "Castelló",
+    "country": "ES",
+    "bedrooms": 1,
+    "bathrooms": 1,
+    "floor_m2": 59,
+    "max_guests": 4,
+    "pets_allowed": false,
+    "smoking_allowed": false,
+    "amenities": [
+      "Air conditioning",
+      "Heating",
+      "Swimming pool",
+      "Parking",
+      "Terrace",
+      "Dishwasher",
+      "Washing machine",
+      "Elevator",
+      "Wheelchair accessible",
+      "Direct beach access"
+    ]
+  }
+}

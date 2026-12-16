@@ -1,0 +1,261 @@
+{
+  "lang": "en",
+  "path": "en",
+  "label": "English",
+  "short": "EN",
+  "pages": {
+    "index": {
+      "title": "Flat by Heliópolis beach · Benicàssim",
+      "description": "One-bedroom flat with a sea-view terrace, two minutes from Heliópolis beach (Miraplaya apartments, Benicàssim). Pool, parking, monthly and seasonal stays."
+    }
+  },
+  "skip": "Skip to content",
+  "nav_label": "Sections",
+  "nav": {
+    "flat": "The flat",
+    "gallery": "Photos",
+    "community": "Grounds",
+    "location": "Location",
+    "prices": "Prices",
+    "book": "Request dates"
+  },
+  "hero": {
+    "place": "Benicàssim · Heliópolis beach",
+    "title": "A small flat, <em>two minutes</em> from the sea.",
+    "lead": "Miraplaya apartments, fourth floor, on Heliópolis beach. A terrace open to the Mediterranean and the hills, and a path straight onto the sand. Let by the month from October to June, and by the fortnight or month in summer.",
+    "cta": "Check availability",
+    "facts": [
+      "2 min to the beach, direct access",
+      "12 m² terrace",
+      "Pool and parking",
+      "Sleeps up to 4"
+    ]
+  },
+  "flat": {
+    "title": "The flat",
+    "body": [
+      "A bright, easy flat. The living and dining room opens onto a 12 m² terrace with clear views of the sea and the mountains, and the separate kitchen opens onto it too. It is where everything ends up happening: morning coffee, dinner in the evening breeze.",
+      "New air conditioning, ceiling fans, aluminium windows and tiled floors keep it cool in summer and comfortable the rest of the year."
+    ],
+    "rooms_title": "Layout",
+    "rooms": [
+      [
+        "Living room / second bedroom",
+        "Trundle sofa bed for two, opens onto the terrace."
+      ],
+      [
+        "Terrace",
+        "12 m², sea and mountain views."
+      ],
+      [
+        "Kitchen",
+        "Separate and fully equipped: dishwasher, ceramic hob, microwave, washing machine and everything to cook with. Direct access to the terrace."
+      ],
+      [
+        "Bedroom",
+        "12 m², two beds and a built-in wardrobe."
+      ],
+      [
+        "Bathroom",
+        "Full bathroom."
+      ]
+    ],
+    "specs_title": "Details",
+    "specs": [
+      [
+        "Size",
+        "94 m² built · 59 m² usable"
+      ],
+      [
+        "Floor",
+        "4th, exterior, with lift"
+      ],
+      [
+        "Access",
+        "Step-free, suitable for reduced mobility"
+      ],
+      [
+        "Orientation",
+        "North"
+      ],
+      [
+        "Climate",
+        "Air conditioning, heating and ceiling fans"
+      ],
+      [
+        "Parking",
+        "Garage space included"
+      ]
+    ]
+  },
+  "gallery": {
+    "title": "Photos",
+    "hint": "Tap a photo to see it larger.",
+    "close": "Close",
+    "prev": "Previous",
+    "next": "Next",
+    "captions": {
+      "playa-2": "Heliópolis beach",
+      "playa-3": "Heliópolis seafront promenade",
+      "playa-1": "Direct beach access from the complex",
+      "vistas-1": "The sea from the flat",
+      "vistas-2": "Mountain views from the terrace",
+      "terraza-1": "Terrace",
+      "terraza-2": "The 12 m² terrace",
+      "cocina-2": "Kitchen",
+      "cocina-3": "Kitchen",
+      "dormitorio-1": "Bedroom",
+      "dormitorio-2": "Bedroom",
+      "piscina-1": "Large pool and children's pool",
+      "piscina-2": "Communal pool",
+      "piscina-3": "The pool at night",
+      "parking-1": "Garage space"
+    }
+  },
+  "community": {
+    "title": "The grounds",
+    "lead": "A quiet, well-kept private residential complex with a concierge all year round.",
+    "items": [
+      [
+        "Large pool and children's pool",
+        "Open all summer, set in gardens."
+      ],
+      [
+        "Gardens and playground",
+        "Room for children to play without leaving the grounds."
+      ],
+      [
+        "Common room",
+        "For get-togethers or rainy days."
+      ],
+      [
+        "Parking space",
+        "Included, inside the complex."
+      ],
+      [
+        "Concierge",
+        "All year round."
+      ]
+    ]
+  },
+  "location": {
+    "title": "Location",
+    "lead": "The Miraplaya apartments sit on the southern stretch of Heliópolis beach, in La Curva, the quietest part of Benicàssim. You walk down in your swimsuit through the direct beach access.",
+    "distances": [
+      [
+        "Heliópolis beach",
+        "2 min on foot, direct access"
+      ],
+      [
+        "Bars and restaurants",
+        "on the same avenue"
+      ],
+      [
+        "Benicàssim town centre",
+        "about 5 km"
+      ],
+      [
+        "Castelló de la Plana",
+        "about 10 min by car"
+      ]
+    ],
+    "map_load": "Load map",
+    "map_open": "Open in OpenStreetMap",
+    "address": "Miraplaya apartments · Av. Ferrandis Salvador, 308 · 12560 Benicàssim, Spain",
+    "food_title": "Eating nearby",
+    "food": [
+      [
+        "L'Etrusquino",
+        "Italian pizzeria, across from the complex."
+      ],
+      [
+        "Bar La Curva",
+        "Classic local bar, Av. Ferrandis Salvador 296."
+      ],
+      [
+        "Heliópolis beach bar",
+        "In summer, on the sand in front of Miraplaya."
+      ],
+      [
+        "La Suculenta",
+        "In town. Valencian cooking, listed in the Michelin Guide."
+      ],
+      [
+        "Taverna de Joan Forés",
+        "In town. Tapas and traditional dishes."
+      ]
+    ]
+  },
+  "prices": {
+    "title": "Prices and terms",
+    "rows": [
+      [
+        "October – June",
+        "€700",
+        "per month",
+        "Seasonal stays of 3 months or more."
+      ],
+      [
+        "July, August and September",
+        "On request",
+        "",
+        "By the fortnight or the full month."
+      ]
+    ],
+    "notes": [
+      "Water and electricity are charged separately, by use.",
+      "Outside summer the flat is let as a seasonal rental, which requires a stated reason for the stay (work, study, etc.).",
+      "No smoking inside the flat.",
+      "No pets."
+    ]
+  },
+  "book": {
+    "title": "Request dates",
+    "lead": "Pick your dates on the calendar or type them in the form. This is not a booking yet: we will answer you as soon as possible to confirm.",
+    "legend_busy": "Taken",
+    "legend_free": "Free",
+    "legend_pick": "Your dates",
+    "cal_loading": "Loading availability…",
+    "cal_offline": "Availability could not be loaded. You can still send your request.",
+    "cal_prev": "Earlier months",
+    "cal_next": "Later months",
+    "weekdays": [
+      "M",
+      "T",
+      "W",
+      "T",
+      "F",
+      "S",
+      "S"
+    ],
+    "f_name": "Name",
+    "f_email": "Email",
+    "f_phone": "Phone",
+    "f_optional": "optional",
+    "f_from": "Arrival",
+    "f_to": "Departure",
+    "f_type": "Type of stay",
+    "f_types": [
+      "Seasonal (3 months or more)",
+      "Summer fortnight",
+      "Summer month",
+      "Other"
+    ],
+    "f_guests": "Guests",
+    "f_message": "Message",
+    "f_message_ph": "Tell us who is coming, the reason for the stay, or any question.",
+    "f_consent": "I agree that these details are used only to answer my request.",
+    "f_submit": "Send request",
+    "f_sending": "Sending…",
+    "ok_title": "Request sent.",
+    "ok_body": "Thank you. We will answer you as soon as possible. A copy has been sent to your email.",
+    "err_body": "It could not be sent. Please try again in a moment or write to us directly.",
+    "err_dates": "Departure must be after arrival.",
+    "err_busy": "Those dates include taken days. You can still send it and we will look into it."
+  },
+  "footer": {
+    "reg": "Seasonal rental registration no.",
+    "contact": "Contact",
+    "made": "Benicàssim, Castelló, Spain"
+  }
+}

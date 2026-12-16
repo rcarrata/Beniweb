@@ -1,0 +1,70 @@
+{#- Shared layout for every page and language.
+    Variables: t (strings for this language), p (this page's strings: t.pages[page.id]),
+    page (id, url_path), site (site.json), langs, root (relative path to site root),
+    home (relative path to this language's home), img(), srcset(). -#}
+<!doctype html>
+<html lang="{{ t.lang }}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ p.title }}</title>
+<meta name="description" content="{{ p.description }}">
+<meta name="theme-color" content="#f3eee5">
+<link rel="canonical" href="{{ site.base_url }}/{{ t.path }}/{{ page.url_path }}">
+{% for l in langs %}
+<link rel="alternate" hreflang="{{ l.lang }}" href="{{ site.base_url }}/{{ l.path }}/{{ page.url_path }}">
+{% endfor %}
+<link rel="alternate" hreflang="x-default" href="{{ site.base_url }}/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="{{ site.brand }}">
+<meta property="og:title" content="{{ p.title }}">
+<meta property="og:description" content="{{ p.description }}">
+<meta property="og:image" content="{{ site.base_url }}/img/{{ site.hero_photo }}-1600.jpg">
+<meta property="og:locale" content="{{ t.lang }}">
+<link rel="preload" href="{{ root }}fonts/instrumentserif-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="{{ root }}fonts/hankengrotesk.woff2" as="font" type="font/woff2" crossorigin>
+{% block preload %}{% endblock %}
+<link rel="icon" href="{{ root }}favicon.svg" type="image/svg+xml">
+<style>{{ css }}</style>
+{% block head %}{% endblock %}
+</head>
+<body>
+<a class="skip" href="#main">{{ t.skip }}</a>
+
+<header class="bar">
+  <a class="brand" href="{{ home }}" aria-label="{{ site.brand }}, {{ site.brand_sub }}">
+    <span class="brand-name">{{ site.brand }}</span><span class="brand-sub">{{ site.brand_sub }}</span>
+  </a>
+  <nav class="nav" aria-label="{{ t.nav_label }}">
+    {% for item in site.nav %}
+    <a href="{{ home }}{{ item.href }}">{{ t.nav[item.key] }}</a>
+    {% endfor %}
+  </nav>
+  <div class="langs" role="navigation" aria-label="Idioma · Language">
+    {% for l in langs %}<a href="{{ root }}{{ l.path }}/{{ page.url_path }}" hreflang="{{ l.lang }}" lang="{{ l.lang }}" title="{{ l.label }}"{% if l.lang == t.lang %} aria-current="page"{% endif %} data-lang="{{ l.path }}">{{ l.short }}</a>{% endfor %}
+  </div>
+  <a class="bar-cta" href="{{ home }}#solicitar">{{ t.nav.book }}</a>
+</header>
+
+<main id="main">
+{% block content %}{% endblock %}
+</main>
+
+<footer class="foot">
+  <div>
+    <p class="brand-name">{{ site.brand }}</p>
+    <p>{{ t.footer.made }}</p>
+  </div>
+  <div>
+    <p class="foot-label">{{ t.footer.reg }}</p>
+    <p class="reg">{{ site.registration }}</p>
+  </div>
+  <div class="langs">
+    {% for l in langs %}<a href="{{ root }}{{ l.path }}/{{ page.url_path }}" hreflang="{{ l.lang }}" lang="{{ l.lang }}"{% if l.lang == t.lang %} aria-current="page"{% endif %} data-lang="{{ l.path }}">{{ l.label }}</a>{% endfor %}
+  </div>
+</footer>
+
+<script>window.SITE={{ js_config }};</script>
+<script src="{{ root }}app.js" defer></script>
+</body>
+</html>

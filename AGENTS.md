@@ -1,0 +1,80 @@
+# AGENTS.md
+
+Guide for any coding agent (Claude Code, Codex, …) or person working on this repo.
+Read this first; it is enough to work without asking for context again.
+
+## What this is
+
+Public website for a rental flat in **Apartamentos Miraplaya, Av. Ferrandis Salvador 308,
+Benicàssim** (Heliópolis beach, La Curva). Owners: Roberto and Raquel.
+Live at <https://rcarrata.github.io/beniweb/>. Visitors read about the flat, check
+availability and send a **date request** (not an instant booking) that is emailed to both owners.
+
+Design goals, in order: **fast** (static, no framework, < 700 KB first view),
+**hand-made look** (editorial typography, no stock icons, no gradients, no "AI template" feel),
+**easy to edit** (text in JSON, one template per page), **multilingual** (es first, then en, fr, de, va).
+
+## Map
+
+```
+build.py                 builds src/ → _site/   (python3 build.py [--serve])
+src/site.json            settings: languages, nav, photos+layout, form_endpoint, map, property facts
+src/i18n/<lang>.json     ALL visible text. es.json is the reference; others mirror its keys exactly
+src/pages/<id>.html      one Jinja template per page. index.html = home. New file = new page
+src/templates/base.html  shared <head>, header (nav, language tabs), footer
+src/styles.css           all CSS (inlined into each page at build time)
+src/app.js               lightbox, availability calendar, request form (no dependencies)
+src/photos/<name>.jpg    original photos (EXIF-free). Resized to WebP at build time
+src/fonts/               self-hosted Instrument Serif + Hanken Grotesk (latin subset)
+apps-script/Code.gs      Google Apps Script backend: emails + busy dates (deployed by hand)
+tools/add_photo.py       import a photo safely (strips GPS, resizes, registers, captions)
+tests/                   pytest + node tests. Must pass before every commit
+docs/adr/                Architecture Decision Records. Read before changing architecture
+GLOSSARY.md              domain words (Spanish ↔ English) used in code and copy
+.claude/skills/          step-by-step skills: add-photos, edit-content, new-page
+```
+
+## Commands
+
+```bash
+pip install -r requirements.txt   # jinja2, pillow, pytest
+python3 build.py                  # → _site/
+python3 build.py --serve          # → http://localhost:8000/es/
+python3 -m pytest -q              # all tests (Python + node)
+```
+
+Deploy = push to `main`. `.github/workflows/pages.yml` runs the tests, builds and publishes
+`_site/` to GitHub Pages. `_site/` is never committed.
+
+## Rules
+
+1. **Never hard-code visible text in templates.** Add a key to `src/i18n/es.json` and the
+   same key to every other language file (tests enforce identical structure).
+   `hero.title` is the only string allowed to contain HTML (`<em>`).
+2. **Spanish is the source of truth.** Write es first, then translate. Valencian uses `lang: "ca"`, path `va`.
+3. **No private data in the repo.** It is public. Owner emails, calendar ID and sheet ID live in
+   Apps Script *Script properties*, never in code. Photos must have no EXIF (use `tools/add_photo.py`).
+4. **No new runtime dependencies** (no frameworks, no CDNs, no trackers). Fonts and images are self-hosted.
+5. **Keep it fast:** HTML < 70 KB per page, first view < 700 KB (tested). Images get `width`/`height`,
+   `loading="lazy"` except the hero.
+6. **Accessible:** one `<h1>` per page, every image has alt text (the caption), visible focus, labels on inputs.
+7. **Facts need a source.** Distances, amenities and prices come from the owners. Don't invent them;
+   if unsure, ask or mark it in the PR description.
+8. **Architecture changes need an ADR.** Copy `docs/adr/0000-template.md`, number it, set status
+   `Proposed`, implement, then mark `Accepted`. Small content/style changes don't need one.
+9. Run `python3 -m pytest -q` before committing. Tests failing = don't push.
+
+## How to…
+
+- **Change text / prices** → skill `edit-content` (`.claude/skills/edit-content/SKILL.md`).
+- **Add or replace photos** → skill `add-photos`.
+- **Add a page** (e.g. guest guide, house rules) → skill `new-page`.
+- **Connect the form / calendar** → `apps-script/README.md`, then set `form_endpoint` in `src/site.json`.
+- **Change the look** → `src/styles.css`. Tokens are CSS variables at the top (`--sand`, `--ink`, `--sea`, `--clay`).
+
+## Open questions (update when answered)
+
+- Login/guest area: not built; waiting for the owners to say what it should protect (ADR 0005).
+- Better photos of the living room and bedroom (current ones are 2023 phone shots, some 567 px wide).
+- Capacity "up to 4" assumes the bedroom's 2 beds + the trundle sofa bed.
+- Registration number was read from a screenshot; owners should confirm it.
