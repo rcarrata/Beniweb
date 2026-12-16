@@ -1,50 +1,66 @@
 {% extends "base.html" %}
 {#- Home page. Strings come from t.<section> in src/i18n/<lang>.json. -#}
 {% block preload %}
-<link rel="preload" as="image" imagesrcset="{{ srcset(site.hero_photo) }}" imagesizes="(min-width: 960px) 55vw, 100vw">
+<link rel="preload" as="image" imagesrcset="{{ srcset(site.hero_photo) }}" imagesizes="100vw">
 {% endblock %}
 {% block head %}
 <script type="application/ld+json">{{ jsonld(t) }}</script>
 {% endblock %}
+{% block body_class %}home{% endblock %}
 {% block content %}
 
 <section class="hero">
-  <div class="hero-text">
-    <p class="kicker">{{ t.hero.place }}</p>
+  <figure class="hero-media">{{ img(site.hero_photo, "100vw", eager=True) }}</figure>
+  <div class="hero-inner">
+    <p class="pill">{{ icon("pin") }}{{ t.hero.place }}</p>
     <h1>{{ t.hero.title }}</h1>
-    <p class="lead">{{ t.hero.lead }}</p>
-    <a class="btn" href="#solicitar">{{ t.hero.cta }}</a>
+    <p class="hero-lead">{{ t.hero.lead }}</p>
+    <form class="search" action="#solicitar" aria-label="{{ t.hero.search }}">
+      <label><span>{{ t.book.f_from }}</span><input type="date" name="from"></label>
+      <label><span>{{ t.book.f_to }}</span><input type="date" name="to"></label>
+      <label class="s-guests"><span>{{ t.book.f_guests }}</span><select name="guests">{% for n in range(1,5) %}<option{% if n == 2 %} selected{% endif %}>{{ n }}</option>{% endfor %}</select></label>
+      <button class="btn" type="submit">{{ t.hero.cta }}</button>
+    </form>
   </div>
-  <figure class="hero-photo">
-    {{ img(site.hero_photo, "(min-width: 960px) 55vw, 100vw", eager=True) }}
-  </figure>
-  <ul class="facts">
-    {% for f in t.hero.facts %}<li>{{ f }}</li>{% endfor %}
+</section>
+
+<section class="highlights" aria-label="{{ t.nav.flat }}">
+  <ul>
+    {% for h in t.highlights %}<li>{{ icon(h[0]) }}<div><strong>{{ h[1] }}</strong><span>{{ h[2] }}</span></div></li>
+    {% endfor %}
   </ul>
 </section>
 
 <section class="sec" id="piso" aria-labelledby="h-piso">
-  <header class="sec-head"><span class="num">01</span><h2 id="h-piso">{{ t.flat.title }}</h2></header>
   <div class="flat">
-    <div class="flat-prose">
-      {% for p in t.flat.body %}<p>{{ p }}</p>{% endfor %}
-      <figure class="flat-photo">{{ img(site.flat_photo, "(min-width: 960px) 40vw, 100vw") }}</figure>
+    <div class="flat-text">
+      <p class="eyebrow">{{ t.eyebrow.flat }}</p>
+      <h2 id="h-piso">{{ t.flat.heading }}</h2>
+      {% for p in t.flat.body %}<p class="body-lg">{{ p }}</p>{% endfor %}
+      <div class="two-lists">
+        <div>
+          <h3>{{ t.flat.rooms_title }}</h3>
+          <dl class="rooms">
+            {% for r in t.flat.rooms %}<div><dt>{{ r[0] }}</dt><dd>{{ r[1] }}</dd></div>{% endfor %}
+          </dl>
+        </div>
+        <div>
+          <h3>{{ t.flat.specs_title }}</h3>
+          <dl class="specs">
+            {% for s in t.flat.specs %}<div><dt>{{ s[0] }}</dt><dd>{{ s[1] }}</dd></div>{% endfor %}
+          </dl>
+        </div>
+      </div>
     </div>
-    <div class="flat-lists">
-      <h3>{{ t.flat.rooms_title }}</h3>
-      <dl class="rooms">
-        {% for r in t.flat.rooms %}<div><dt>{{ r[0] }}</dt><dd>{{ r[1] }}</dd></div>{% endfor %}
-      </dl>
-      <h3>{{ t.flat.specs_title }}</h3>
-      <dl class="specs">
-        {% for s in t.flat.specs %}<div><dt>{{ s[0] }}</dt><dd>{{ s[1] }}</dd></div>{% endfor %}
-      </dl>
-    </div>
+    <figure class="flat-photo rounded">{{ img(site.flat_photo, "(min-width: 960px) 45vw, 100vw") }}</figure>
   </div>
 </section>
 
 <section class="sec" id="fotos" aria-labelledby="h-fotos">
-  <header class="sec-head"><span class="num">02</span><h2 id="h-fotos">{{ t.gallery.title }}</h2><p class="hint">{{ t.gallery.hint }}</p></header>
+  <div class="sec-head">
+    <div><p class="eyebrow">{{ t.eyebrow.gallery }}</p><h2 id="h-fotos">{{ t.gallery.title }}</h2></div>
+    <p class="hint">{{ t.gallery.hint }}</p>
+  </div>
   <ul class="gallery">
     {% for p, size in site.photos %}<li{% if size %} class="{{ size }}"{% endif %}><button type="button" aria-label="{{ t.gallery.captions[p] }}">{{ img(p, "(min-width: 960px) 33vw, 50vw") }}</button></li>
     {% endfor %}
@@ -57,62 +73,70 @@
   </dialog>
 </section>
 
+<div class="band">
 <section class="sec" id="urbanizacion" aria-labelledby="h-urb">
-  <header class="sec-head"><span class="num">03</span><h2 id="h-urb">{{ t.community.title }}</h2></header>
   <div class="split">
-    <figure class="split-photo">{{ img(site.community_photo, "(min-width: 960px) 45vw, 100vw") }}</figure>
+    <figure class="split-photo rounded">{{ img(site.community_photo, "(min-width: 960px) 45vw, 100vw") }}</figure>
     <div>
-      <p class="lead">{{ t.community.lead }}</p>
-      <ul class="ruled">
-        {% for i in t.community["items"] %}<li><strong>{{ i[0] }}</strong><span>{{ i[1] }}</span></li>{% endfor %}
+      <p class="eyebrow">{{ t.eyebrow.community }}</p>
+      <h2 id="h-urb">{{ t.community.title }}</h2>
+      <p class="body-lg">{{ t.community.lead }}</p>
+      <ul class="checks">
+        {% for i in t.community["items"] %}<li>{{ icon("check") }}<div><strong>{{ i[0] }}</strong><span>{{ i[1] }}</span></div></li>{% endfor %}
       </ul>
     </div>
   </div>
 </section>
+</div>
 
 <section class="sec" id="ubicacion" aria-labelledby="h-ubi">
-  <header class="sec-head"><span class="num">04</span><h2 id="h-ubi">{{ t.location.title }}</h2></header>
   <div class="split split-rev">
     <div>
-      <p class="lead">{{ t.location.lead }}</p>
+      <p class="eyebrow">{{ t.eyebrow.location }}</p>
+      <h2 id="h-ubi">{{ t.location.title }}</h2>
+      <p class="body-lg">{{ t.location.lead }}</p>
       <dl class="dist">
         {% for d in t.location.distances %}<div><dt>{{ d[0] }}</dt><dd>{{ d[1] }}</dd></div>{% endfor %}
       </dl>
-      <h3 class="food-title">{{ t.location.food_title }}</h3>
-      <ul class="ruled food">
-        {% for f in t.location.food %}<li><strong>{{ f[0] }}</strong><span>{{ f[1] }}</span></li>{% endfor %}
-      </ul>
     </div>
     <div class="map" data-src="https://www.openstreetmap.org/export/embed.html?bbox={{ bbox }}&amp;layer=mapnik&amp;marker={{ site.map.lat }}%2C{{ site.map.lon }}">
-      <figure class="map-photo">{{ img(site.location_photo, "(min-width: 960px) 45vw, 100vw") }}</figure>
+      <figure class="map-photo rounded">{{ img(site.location_photo, "(min-width: 960px) 45vw, 100vw") }}</figure>
+      <address class="addr">{{ icon("pin") }}{{ t.location.address }}</address>
       <div class="map-bar">
-        <button type="button" class="btn btn-quiet map-load">{{ t.location.map_load }}</button>
+        <button type="button" class="btn btn-ghost map-load">{{ t.location.map_load }}</button>
         <a href="https://www.openstreetmap.org/?mlat={{ site.map.lat }}&amp;mlon={{ site.map.lon }}#map={{ site.map.zoom }}/{{ site.map.lat }}/{{ site.map.lon }}" target="_blank" rel="noopener">{{ t.location.map_open }} ↗</a>
       </div>
-      <address class="addr">{{ t.location.address }}</address>
     </div>
   </div>
+  <h3 class="food-title">{{ t.location.food_title }}</h3>
+  <ul class="food">
+    {% for f in t.location.food %}<li><strong>{{ f[0] }}</strong><span>{{ f[1] }}</span></li>{% endfor %}
+  </ul>
 </section>
 
+<div class="band">
 <section class="sec" id="precios" aria-labelledby="h-pre">
-  <header class="sec-head"><span class="num">05</span><h2 id="h-pre">{{ t.prices.title }}</h2></header>
+  <div class="sec-head"><div><p class="eyebrow">{{ t.eyebrow.prices }}</p><h2 id="h-pre">{{ t.prices.title }}</h2></div></div>
   <div class="prices">
-    {% for r in t.prices.rows %}<div class="price">
+    {% for r in t.prices.rows %}<div class="price card">
       <h3>{{ r[0] }}</h3>
       <p class="amount">{{ r[1] }}{% if r[2] %}<small> {{ r[2] }}</small>{% endif %}</p>
       <p>{{ r[3] }}</p>
     </div>{% endfor %}
+    <div class="price card notes-card">
+      <ul class="notes">
+        {% for n in t.prices.notes %}<li>{{ icon("info") }}{{ n }}</li>{% endfor %}
+      </ul>
+    </div>
   </div>
-  <ul class="notes">
-    {% for n in t.prices.notes %}<li>{{ n }}</li>{% endfor %}
-  </ul>
 </section>
+</div>
 
 <section class="sec book" id="solicitar" aria-labelledby="h-sol">
-  <header class="sec-head"><span class="num">06</span><h2 id="h-sol">{{ t.book.title }}</h2></header>
-  <p class="lead book-lead">{{ t.book.lead }}</p>
+  <div class="sec-head"><div><p class="eyebrow">{{ t.eyebrow.book }}</p><h2 id="h-sol">{{ t.book.title }}</h2></div></div>
+  <p class="body-lg book-lead">{{ t.book.lead }}</p>
   <div class="book-grid">
-    <div class="cal" aria-live="polite">
+    <div class="cal card" aria-live="polite">
       <div class="cal-head">
         <button type="button" class="cal-nav cal-prev" aria-label="{{ t.book.cal_prev }}">‹</button>
         <p class="cal-status">{{ t.book.cal_loading }}</p>
@@ -126,7 +150,7 @@
       </ul>
     </div>
 
-    <form class="form" novalidate>
+    <form class="form card" novalidate>
       <div class="row2">
         <label>{{ t.book.f_name }}<input name="name" autocomplete="name" required maxlength="120"></label>
         <label>{{ t.book.f_email }}<input name="email" type="email" autocomplete="email" required maxlength="160"></label>
@@ -144,7 +168,7 @@
       <label class="hp" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label>
       <label class="check"><input type="checkbox" name="consent" required><span>{{ t.book.f_consent }}</span></label>
       <p class="form-msg" role="status"></p>
-      <button class="btn" type="submit">{{ t.book.f_submit }}</button>
+      <button class="btn btn-block" type="submit">{{ t.book.f_submit }}</button>
     </form>
   </div>
 </section>

@@ -21,21 +21,56 @@
   },
   "hero": {
     "place": "Benicàssim · Plage d'Heliópolis",
-    "title": "Un petit appartement, <em>à deux minutes</em> de la mer.",
-    "lead": "Résidence Miraplaya, quatrième étage, sur la plage d'Heliópolis. Une terrasse ouverte sur la Méditerranée et la montagne, et un accès direct au sable. Loué au mois d'octobre à juin, et à la quinzaine ou au mois en été.",
+    "title": "Réveillez-vous face à la Méditerranée",
+    "lead": "Appartement avec terrasse vue mer dans la résidence Miraplaya, à deux minutes à pied de la plage d'Heliópolis, à Benicàssim.",
     "cta": "Voir les disponibilités",
-    "facts": [
-      "2 min de la plage, accès direct",
+    "search": "Chercher des dates"
+  },
+  "highlights": [
+    [
+      "beach",
+      "Plage à 2 minutes",
+      "Accès direct depuis la résidence"
+    ],
+    [
+      "sun",
       "Terrasse de 12 m²",
-      "Piscine et parking",
-      "Jusqu'à 4 personnes"
+      "Vue mer et montagne"
+    ],
+    [
+      "pool",
+      "Piscine",
+      "Grand bassin et pataugeoire, ouverts tout l'été"
+    ],
+    [
+      "car",
+      "Parking inclus",
+      "Place privée dans la résidence"
+    ],
+    [
+      "air",
+      "Confort toute l'année",
+      "Climatisation et chauffage"
+    ],
+    [
+      "guests",
+      "Jusqu'à 4 personnes",
+      "Chambre et canapé-lit au séjour"
     ]
+  ],
+  "eyebrow": {
+    "flat": "Votre maison à la plage",
+    "gallery": "Galerie",
+    "community": "Résidence Miraplaya",
+    "location": "Heliópolis · La Curva",
+    "prices": "Tarifs",
+    "book": "Disponibilités"
   },
   "flat": {
     "title": "L'appartement",
     "body": [
-      "Un appartement lumineux et simple à vivre. Le séjour donne sur une terrasse de 12 m² avec une vue dégagée sur la mer et la montagne ; la cuisine indépendante y donne aussi. C'est là que tout se passe : le café du matin, le dîner dans la brise du soir.",
-      "Climatisation neuve, ventilateurs de plafond, fenêtres en aluminium et sol en grès : frais en été, confortable le reste de l'année."
+      "Un appartement lumineux, pensé pour profiter de la mer toute l'année. Le séjour s'ouvre sur une grande terrasse de 12 m² avec une vue dégagée sur la mer et la montagne, et la cuisine y donne directement : l'endroit idéal pour le café du matin et les dîners dans la brise du soir.",
+      "Climatisation neuve, chauffage et ventilateurs de plafond : frais en été, douillet en hiver."
     ],
     "rooms_title": "Distribution",
     "rooms": [
@@ -64,7 +99,7 @@
     "specs": [
       [
         "Surface",
-        "94 m² construits · 59 m² habitables"
+        "94 m² construits"
       ],
       [
         "Étage",
@@ -75,10 +110,6 @@
         "Adapté aux personnes à mobilité réduite"
       ],
       [
-        "Orientation",
-        "Nord"
-      ],
-      [
         "Confort",
         "Climatisation, chauffage et ventilateurs de plafond"
       ],
@@ -86,7 +117,8 @@
         "Parking",
         "Place de garage incluse"
       ]
-    ]
+    ],
+    "heading": "Lumière, terrasse et mer"
   },
   "gallery": {
     "title": "Photos",
@@ -203,15 +235,15 @@
       ]
     ],
     "notes": [
-      "Eau et électricité en sus, selon consommation.",
-      "Hors été, location saisonnière avec un motif de séjour justifié (travail, études, etc.).",
-      "Interdit de fumer dans l'appartement.",
+      "Charges (eau et électricité) selon consommation.",
+      "D'octobre à juin : location saisonnière pour séjours professionnels, études, etc.",
+      "Appartement non-fumeur.",
       "Animaux non admis."
     ]
   },
   "book": {
     "title": "Demander des dates",
-    "lead": "Choisissez vos dates dans le calendrier ou saisissez-les dans le formulaire. Ce n'est pas encore une réservation : nous vous répondrons dès que possible pour la confirmer.",
+    "lead": "Choisissez vos dates dans le calendrier ou le formulaire : nous vous confirmons la disponibilité dès que possible.",
     "legend_busy": "Occupé",
     "legend_free": "Libre",
     "legend_pick": "Vos dates",

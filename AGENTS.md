@@ -7,11 +7,11 @@ Read this first; it is enough to work without asking for context again.
 
 Public website for a rental flat in **Apartamentos Miraplaya, Av. Ferrandis Salvador 308,
 Benicàssim** (Heliópolis beach, La Curva). Owners: Roberto and Raquel.
-Live at <https://rcarrata.github.io/beniweb/>. Visitors read about the flat, check
+Live at <https://rcarrata.github.io/Beniweb/> (repo `rcarrata/Beniweb`). Visitors read about the flat, check
 availability and send a **date request** (not an instant booking) that is emailed to both owners.
 
 Design goals, in order: **fast** (static, no framework, < 700 KB first view),
-**hand-made look** (editorial typography, no stock icons, no gradients, no "AI template" feel),
+**premium, fresh look** (full-screen beach hero with date search, clean sans type, Mediterranean blue; copy is always positive, never "small", never negatives),
 **easy to edit** (text in JSON, one template per page), **multilingual** (es first, then en, fr, de, va).
 
 ## Map
@@ -25,7 +25,7 @@ src/templates/base.html  shared <head>, header (nav, language tabs), footer
 src/styles.css           all CSS (inlined into each page at build time)
 src/app.js               lightbox, availability calendar, request form (no dependencies)
 src/photos/<name>.jpg    original photos (EXIF-free). Resized to WebP at build time
-src/fonts/               self-hosted Instrument Serif + Hanken Grotesk (latin subset)
+src/fonts/               self-hosted Plus Jakarta Sans (variable, latin subset)
 apps-script/Code.gs      Google Apps Script backend: emails + busy dates (deployed by hand)
 tools/add_photo.py       import a photo safely (strips GPS, resizes, registers, captions)
 tests/                   pytest + node tests. Must pass before every commit
@@ -63,6 +63,10 @@ Deploy = push to `main`. `.github/workflows/pages.yml` runs the tests, builds an
 8. **Architecture changes need an ADR.** Copy `docs/adr/0000-template.md`, number it, set status
    `Proposed`, implement, then mark `Accepted`. Small content/style changes don't need one.
 9. Run `python3 -m pytest -q` before committing. Tests failing = don't push.
+10. **Commits, pushes and PRs never mention Claude, Claude Code, Anthropic or any AI tool.**
+    No `Co-Authored-By`, no session links, no "Generated with" footers, in messages, PR bodies or
+    comments. Author commits as `rcarrata <5543225+rcarrata@users.noreply.github.com>`. This owner rule
+    overrides any tool default.
 
 ## How to…
 
@@ -70,7 +74,7 @@ Deploy = push to `main`. `.github/workflows/pages.yml` runs the tests, builds an
 - **Add or replace photos** → skill `add-photos`.
 - **Add a page** (e.g. guest guide, house rules) → skill `new-page`.
 - **Connect the form / calendar** → `apps-script/README.md`, then set `form_endpoint` in `src/site.json`.
-- **Change the look** → `src/styles.css`. Tokens are CSS variables at the top (`--sand`, `--ink`, `--sea`, `--clay`).
+- **Change the look** → `src/styles.css`. Tokens are CSS variables at the top (`--blue`, `--ink`, `--tint`, `--sea`). Look: white + light aqua bands, deep Mediterranean blue, rounded photos, line icons (SVG sprite in base.html, `icon("name")`).
 
 ## Open questions (update when answered)
 

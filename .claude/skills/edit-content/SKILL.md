@@ -13,7 +13,8 @@ All visible text is in `src/i18n/{es,en,fr,de,va}.json`. Templates only referenc
    `hero`, `flat` (rooms, specs), `gallery`, `community`, `location` (distances, food),
    `prices` (rows, notes), `book` (form), `footer`, `pages.<id>` (title + meta description).
 2. Edit **Spanish first**, then make the same change in en, fr, de and va. Keep the tone:
-   short, concrete, warm, no superlatives or marketing clichés ("paradise", "stunning", "unique").
+   positive, concrete and warm: lead with what guests gain; never call the flat small or mention drawbacks
+   (orientation, usable m², restrictions phrased as "no …" when a positive form exists). No empty clichés ("paradise", "stunning").
    Valencian: normative AVL forms (*eixida*, *menut*, *estiu*), `lang` stays `ca`.
 3. Lists (`rooms`, `specs`, `distances`, `food`, `prices.rows`, `prices.notes`) must have the same
    number of items in every language, in the same order. Pairs are `[label, text]`;

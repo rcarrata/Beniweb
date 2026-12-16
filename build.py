@@ -143,6 +143,7 @@ def build(src: Path = SRC, out: Path = OUT) -> dict:
                 root=root, home="./" if page["id"] == "index" else "../",
                 css=css, bbox=bbox, img=img, srcset=srcset,
                 jsonld=lambda tt: jsonld(site, tt, dims),
+                icon=lambda n: Markup(f'<svg class="i" aria-hidden="true"><use href="#i-{n}"/></svg>'),
                 js_config=Markup(json.dumps(js, ensure_ascii=False).replace("</", "<\\/")))
             d = out / t["path"] / page["url_path"]
             d.mkdir(parents=True, exist_ok=True)

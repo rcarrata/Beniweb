@@ -21,21 +21,56 @@
   },
   "hero": {
     "place": "Benicàssim · Heliópolis beach",
-    "title": "A small flat, <em>two minutes</em> from the sea.",
-    "lead": "Miraplaya apartments, fourth floor, on Heliópolis beach. A terrace open to the Mediterranean and the hills, and a path straight onto the sand. Let by the month from October to June, and by the fortnight or month in summer.",
+    "title": "Wake up by the Mediterranean",
+    "lead": "Apartment with a sea-view terrace in the Miraplaya complex, a two-minute walk from Heliópolis beach in Benicàssim.",
     "cta": "Check availability",
-    "facts": [
-      "2 min to the beach, direct access",
+    "search": "Search dates"
+  },
+  "highlights": [
+    [
+      "beach",
+      "Beach in 2 minutes",
+      "Direct access from the complex"
+    ],
+    [
+      "sun",
       "12 m² terrace",
-      "Pool and parking",
-      "Sleeps up to 4"
+      "Sea and mountain views"
+    ],
+    [
+      "pool",
+      "Swimming pool",
+      "Large and children's pool, open all summer"
+    ],
+    [
+      "car",
+      "Parking included",
+      "Your own space inside the complex"
+    ],
+    [
+      "air",
+      "Comfort all year",
+      "Air conditioning and heating"
+    ],
+    [
+      "guests",
+      "Sleeps 4",
+      "Bedroom plus sofa bed in the living room"
     ]
+  ],
+  "eyebrow": {
+    "flat": "Your home by the beach",
+    "gallery": "Gallery",
+    "community": "Miraplaya complex",
+    "location": "Heliópolis · La Curva",
+    "prices": "Rates",
+    "book": "Availability"
   },
   "flat": {
     "title": "The flat",
     "body": [
-      "A bright, easy flat. The living and dining room opens onto a 12 m² terrace with clear views of the sea and the mountains, and the separate kitchen opens onto it too. It is where everything ends up happening: morning coffee, dinner in the evening breeze.",
-      "New air conditioning, ceiling fans, aluminium windows and tiled floors keep it cool in summer and comfortable the rest of the year."
+      "A bright apartment made for enjoying the sea all year round. The living and dining room opens onto a generous 12 m² terrace with open views of the sea and the mountains, and the kitchen leads straight onto it: the perfect spot for morning coffee and dinners in the evening breeze.",
+      "New air conditioning, heating and ceiling fans: cool in summer, cosy in winter."
     ],
     "rooms_title": "Layout",
     "rooms": [
@@ -64,7 +99,7 @@
     "specs": [
       [
         "Size",
-        "94 m² built · 59 m² usable"
+        "94 m² built"
       ],
       [
         "Floor",
@@ -75,10 +110,6 @@
         "Step-free, suitable for reduced mobility"
       ],
       [
-        "Orientation",
-        "North"
-      ],
-      [
         "Climate",
         "Air conditioning, heating and ceiling fans"
       ],
@@ -86,7 +117,8 @@
         "Parking",
         "Garage space included"
       ]
-    ]
+    ],
+    "heading": "Light, terrace and sea"
   },
   "gallery": {
     "title": "Photos",
@@ -203,15 +235,15 @@
       ]
     ],
     "notes": [
-      "Water and electricity are charged separately, by use.",
-      "Outside summer the flat is let as a seasonal rental, which requires a stated reason for the stay (work, study, etc.).",
-      "No smoking inside the flat.",
+      "Utilities (water and electricity) charged by use.",
+      "October to June: seasonal rental for stays for work, study or similar.",
+      "Smoke-free apartment.",
       "No pets."
     ]
   },
   "book": {
     "title": "Request dates",
-    "lead": "Pick your dates on the calendar or type them in the form. This is not a booking yet: we will answer you as soon as possible to confirm.",
+    "lead": "Choose your dates on the calendar or in the form and we will confirm availability as soon as possible.",
     "legend_busy": "Taken",
     "legend_free": "Free",
     "legend_pick": "Your dates",

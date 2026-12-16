@@ -21,21 +21,56 @@
   },
   "hero": {
     "place": "Benicàssim · Strand Heliópolis",
-    "title": "Eine kleine Wohnung, <em>zwei Minuten</em> vom Meer.",
-    "lead": "Anlage Miraplaya, vierter Stock, am Strand Heliópolis. Eine Terrasse zum Mittelmeer und zu den Bergen, und ein direkter Weg zum Sand. Von Oktober bis Juni monatsweise zu mieten, im Sommer für zwei Wochen oder einen Monat.",
+    "title": "Aufwachen am Mittelmeer",
+    "lead": "Wohnung mit Meerblick-Terrasse in der Anlage Miraplaya, zwei Gehminuten vom Strand Heliópolis in Benicàssim.",
     "cta": "Verfügbarkeit prüfen",
-    "facts": [
-      "2 Min. zum Strand, direkter Zugang",
+    "search": "Termine suchen"
+  },
+  "highlights": [
+    [
+      "beach",
+      "Strand in 2 Minuten",
+      "Direkter Zugang aus der Anlage"
+    ],
+    [
+      "sun",
       "12 m² Terrasse",
-      "Pool und Stellplatz",
-      "Bis zu 4 Personen"
+      "Meer- und Bergblick"
+    ],
+    [
+      "pool",
+      "Pool",
+      "Großes Becken und Kinderbecken, den ganzen Sommer"
+    ],
+    [
+      "car",
+      "Stellplatz inklusive",
+      "Eigener Platz in der Anlage"
+    ],
+    [
+      "air",
+      "Ganzjährig komfortabel",
+      "Klimaanlage und Heizung"
+    ],
+    [
+      "guests",
+      "Bis zu 4 Personen",
+      "Schlafzimmer und Schlafsofa im Wohnzimmer"
     ]
+  ],
+  "eyebrow": {
+    "flat": "Ihr Zuhause am Strand",
+    "gallery": "Galerie",
+    "community": "Anlage Miraplaya",
+    "location": "Heliópolis · La Curva",
+    "prices": "Preise",
+    "book": "Verfügbarkeit"
   },
   "flat": {
     "title": "Die Wohnung",
     "body": [
-      "Eine helle, unkomplizierte Wohnung. Das Wohn- und Esszimmer öffnet sich auf eine 12 m² große Terrasse mit freiem Blick auf Meer und Berge; auch die separate Küche hat einen Zugang dorthin. Hier spielt sich alles ab: der Kaffee am Morgen, das Abendessen in der Abendbrise.",
-      "Neue Klimaanlage, Deckenventilatoren, Aluminiumfenster und Fliesenböden: kühl im Sommer, angenehm das ganze Jahr."
+      "Eine helle Wohnung, gemacht, um das Meer das ganze Jahr zu genießen. Das Wohn- und Esszimmer öffnet sich auf eine großzügige 12 m² Terrasse mit freiem Blick auf Meer und Berge, und die Küche führt direkt hinaus: perfekt für den Morgenkaffee und Abendessen in der Abendbrise.",
+      "Neue Klimaanlage, Heizung und Deckenventilatoren: kühl im Sommer, gemütlich im Winter."
     ],
     "rooms_title": "Aufteilung",
     "rooms": [
@@ -64,7 +99,7 @@
     "specs": [
       [
         "Fläche",
-        "94 m² Bruttofläche · 59 m² Wohnfläche"
+        "94 m² Wohnfläche (brutto)"
       ],
       [
         "Etage",
@@ -75,10 +110,6 @@
         "Barrierefrei"
       ],
       [
-        "Ausrichtung",
-        "Norden"
-      ],
-      [
         "Klima",
         "Klimaanlage, Heizung und Deckenventilatoren"
       ],
@@ -86,7 +117,8 @@
         "Parken",
         "Garagenstellplatz inklusive"
       ]
-    ]
+    ],
+    "heading": "Licht, Terrasse und Meer"
   },
   "gallery": {
     "title": "Fotos",
@@ -203,15 +235,15 @@
       ]
     ],
     "notes": [
-      "Wasser und Strom werden nach Verbrauch extra berechnet.",
-      "Außerhalb des Sommers als Saisonmiete mit begründetem Aufenthaltszweck (Arbeit, Studium usw.).",
-      "Rauchen in der Wohnung nicht erlaubt.",
+      "Nebenkosten (Wasser und Strom) nach Verbrauch.",
+      "Oktober bis Juni: Saisonmiete für Aufenthalte wegen Arbeit, Studium usw.",
+      "Nichtraucherwohnung.",
       "Keine Haustiere."
     ]
   },
   "book": {
     "title": "Termine anfragen",
-    "lead": "Wählen Sie Ihre Daten im Kalender oder tragen Sie sie im Formular ein. Das ist noch keine Buchung: Wir antworten Ihnen so schnell wie möglich und bestätigen dann.",
+    "lead": "Wählen Sie Ihre Daten im Kalender oder im Formular, und wir bestätigen die Verfügbarkeit so schnell wie möglich.",
     "legend_busy": "Belegt",
     "legend_free": "Frei",
     "legend_pick": "Ihre Auswahl",

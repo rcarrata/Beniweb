@@ -156,6 +156,23 @@
     say(""); return true;
   }
 
+  /* hero search bar: carry dates and guests into the request form */
+  const search = $(".search");
+  if (search) {
+    search.elements.from.min = search.elements.to.min = todayIso;
+    search.elements.from.addEventListener("change", () => { search.elements.to.min = search.elements.from.value || todayIso; });
+    search.addEventListener("submit", e => {
+      e.preventDefault();
+      const s = search.elements;
+      if (s.from.value) inFrom.value = s.from.value;
+      if (s.to.value) inTo.value = s.to.value;
+      form.elements.guests.value = s.guests.value;
+      inFrom.dispatchEvent(new Event("change"));
+      $("#solicitar").scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+      setTimeout(() => form.elements.name.focus({ preventScroll: true }), 600);
+    });
+  }
+
   render();
   if (S.endpoint) {
     fetch(`${S.endpoint}?action=busy`, { method: "GET" })

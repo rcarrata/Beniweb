@@ -21,21 +21,56 @@
   },
   "hero": {
     "place": "Benicàssim · Platja d'Heliòpolis",
-    "title": "Un pis menudet, <em>a dos minuts</em> de la mar.",
-    "lead": "Apartaments Miraplaya, quarta planta, a la platja d'Heliòpolis. Terrassa oberta a la Mediterrània i a la muntanya, i accés directe a l'arena. Es lloga per mesos d'octubre a juny, i per quinzenes o mesos a l'estiu.",
-    "cta": "Consultar disponibilitat",
-    "facts": [
-      "2 min a la platja, accés directe",
+    "title": "Desperta't davant de la Mediterrània",
+    "lead": "Apartament amb terrassa i vistes a la mar als Apartaments Miraplaya, a dos minuts a peu de la platja d'Heliòpolis, a Benicàssim.",
+    "cta": "Veure disponibilitat",
+    "search": "Buscar dates"
+  },
+  "highlights": [
+    [
+      "beach",
+      "Platja a 2 minuts",
+      "Accés directe des de la urbanització"
+    ],
+    [
+      "sun",
       "Terrassa de 12 m²",
-      "Piscina i aparcament",
-      "Fins a 4 persones"
+      "Vistes a la mar i a la muntanya"
+    ],
+    [
+      "pool",
+      "Piscina",
+      "Gran i infantil, oberta tot l'estiu"
+    ],
+    [
+      "car",
+      "Garatge inclòs",
+      "Plaça pròpia dins del recinte"
+    ],
+    [
+      "air",
+      "Confort tot l'any",
+      "Aire condicionat i calefacció"
+    ],
+    [
+      "guests",
+      "Fins a 4 persones",
+      "Dormitori i saló amb sofà-llit"
     ]
+  ],
+  "eyebrow": {
+    "flat": "La teua casa a la platja",
+    "gallery": "Galeria",
+    "community": "Urbanització Miraplaya",
+    "location": "Heliòpolis · La Curva",
+    "prices": "Tarifes",
+    "book": "Disponibilitat"
   },
   "flat": {
     "title": "El pis",
     "body": [
-      "Un apartament lluminós i fàcil de viure. El saló-menjador dona a una terrassa de 12 m² amb vistes netes a la mar i a la muntanya; la cuina, independent, també hi ix. És on acaba passant tot: el café del matí, el sopar amb la marinada de la vesprada.",
-      "Aire condicionat nou, ventiladors de sostre, finestres d'alumini i sòl de gres: fresc a l'estiu i còmode la resta de l'any."
+      "Un apartament lluminós, pensat per a gaudir de la mar tot l'any. El saló-menjador s'obri a una àmplia terrassa de 12 m² amb vistes netes a la mar i a la muntanya, i la cuina hi té eixida directa: el lloc perfecte per al café del matí i els sopars amb la marinada de la vesprada.",
+      "Aire condicionat nou, calefacció i ventiladors de sostre: fresc a l'estiu i acollidor a l'hivern."
     ],
     "rooms_title": "Distribució",
     "rooms": [
@@ -64,7 +99,7 @@
     "specs": [
       [
         "Superfície",
-        "94 m² construïts · 59 m² útils"
+        "94 m² construïts"
       ],
       [
         "Planta",
@@ -75,10 +110,6 @@
         "Accés adaptat a mobilitat reduïda"
       ],
       [
-        "Orientació",
-        "Nord"
-      ],
-      [
         "Clima",
         "Aire condicionat, calefacció i ventiladors de sostre"
       ],
@@ -86,7 +117,8 @@
         "Garatge",
         "Plaça inclosa en el preu"
       ]
-    ]
+    ],
+    "heading": "Llum, terrassa i mar"
   },
   "gallery": {
     "title": "Fotos",
@@ -203,15 +235,15 @@
       ]
     ],
     "notes": [
-      "Aigua i llum a banda, segons consum.",
-      "Fora de l'estiu es lloga com a lloguer de temporada, justificant el motiu de l'estada.",
-      "No es fuma dins del pis.",
-      "No s'admeten mascotes."
+      "Subministraments (aigua i llum) segons consum.",
+      "D'octubre a juny, lloguer de temporada per a estades per treball, estudis o altres motius.",
+      "Pis lliure de fum.",
+      "Sense mascotes."
     ]
   },
   "book": {
     "title": "Sol·licitar dates",
-    "lead": "Tria les dates al calendari o escriu-les al formulari. Encara no és una reserva: et respondrem com més prompte millor per a confirmar-la.",
+    "lead": "Tria les dates al calendari o al formulari i et confirmem la disponibilitat com més prompte millor.",
     "legend_busy": "Ocupat",
     "legend_free": "Lliure",
     "legend_pick": "La teua selecció",
