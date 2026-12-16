@@ -13,7 +13,7 @@
   <figure class="hero-media">{{ img(site.hero_photo, "100vw", eager=True) }}</figure>
   <div class="hero-inner">
     <div class="hero-copy">
-    <p class="pill">{{ icon("pin") }}{{ t.hero.place }}</p>
+    <a class="pill" href="{{ site.map.gmaps }}" target="_blank" rel="noopener">{{ icon("pin") }}{{ t.hero.place }}</a>
     <h1>{{ t.hero.title }}</h1>
     <p class="hero-lead">{{ t.hero.lead }}</p>
     </div>

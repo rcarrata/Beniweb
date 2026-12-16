@@ -16,7 +16,8 @@
   "map": {
     "lat": 40.0169,
     "lon": 0.0396,
-    "zoom": 15
+    "zoom": 15,
+    "gmaps": "https://www.google.com/maps/search/?api=1&query=Playa%20Heli%C3%B3polis%2C%20Benic%C3%A0ssim"
   },
   "hero_photo": "playa-amanecer",
   "photos": [
@@ -85,7 +86,7 @@
       "wide"
     ]
   ],
-  "flat_photo": "terraza-2",
+  "flat_photo": "terraza-mar",
   "community_photo": "piscina-1",
   "location_photo": "acceso-playa",
   "nav": [
