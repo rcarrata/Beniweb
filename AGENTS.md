@@ -44,7 +44,8 @@ python3 -m pytest -q              # all tests (Python + node)
 ```
 
 Deploy = push to `main`. `.github/workflows/pages.yml` runs the tests, builds and publishes
-`_site/` to GitHub Pages. `_site/` is never committed.
+`_site/` to GitHub Pages (Settings → Pages → Source: GitHub Actions). `_site/` is never committed.
+The GitHub integration used by agents cannot re-run workflows or change Pages settings; a new push re-deploys.
 
 ## Rules
 
