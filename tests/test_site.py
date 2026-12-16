@@ -203,3 +203,80 @@ def test_javascript_parses(tmp_path):
 def test_apps_script_unit_tests():
     exe = node()
     subprocess.run([exe, "--test", str(ROOT / "tests" / "apps_script.test.js")], check=True)
+
+
+# ---------- guest area ----------
+
+def test_guest_vault_roundtrip_python_and_browser(tmp_path, monkeypatch):
+    sys.path.insert(0, str(ROOT / "tools"))
+    import guest_vault as gv
+    vault = tmp_path / "vault.json"
+    data = tmp_path / "data.json"
+    data.write_text(json.dumps({"contacts": [{"name": "Test", "email": "t@example.com"}], "items": [], "notes": {}}))
+    monkeypatch.setenv("GUEST_VAULT_NEW_PASSWORD", "admin-pass-1234")
+    gv.main(["--vault", str(vault), "init", "--user", "Admin", str(data)])
+    monkeypatch.setenv("GUEST_VAULT_PASSWORD", "admin-pass-1234")
+    monkeypatch.setenv("GUEST_VAULT_NEW_PASSWORD", "guest-pass-5678")
+    gv.main(["--vault", str(vault), "add-user", "invitado", "--as", "admin"])
+    raw = vault.read_text()
+    assert "t@example.com" not in raw and "Test" not in raw, "vault must not contain plaintext"
+    v = json.loads(raw)
+    assert set(v["users"]) == {"admin", "invitado"}
+    # the browser code opens it with either user, and rejects a wrong password
+    exe = node()
+    for user, pw in (("invitado", "guest-pass-5678"), ("ADMIN", "admin-pass-1234")):
+        out = subprocess.run([exe, str(ROOT / "tests" / "guest_open.js"), str(vault), user, pw],
+                             check=True, capture_output=True, text=True).stdout
+        assert json.loads(out)["contacts"][0]["email"] == "t@example.com"
+    bad = subprocess.run([exe, str(ROOT / "tests" / "guest_open.js"), str(vault), "invitado", "nope"],
+                         capture_output=True, text=True)
+    assert bad.returncode == 3 and "auth" in bad.stderr
+
+
+def test_committed_vault_is_encrypted_and_published(out):
+    vault = SRC / "guest" / "vault.json"
+    assert vault.exists(), "src/guest/vault.json missing: run tools/guest_vault.py init"
+    raw = vault.read_text()
+    assert "@" not in raw and "+34" not in raw, "vault looks like it holds plaintext"
+    v = json.loads(raw)
+    assert v["iter"] >= 300_000 and v["users"], "weak or empty vault"
+    assert (out / "guest" / "vault.json").read_text() == raw
+    for t in LANGS:
+        assert (out / t["path"] / "huespedes" / "index.html").exists()
+    assert "huespedes" not in (out / "sitemap.xml").read_text(), "private page must stay out of the sitemap"
+
+
+def test_guest_login_in_a_phone_browser(tmp_path, monkeypatch):
+    """Real login on the built page (skipped where Playwright isn't installed, e.g. CI)."""
+    import functools
+    import http.server
+    import threading
+    exe = node()
+    if subprocess.run([exe, "-e", "require('playwright')"], capture_output=True).returncode:
+        pytest.skip("playwright is not installed")
+    sys.path.insert(0, str(ROOT / "tools"))
+    import guest_vault as gv
+    site = tmp_path / "site"
+    build.build(SRC, site)
+    data = tmp_path / "data.json"
+    data.write_text(json.dumps({
+        "contacts": [{"name": "Test", "phone": "+34 600 000 000", "email": "t@example.com"}],
+        "items": [{"icon": "wifi", "label": {"es": "WiFi"}, "value": "clave"}],
+        "notes": {"es": ["Hola"]}}))
+    monkeypatch.setenv("GUEST_VAULT_NEW_PASSWORD", "guest-pass-5678")
+    (site / "guest" / "vault.json").unlink()
+    gv.main(["--vault", str(site / "guest" / "vault.json"), "init", "--user", "invitado", str(data)])
+    handler = functools.partial(http.server.SimpleHTTPRequestHandler, directory=str(site))
+    handler.log_message = lambda *a: None
+    srv = http.server.ThreadingHTTPServer(("127.0.0.1", 0), handler)
+    threading.Thread(target=srv.serve_forever, daemon=True).start()
+    try:
+        url = f"http://127.0.0.1:{srv.server_port}/es/huespedes/"
+        res = json.loads(subprocess.run([exe, str(ROOT / "tests" / "guest_browser.js"), url, "invitado",
+                                         "guest-pass-5678"], capture_output=True, text=True,
+                                        timeout=90, cwd=ROOT).stdout)
+    finally:
+        srv.shutdown()
+    assert "failed" not in res and not res["errors"], res
+    assert {"tel:+34600000000", "https://wa.me/34600000000", "mailto:t@example.com"} <= set(res["links"])
+    assert not res["overflow"], "guest page scrolls sideways on a phone"

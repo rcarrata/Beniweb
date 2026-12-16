@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{#- Private guest area. The content is encrypted in src/guest/vault.json and opened in the
+    browser by src/guest.js after login. Edit it with tools/guest_vault.py (skill: guest-area). -#}
+{% block head %}<meta name="robots" content="noindex">{% endblock %}
+{% block body_class %}page-guest{% endblock %}
+{% block content %}
+<section class="sec guest" data-vault="{{ root }}guest/vault.json" aria-labelledby="h-guest">
+  <header class="guest-top">
+    <p class="eyebrow">{{ icon("lock") }}{{ t.guest.eyebrow }}</p>
+    <h1 id="h-guest">{{ t.guest.title }}</h1>
+    <p class="body-lg">{{ t.guest.lead }}</p>
+  </header>
+
+  <div class="guest-login card">
+    <form novalidate autocomplete="on">
+      <label>{{ t.guest.user }}<input name="user" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false" required></label>
+      <label>{{ t.guest.password }}
+        <span class="pw">
+          <input name="password" type="password" autocomplete="current-password" required>
+          <button type="button" class="pw-toggle" aria-pressed="false" aria-label="{{ t.guest.show }}">{{ icon("eye") }}</button>
+        </span>
+      </label>
+      <p class="form-msg" role="alert"></p>
+      <button class="btn btn-block" type="submit">{{ icon("lock") }}{{ t.guest.login }}</button>
+    </form>
+    <p class="guest-help">{{ t.guest.help }}</p>
+  </div>
+
+  <div class="guest-content" hidden aria-live="polite"></div>
+</section>
+{% endblock %}
+{% block scripts %}<script src="{{ root }}guest.js" defer></script>{% endblock %}

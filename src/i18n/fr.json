@@ -7,6 +7,10 @@
     "index": {
       "title": "Appartement près de la plage d'Heliópolis · Benicàssim",
       "description": "Appartement d'une chambre avec terrasse vue mer, à deux minutes de la plage d'Heliópolis (résidence Miraplaya, Benicàssim). Piscine, parking, location au mois et saisonnière."
+    },
+    "huespedes": {
+      "title": "Espace hôtes · Miraplaya",
+      "description": "Accès privé pour les hôtes de Miraplaya : contacts et informations utiles pour votre séjour."
     }
   },
   "skip": "Aller au contenu",
@@ -17,7 +21,8 @@
     "community": "Résidence",
     "location": "Situation",
     "prices": "Tarifs",
-    "book": "Demander des dates"
+    "book": "Demander des dates",
+    "guest": "Hôtes"
   },
   "hero": {
     "place": "Benicàssim · Plage d'Heliópolis",
@@ -289,5 +294,28 @@
     "reg": "N° d'enregistrement de location saisonnière",
     "contact": "Contact",
     "made": "Benicàssim, Castelló, Espagne"
+  },
+  "guest": {
+    "eyebrow": "Accès privé",
+    "title": "Espace hôtes",
+    "lead": "Tout ce qu'il vous faut pendant votre séjour : nos téléphones, e-mails et informations utiles, au même endroit.",
+    "user": "Identifiant",
+    "password": "Mot de passe",
+    "show": "Afficher le mot de passe",
+    "login": "Se connecter",
+    "checking": "Vérification…",
+    "error": "Identifiant ou mot de passe incorrect.",
+    "unsupported": "Impossible d'ouvrir. Essayez avec un navigateur à jour.",
+    "help": "Nous vous envoyons vos identifiants à la confirmation du séjour.",
+    "welcome": "Bienvenue à Miraplaya !",
+    "logout": "Se déconnecter",
+    "contacts": "Contact",
+    "call": "Appeler",
+    "whatsapp": "WhatsApp",
+    "email": "E-mail",
+    "info": "Informations utiles",
+    "notes": "Pendant votre séjour",
+    "copy": "Copier",
+    "copied": "Copié"
   }
 }

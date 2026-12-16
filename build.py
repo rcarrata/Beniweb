@@ -137,11 +137,12 @@ def build(src: Path = SRC, out: Path = OUT) -> dict:
                 a += ' fetchpriority="high"' if eager else ' loading="lazy"'
                 return Markup(f"<img {a}>")
 
-            js = {"endpoint": site["form_endpoint"], "t": {"lang": t["lang"], **t["book"]}}
+            js = {"endpoint": site["form_endpoint"], "t": {"lang": t["lang"], **t["book"]}, "g": t["guest"]}
+            page_css = Markup(css.replace("url(../fonts/", f"url({root}fonts/"))
             html = tpl.render(
                 t=t, p=t["pages"][page["id"]], page=page, site=site, langs=langs,
                 root=root, home="./" if page["id"] == "index" else "../",
-                css=css, bbox=bbox, img=img, srcset=srcset,
+                css=page_css, bbox=bbox, img=img, srcset=srcset,
                 jsonld=lambda tt: jsonld(site, tt, dims),
                 icon=lambda n: Markup(f'<svg class="i" aria-hidden="true"><use href="#i-{n}"/></svg>'),
                 js_config=Markup(json.dumps(js, ensure_ascii=False).replace("</", "<\\/")))
@@ -157,6 +158,10 @@ def build(src: Path = SRC, out: Path = OUT) -> dict:
 def write_static(site, langs, pages, src, out):
     shutil.copytree(src / "fonts", out / "fonts")
     shutil.copy(src / "app.js", out / "app.js")
+    shutil.copy(src / "guest.js", out / "guest.js")
+    if (src / "guest" / "vault.json").exists():
+        (out / "guest").mkdir(exist_ok=True)
+        shutil.copy(src / "guest" / "vault.json", out / "guest" / "vault.json")
     (out / ".nojekyll").write_text("")
     (out / "favicon.svg").write_text(
         '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="6" fill="#1e4a56"/>'
@@ -187,7 +192,8 @@ location.replace("{prefix}"+s+"/"+location.hash)}})();</script>
     (out / "index.html").write_text(chooser(""))
     (out / "404.html").write_text(chooser(base_path))
     (out / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {site['base_url']}/sitemap.xml\n")
-    urls = "".join(f"<url><loc>{site['base_url']}/{t['path']}/{p['url_path']}</loc></url>" for p in pages for t in langs)
+    urls = "".join(f"<url><loc>{site['base_url']}/{t['path']}/{p['url_path']}</loc></url>"
+                   for p in pages if p["id"] not in site.get("private_pages", []) for t in langs)
     (out / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>'
                                      '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + urls + "</urlset>")
 

@@ -12,9 +12,11 @@
 <section class="hero">
   <figure class="hero-media">{{ img(site.hero_photo, "100vw", eager=True) }}</figure>
   <div class="hero-inner">
+    <div class="hero-copy">
     <p class="pill">{{ icon("pin") }}{{ t.hero.place }}</p>
     <h1>{{ t.hero.title }}</h1>
     <p class="hero-lead">{{ t.hero.lead }}</p>
+    </div>
     <form class="search" action="#solicitar" aria-label="{{ t.hero.search }}">
       <label><span>{{ t.book.f_from }}</span><input type="date" name="from"></label>
       <label><span>{{ t.book.f_to }}</span><input type="date" name="to"></label>

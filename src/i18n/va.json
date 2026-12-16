@@ -7,6 +7,10 @@
     "index": {
       "title": "Pis al costat de la platja d'Heliòpolis · Benicàssim",
       "description": "Pis d'un dormitori amb terrassa i vistes a la mar, a dos minuts de la platja d'Heliòpolis (Apartaments Miraplaya, Benicàssim). Piscina, aparcament i lloguer de temporada."
+    },
+    "huespedes": {
+      "title": "Zona d'hostes · Miraplaya",
+      "description": "Accés privat per als hostes de Miraplaya: contactes i dades útils per a la teua estada."
     }
   },
   "skip": "Salta al contingut",
@@ -17,7 +21,8 @@
     "community": "Urbanització",
     "location": "Ubicació",
     "prices": "Preus",
-    "book": "Sol·licitar dates"
+    "book": "Sol·licitar dates",
+    "guest": "Hostes"
   },
   "hero": {
     "place": "Benicàssim · Platja d'Heliòpolis",
@@ -289,5 +294,28 @@
     "reg": "Núm. de registre de lloguer de temporada",
     "contact": "Contacte",
     "made": "Benicàssim, Castelló"
+  },
+  "guest": {
+    "eyebrow": "Accés privat",
+    "title": "Zona d'hostes",
+    "lead": "Tot el que necessites durant la teua estada: els nostres telèfons, correus i dades útils, en un sol lloc.",
+    "user": "Usuari",
+    "password": "Contrasenya",
+    "show": "Mostra la contrasenya",
+    "login": "Entra",
+    "checking": "S'està comprovant…",
+    "error": "Usuari o contrasenya incorrectes.",
+    "unsupported": "No s'ha pogut obrir. Prova amb un navegador actualitzat.",
+    "help": "T'enviem l'usuari i la contrasenya en confirmar l'estada.",
+    "welcome": "Benvingut a Miraplaya!",
+    "logout": "Ix",
+    "contacts": "Contacte",
+    "call": "Telefona",
+    "whatsapp": "WhatsApp",
+    "email": "Correu",
+    "info": "Informació útil",
+    "notes": "Durant la teua estada",
+    "copy": "Copia",
+    "copied": "Copiat"
   }
 }

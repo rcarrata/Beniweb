@@ -1,6 +1,6 @@
 # 0005. No login until we know what it protects
 
-- Status: Proposed
+- Status: Superseded by 0007
 - Date: 2026-12-16
 
 ## Context

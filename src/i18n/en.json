@@ -7,6 +7,10 @@
     "index": {
       "title": "Flat by Heliópolis beach · Benicàssim",
       "description": "One-bedroom flat with a sea-view terrace, two minutes from Heliópolis beach (Miraplaya apartments, Benicàssim). Pool, parking, monthly and seasonal stays."
+    },
+    "huespedes": {
+      "title": "Guest area · Miraplaya",
+      "description": "Private access for Miraplaya guests: contacts and useful details for your stay."
     }
   },
   "skip": "Skip to content",
@@ -17,7 +21,8 @@
     "community": "Grounds",
     "location": "Location",
     "prices": "Prices",
-    "book": "Request dates"
+    "book": "Request dates",
+    "guest": "Guests"
   },
   "hero": {
     "place": "Benicàssim · Heliópolis beach",
@@ -289,5 +294,28 @@
     "reg": "Seasonal rental registration no.",
     "contact": "Contact",
     "made": "Benicàssim, Castelló, Spain"
+  },
+  "guest": {
+    "eyebrow": "Private access",
+    "title": "Guest area",
+    "lead": "Everything you need during your stay: our phone numbers, emails and useful details, in one place.",
+    "user": "Username",
+    "password": "Password",
+    "show": "Show password",
+    "login": "Sign in",
+    "checking": "Checking…",
+    "error": "Wrong username or password.",
+    "unsupported": "It could not be opened. Please try an up-to-date browser.",
+    "help": "We send you your username and password when your stay is confirmed.",
+    "welcome": "Welcome to Miraplaya!",
+    "logout": "Sign out",
+    "contacts": "Contact",
+    "call": "Call",
+    "whatsapp": "WhatsApp",
+    "email": "Email",
+    "info": "Useful information",
+    "notes": "During your stay",
+    "copy": "Copy",
+    "copied": "Copied"
   }
 }

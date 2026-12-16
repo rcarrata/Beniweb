@@ -76,6 +76,7 @@
   const todayIso = iso(today);
 
   const form = $(".form");
+  if (!form) return; // pages without the request form (e.g. guest area)
   const inFrom = form.elements.from, inTo = form.elements.to;
   inFrom.min = inTo.min = todayIso;
 

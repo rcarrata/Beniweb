@@ -126,5 +126,8 @@
       "Wheelchair accessible",
       "Direct beach access"
     ]
-  }
+  },
+  "private_pages": [
+    "huespedes"
+  ]
 }

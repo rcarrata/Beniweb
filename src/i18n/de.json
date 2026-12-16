@@ -7,6 +7,10 @@
     "index": {
       "title": "Wohnung am Strand von Heliópolis · Benicàssim",
       "description": "Wohnung mit einem Schlafzimmer und Terrasse mit Meerblick, zwei Minuten vom Strand Heliópolis (Anlage Miraplaya, Benicàssim). Pool, Stellplatz, Monats- und Saisonmiete."
+    },
+    "huespedes": {
+      "title": "Gästebereich · Miraplaya",
+      "description": "Privater Zugang für Gäste von Miraplaya: Kontakte und nützliche Infos für Ihren Aufenthalt."
     }
   },
   "skip": "Zum Inhalt",
@@ -17,7 +21,8 @@
     "community": "Anlage",
     "location": "Lage",
     "prices": "Preise",
-    "book": "Termine anfragen"
+    "book": "Termine anfragen",
+    "guest": "Gäste"
   },
   "hero": {
     "place": "Benicàssim · Strand Heliópolis",
@@ -289,5 +294,28 @@
     "reg": "Registrierungsnummer Saisonvermietung",
     "contact": "Kontakt",
     "made": "Benicàssim, Castelló, Spanien"
+  },
+  "guest": {
+    "eyebrow": "Privater Zugang",
+    "title": "Gästebereich",
+    "lead": "Alles, was Sie während Ihres Aufenthalts brauchen: unsere Telefonnummern, E-Mails und nützliche Infos an einem Ort.",
+    "user": "Benutzername",
+    "password": "Passwort",
+    "show": "Passwort anzeigen",
+    "login": "Anmelden",
+    "checking": "Wird geprüft…",
+    "error": "Benutzername oder Passwort falsch.",
+    "unsupported": "Konnte nicht geöffnet werden. Bitte einen aktuellen Browser verwenden.",
+    "help": "Ihre Zugangsdaten erhalten Sie mit der Bestätigung Ihres Aufenthalts.",
+    "welcome": "Willkommen in Miraplaya!",
+    "logout": "Abmelden",
+    "contacts": "Kontakt",
+    "call": "Anrufen",
+    "whatsapp": "WhatsApp",
+    "email": "E-Mail",
+    "info": "Nützliche Infos",
+    "notes": "Während Ihres Aufenthalts",
+    "copy": "Kopieren",
+    "copied": "Kopiert"
   }
 }

@@ -7,6 +7,10 @@
     "index": {
       "title": "Piso junto a la playa de Heliópolis · Benicàssim",
       "description": "Piso de un dormitorio con terraza y vistas al mar, a dos minutos de la playa de Heliópolis (Apartamentos Miraplaya, Benicàssim). Piscina, parking y alquiler de temporada."
+    },
+    "huespedes": {
+      "title": "Zona de huéspedes · Miraplaya",
+      "description": "Acceso privado para huéspedes de Miraplaya: contactos y datos útiles para tu estancia."
     }
   },
   "skip": "Saltar al contenido",
@@ -17,7 +21,8 @@
     "community": "Urbanización",
     "location": "Ubicación",
     "prices": "Precios",
-    "book": "Solicitar fechas"
+    "book": "Solicitar fechas",
+    "guest": "Huéspedes"
   },
   "hero": {
     "place": "Benicàssim · Playa de Heliópolis",
@@ -289,5 +294,28 @@
     "reg": "Nº de registro de alquiler de temporada",
     "contact": "Contacto",
     "made": "Benicàssim, Castelló"
+  },
+  "guest": {
+    "eyebrow": "Acceso privado",
+    "title": "Zona de huéspedes",
+    "lead": "Todo lo que necesitas durante tu estancia: nuestros teléfonos, correos y datos útiles, en un solo sitio.",
+    "user": "Usuario",
+    "password": "Contraseña",
+    "show": "Mostrar contraseña",
+    "login": "Entrar",
+    "checking": "Comprobando…",
+    "error": "Usuario o contraseña incorrectos.",
+    "unsupported": "No se ha podido abrir. Prueba con un navegador actualizado.",
+    "help": "Te enviamos tu usuario y contraseña al confirmar la estancia.",
+    "welcome": "¡Bienvenido a Miraplaya!",
+    "logout": "Salir",
+    "contacts": "Contacto",
+    "call": "Llamar",
+    "whatsapp": "WhatsApp",
+    "email": "Email",
+    "info": "Información útil",
+    "notes": "Durante tu estancia",
+    "copy": "Copiar",
+    "copied": "Copiado"
   }
 }

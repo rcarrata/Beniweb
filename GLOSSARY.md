@@ -21,3 +21,6 @@ Words used in the code, the copy and conversations with the owners.
 | **Page id** | File name in `src/pages/` without `.html`; also the key in `i18n › pages`. `index` = home. |
 | **Layout (photo)** | Gallery cell size: small (2×1), tall (2×2), wide (3×2), big (4×2) on a 6-column grid. |
 | **es / en / fr / de / va** | Language folders. `va` = Valencian, `lang="ca"`. |
+| **Zona de huéspedes** | Private guest area, `/<lang>/huespedes/`. Page id `huespedes`; in code `guest`. |
+| **Vault** | `src/guest/vault.json`: the guest data, encrypted. Each user unlocks it with their own password. |
+| **admin / invitado** | The two vault users: owners (`admin`) and the shared guest login (`invitado`). |
