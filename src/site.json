@@ -11,33 +11,29 @@
   ],
   "default_language": "es",
   "min_days": 11,
-  "form_endpoint": "",
+  "form_endpoint": "https://script.google.com/macros/s/AKfycbxKt5wNhISujEMHK2cSRQsZlOyXVH3cW-ucNLcPFSz9XAiW9_YDFXGOtpODvU3IuxkQ/exec",
   "registration": "ESFCNT0000120200001000000000000000000000007",
   "map": {
     "lat": 40.0169,
     "lon": 0.0396,
     "zoom": 15
   },
-  "hero_photo": "playa-2",
+  "hero_photo": "playa-amanecer",
   "photos": [
     [
-      "playa-2",
+      "playa-amanecer",
       "big"
     ],
     [
-      "vistas-2",
-      ""
+      "terraza-mar",
+      "tall"
     ],
     [
-      "piscina-1",
-      ""
-    ],
-    [
-      "terraza-2",
+      "salon-1",
       "wide"
     ],
     [
-      "cocina-3",
+      "terraza-montana",
       "wide"
     ],
     [
@@ -45,45 +41,53 @@
       "tall"
     ],
     [
+      "terraza-2",
+      "tall"
+    ],
+    [
+      "salon-2",
+      "tall"
+    ],
+    [
+      "cocina-1",
+      "wide"
+    ],
+    [
+      "salon-camas",
+      "wide"
+    ],
+    [
       "cocina-2",
       "tall"
     ],
     [
-      "dormitorio-2",
-      "tall"
-    ],
-    [
       "dormitorio-1",
-      "wide"
-    ],
-    [
-      "playa-3",
-      "wide"
-    ],
-    [
-      "piscina-3",
       "tall"
     ],
     [
-      "vistas-1",
-      ""
+      "acceso-playa",
+      "tall"
     ],
     [
-      "playa-1",
-      ""
+      "piscina-1",
+      "wide"
     ],
     [
-      "piscina-2",
-      ""
+      "paseo",
+      "wide"
     ],
     [
-      "parking-1",
-      ""
+      "terraza-noche",
+      "wide"
+    ],
+    [
+      "chiringuito",
+      "wide"
     ]
   ],
   "flat_photo": "terraza-2",
-  "community_photo": "piscina-2",
-  "location_photo": "playa-1",
+  "community_photo": "piscina-1",
+  "location_photo": "acceso-playa",
   "nav": [
     {
       "key": "flat",
@@ -104,13 +108,13 @@
   ],
   "property": {
     "name": "Apartamentos Miraplaya",
-        "postal_code": "12560",
+    "postal_code": "12560",
     "locality": "Benicàssim",
     "region": "Castelló",
     "country": "ES",
     "bedrooms": 1,
     "bathrooms": 1,
-    "floor_m2": 59,
+    "floor_m2": 68,
     "max_guests": 4,
     "pets_allowed": false,
     "smoking_allowed": false,

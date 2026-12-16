@@ -101,14 +101,14 @@
       ],
       [
         "Salle de bains",
-        "Complète."
+        "Complète et récemment rénovée."
       ]
     ],
     "specs_title": "Fiche",
     "specs": [
       [
         "Surface",
-        "94 m² construits"
+        "68 m² + terrasse de 12 m²"
       ],
       [
         "Étage",
@@ -136,21 +136,22 @@
     "prev": "Précédente",
     "next": "Suivante",
     "captions": {
-      "playa-2": "Plage d'Heliópolis",
-      "playa-3": "Promenade d'Heliópolis",
-      "playa-1": "Accès direct à la plage depuis la résidence",
-      "vistas-1": "La mer depuis l'appartement",
-      "vistas-2": "Vue sur la montagne depuis la terrasse",
-      "terraza-1": "Terrasse",
-      "terraza-2": "La terrasse de 12 m²",
-      "cocina-2": "Cuisine",
-      "cocina-3": "Cuisine",
-      "dormitorio-1": "Chambre",
-      "dormitorio-2": "Chambre",
-      "piscina-1": "Grande piscine et pataugeoire",
-      "piscina-2": "Piscine de la résidence",
-      "piscina-3": "La piscine le soir",
-      "parking-1": "Place de garage"
+      "playa-amanecer": "Lever du soleil sur la plage d'Heliópolis",
+      "terraza-mar": "La mer et la piscine depuis la terrasse",
+      "salon-1": "Séjour lumineux donnant sur la terrasse",
+      "terraza-montana": "Vue sur la montagne depuis la terrasse",
+      "terraza-1": "Coin détente sur la terrasse",
+      "terraza-2": "Terrasse de 12 m² avec table pour manger dehors",
+      "salon-2": "Séjour",
+      "cocina-1": "Cuisine avec plaque, lave-vaisselle et lave-linge",
+      "salon-camas": "Le séjour avec le canapé-lit ouvert : deux lits de plus",
+      "cocina-2": "Cuisine indépendante",
+      "dormitorio-1": "Chambre avec deux lits",
+      "acceso-playa": "Accès direct à la plage",
+      "piscina-1": "Piscine et pataugeoire de la résidence",
+      "paseo": "Promenade du bord de mer",
+      "terraza-noche": "La terrasse le soir",
+      "chiringuito": "Paillote sur la promenade au crépuscule"
     }
   },
   "community": {
@@ -200,6 +201,25 @@
         "environ 10 min en voiture"
       ]
     ],
+    "climate_title": "Le climat",
+    "climate": [
+      [
+        "Hiver",
+        "15 °C",
+        "de maximale moyenne en janvier"
+      ],
+      [
+        "Été",
+        "30 °C",
+        "de maximale moyenne en août"
+      ],
+      [
+        "Soleil",
+        "2 750 h",
+        "de soleil par an"
+      ]
+    ],
+    "climate_source": "Moyennes AEMET 1981–2010, station de Castelló-Almassora.",
     "map_load": "Afficher la carte",
     "map_open": "Ouvrir dans OpenStreetMap",
     "address": "Résidence Miraplaya · Plage Heliópolis, La Curva · 12560 Benicàssim, Espagne",
@@ -340,7 +360,7 @@
     "sections": [
       [
         "Qui sommes-nous",
-        "Ce site présente la location saisonnière d'un appartement de la Résidence Miraplaya (Benicàssim), propriété de Roberto et Raquel, responsables du traitement de vos données. Vous pouvez nous contacter via le formulaire de demande ou en répondant à l'un de nos e-mails."
+        "Ce site présente la location saisonnière d'un appartement de la Résidence Miraplaya (Benicàssim), propriété de Roberto et Raquel, responsables du traitement de vos données. Titulaire du site et responsable du traitement : Roberto Carratalá Sánchez, NIF 48563374R. Vous pouvez nous contacter via le formulaire de demande ou en répondant à l'un de nos e-mails."
       ],
       [
         "Données traitées",

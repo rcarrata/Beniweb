@@ -101,14 +101,14 @@
       ],
       [
         "Bany",
-        "Complet."
+        "Complet i acabat de reformar."
       ]
     ],
     "specs_title": "Fitxa",
     "specs": [
       [
         "Superfície",
-        "94 m² construïts"
+        "68 m² + 12 m² de terrassa"
       ],
       [
         "Planta",
@@ -136,21 +136,22 @@
     "prev": "Anterior",
     "next": "Següent",
     "captions": {
-      "playa-2": "Platja d'Heliòpolis",
-      "playa-3": "Passeig marítim d'Heliòpolis",
-      "playa-1": "Accés directe a la platja des de la urbanització",
-      "vistas-1": "La mar des del pis",
-      "vistas-2": "Vistes a la muntanya des de la terrassa",
-      "terraza-1": "Terrassa",
-      "terraza-2": "La terrassa de 12 m²",
-      "cocina-2": "Cuina",
-      "cocina-3": "Cuina",
-      "dormitorio-1": "Dormitori",
-      "dormitorio-2": "Dormitori",
-      "piscina-1": "Piscina gran i piscina infantil",
-      "piscina-2": "Piscina de la urbanització",
-      "piscina-3": "La piscina de nit",
-      "parking-1": "Plaça de garatge"
+      "playa-amanecer": "Alba a la platja d'Heliòpolis",
+      "terraza-mar": "La mar i la piscina des de la terrassa",
+      "salon-1": "Saló lluminós amb eixida a la terrassa",
+      "terraza-montana": "Vistes a la muntanya des de la terrassa",
+      "terraza-1": "Racó per a descansar a la terrassa",
+      "terraza-2": "Terrassa de 12 m² amb taula per a menjar fora",
+      "salon-2": "Saló",
+      "cocina-1": "Cuina amb vitroceràmica, rentaplats i rentadora",
+      "salon-camas": "El saló amb el sofà llit obert: dos llits més",
+      "cocina-2": "Cuina independent",
+      "dormitorio-1": "Dormitori amb dos llits",
+      "acceso-playa": "Accés directe a la platja",
+      "piscina-1": "Piscina i piscina infantil de la urbanització",
+      "paseo": "Passeig marítim al costat de la platja",
+      "terraza-noche": "La terrassa de nit",
+      "chiringuito": "Xiringuito al passeig, a la posta de sol"
     }
   },
   "community": {
@@ -200,6 +201,25 @@
         "uns 10 min en cotxe"
       ]
     ],
+    "climate_title": "El clima",
+    "climate": [
+      [
+        "Hivern",
+        "15 °C",
+        "de màxima mitjana al gener"
+      ],
+      [
+        "Estiu",
+        "30 °C",
+        "de màxima mitjana a l'agost"
+      ],
+      [
+        "Sol",
+        "2.750 h",
+        "de sol a l'any"
+      ]
+    ],
+    "climate_source": "Mitjanes d'AEMET 1981–2010, estació de Castelló-Almassora.",
     "address": "Apartaments Miraplaya · Platja Heliòpolis, La Curva · 12560 Benicàssim",
     "food_title": "Per a menjar a prop",
     "food": [
@@ -340,7 +360,7 @@
     "sections": [
       [
         "Qui som",
-        "Aquesta web informa sobre el lloguer de temporada d'un pis als Apartaments Miraplaya (Benicàssim), propietat de Roberto i Raquel, que són els responsables del tractament de les teues dades. Pots contactar amb nosaltres amb el formulari de sol·licitud o responent a qualsevol dels nostres correus."
+        "Aquesta web informa sobre el lloguer de temporada d'un pis als Apartaments Miraplaya (Benicàssim), propietat de Roberto i Raquel, que són els responsables del tractament de les teues dades. Titular de la web i responsable del tractament: Roberto Carratalá Sánchez, NIF 48563374R. Pots contactar amb nosaltres amb el formulari de sol·licitud o responent a qualsevol dels nostres correus."
       ],
       [
         "Quines dades tractem",

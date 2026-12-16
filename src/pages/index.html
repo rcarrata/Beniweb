@@ -100,6 +100,11 @@
       <dl class="dist">
         {% for d in t.location.distances %}<div><dt>{{ d[0] }}</dt><dd>{{ d[1] }}</dd></div>{% endfor %}
       </dl>
+      <h3 class="clima-title">{{ icon("sun") }}{{ t.location.climate_title }}</h3>
+      <ul class="clima">
+        {% for c in t.location.climate %}<li><span>{{ c[0] }}</span><strong>{{ c[1] }}</strong><small>{{ c[2] }}</small></li>{% endfor %}
+      </ul>
+      <p class="clima-src">{{ t.location.climate_source }}</p>
     </div>
     <div class="map" data-src="https://www.openstreetmap.org/export/embed.html?bbox={{ bbox }}&amp;layer=mapnik">
       <figure class="map-photo rounded">{{ img(site.location_photo, "(min-width: 960px) 45vw, 100vw") }}</figure>

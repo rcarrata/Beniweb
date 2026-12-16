@@ -101,14 +101,14 @@
       ],
       [
         "Bathroom",
-        "Full bathroom."
+        "Full and newly renovated."
       ]
     ],
     "specs_title": "Details",
     "specs": [
       [
         "Size",
-        "94 m² built"
+        "68 m² + 12 m² terrace"
       ],
       [
         "Floor",
@@ -136,21 +136,22 @@
     "prev": "Previous",
     "next": "Next",
     "captions": {
-      "playa-2": "Heliópolis beach",
-      "playa-3": "Heliópolis seafront promenade",
-      "playa-1": "Direct beach access from the complex",
-      "vistas-1": "The sea from the flat",
-      "vistas-2": "Mountain views from the terrace",
-      "terraza-1": "Terrace",
-      "terraza-2": "The 12 m² terrace",
-      "cocina-2": "Kitchen",
-      "cocina-3": "Kitchen",
-      "dormitorio-1": "Bedroom",
-      "dormitorio-2": "Bedroom",
-      "piscina-1": "Large pool and children's pool",
-      "piscina-2": "Communal pool",
-      "piscina-3": "The pool at night",
-      "parking-1": "Garage space"
+      "playa-amanecer": "Sunrise on Heliópolis beach",
+      "terraza-mar": "The sea and the pool from the terrace",
+      "salon-1": "Bright living room opening onto the terrace",
+      "terraza-montana": "Mountain views from the terrace",
+      "terraza-1": "Lounge corner on the terrace",
+      "terraza-2": "12 m² terrace with an outdoor dining table",
+      "salon-2": "Living room",
+      "cocina-1": "Kitchen with hob, dishwasher and washing machine",
+      "salon-camas": "The living room with the sofa bed open: two more beds",
+      "cocina-2": "Separate kitchen",
+      "dormitorio-1": "Bedroom with two beds",
+      "acceso-playa": "Direct access to the beach",
+      "piscina-1": "The complex's pool and children's pool",
+      "paseo": "Seafront promenade by the beach",
+      "terraza-noche": "The terrace at night",
+      "chiringuito": "Beach bar on the promenade at dusk"
     }
   },
   "community": {
@@ -200,6 +201,25 @@
         "about 10 min by car"
       ]
     ],
+    "climate_title": "The climate",
+    "climate": [
+      [
+        "Winter",
+        "15 °C",
+        "average high in January"
+      ],
+      [
+        "Summer",
+        "30 °C",
+        "average high in August"
+      ],
+      [
+        "Sunshine",
+        "2,750 h",
+        "of sun a year"
+      ]
+    ],
+    "climate_source": "AEMET averages 1981–2010, Castelló-Almassora station.",
     "map_load": "Load map",
     "map_open": "Open in OpenStreetMap",
     "address": "Miraplaya apartments · Heliópolis beach, La Curva · 12560 Benicàssim, Spain",
@@ -340,7 +360,7 @@
     "sections": [
       [
         "Who we are",
-        "This website presents the seasonal rental of a flat at Apartamentos Miraplaya (Benicàssim), owned by Roberto and Raquel, who are the controllers of your data. You can contact us through the request form or by replying to any of our emails."
+        "This website presents the seasonal rental of a flat at Apartamentos Miraplaya (Benicàssim), owned by Roberto and Raquel, who are the controllers of your data. Website owner and data controller: Roberto Carratalá Sánchez, tax ID (NIF) 48563374R. You can contact us through the request form or by replying to any of our emails."
       ],
       [
         "What data we process",

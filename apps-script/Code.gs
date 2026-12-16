@@ -9,15 +9,26 @@
  * Setup and redeploy steps: apps-script/README.md. Decision record: docs/adr/0002.
  */
 
-// Private values live in Project Settings > Script properties (never in this public repo):
-//   OWNERS       comma-separated emails that receive each request
-//   CALENDAR_ID  shared Google Calendar with the stays ('' or missing = no availability)
-//   SHEET_ID     optional Google Sheet to log every request
-const PROPS = (typeof PropertiesService !== 'undefined') ? PropertiesService.getScriptProperties().getProperties() : {};
+// Private values (never in this public repo) come from, in order:
+//   1. Project Settings > Script properties
+//   2. a `Local.gs` file that exists only in the deployed project:  var LOCAL = { OWNERS: '…', … };
+// Keys:
+//   OWNERS         comma-separated emails that receive each request
+//   CALENDAR_ID    Google Calendar with the stays. If missing and CALENDAR_NAME is set, the script
+//                  creates that calendar on first use, shares it with SHARE_WITH and remembers its ID.
+//   CALENDAR_NAME  e.g. 'Miraplaya alquiler'
+//   SHARE_WITH     comma-separated emails that get edit access to the created calendar
+//   SHEET_ID       optional Google Sheet to log every request
+//   SIGNATURE      how the guest email is signed
+const PROPS = Object.assign({},
+  (typeof LOCAL !== 'undefined') ? LOCAL : {},
+  (typeof PropertiesService !== 'undefined') ? PropertiesService.getScriptProperties().getProperties() : {});
 
 const CONFIG = {
   OWNERS: String(PROPS.OWNERS || '').split(',').map(s => s.trim()).filter(Boolean),
   CALENDAR_ID: PROPS.CALENDAR_ID || '',
+  CALENDAR_NAME: PROPS.CALENDAR_NAME || '',
+  SHARE_WITH: String(PROPS.SHARE_WITH || '').split(',').map(s => s.trim()).filter(Boolean),
   // Events whose title starts with this prefix do NOT block dates (e.g. unconfirmed requests).
   PENDING_PREFIX: '[Pendiente]',
   // true: every request also creates a "[Pendiente] …" all-day event in the calendar.
@@ -43,6 +54,7 @@ function doGet(e) {
 
 /** Busy date ranges [start, endExclusive] as YYYY-MM-DD, cached for 10 minutes. */
 function busyRanges_() {
+  ensureCalendar_();
   if (!CONFIG.CALENDAR_ID) return [];
   const cache = CacheService.getScriptCache();
   const hit = cache.get('busy');
@@ -70,6 +82,36 @@ function busyRanges_() {
 
   cache.put('busy', JSON.stringify(ranges), 600);
   return ranges;
+}
+
+/** Creates the stays calendar once (if CALENDAR_NAME is set and there is no CALENDAR_ID) and shares it. */
+function ensureCalendar_() {
+  if (CONFIG.CALENDAR_ID || !CONFIG.CALENDAR_NAME) return;
+  const props = PropertiesService.getScriptProperties();
+  const lock = LockService.getScriptLock();
+  lock.waitLock(20000);
+  try {
+    let id = props.getProperty('CALENDAR_ID');
+    if (!id) {
+      const cal = CalendarApp.createCalendar(CONFIG.CALENDAR_NAME, {
+        summary: 'Estancias del piso. Un evento = días ocupados. Los títulos que empiezan por ' +
+                 CONFIG.PENDING_PREFIX + ' no bloquean.',
+        timeZone: 'Europe/Madrid',
+      });
+      id = cal.getId();
+      props.setProperty('CALENDAR_ID', id);
+      CONFIG.SHARE_WITH.forEach(email => {
+        try { // Calendar REST API with the script's own token: no advanced service to enable.
+          UrlFetchApp.fetch('https://www.googleapis.com/calendar/v3/calendars/' + encodeURIComponent(id) + '/acl', {
+            method: 'post', contentType: 'application/json',
+            headers: { Authorization: 'Bearer ' + ScriptApp.getOAuthToken() },
+            payload: JSON.stringify({ role: 'writer', scope: { type: 'user', value: email } }),
+          });
+        } catch (err) { console.error('share ' + email + ': ' + err); }
+      });
+    }
+    CONFIG.CALENDAR_ID = id;
+  } finally { lock.releaseLock(); }
 }
 
 /* ----------------------------------------------------------------- POST */
@@ -207,6 +249,8 @@ function json_(o) {
 function selfTest() {
   if (!CONFIG.OWNERS.length) throw new Error('Set the OWNERS script property first.');
   console.log('Owners:', CONFIG.OWNERS.join(', '));
+  ensureCalendar_();
+  console.log('Calendar:', CONFIG.CALENDAR_ID || '(none)');
   console.log('Busy ranges:', JSON.stringify(busyRanges_()));
   console.log('Mail quota left today:', MailApp.getRemainingDailyQuota());
 }

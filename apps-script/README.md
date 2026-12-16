@@ -28,6 +28,13 @@ Google Apps Script web app that runs under Roberto's Google account:
 6. Copy the web app URL (`https://script.google.com/macros/s/…/exec`) into
    `src/site.json` → `form_endpoint`, commit and push. The site redeploys itself.
 
+## Current deployment (2026-12-16)
+
+Deployed from Roberto's account as one file: a `var LOCAL = {…}` block (OWNERS, CALENDAR_NAME,
+SHARE_WITH, SIGNATURE) pasted above `Code.gs`. That block lives only in the Apps Script project, never here.
+On first use the script created the calendar **"Miraplaya alquiler"** and shared it with Raquel; its ID is
+stored in the Script properties. An all-day event in that calendar = busy dates on the website.
+
 ## Changing the script later
 
 Edit in the Apps Script editor, then **Deploy → Manage deployments → ✏️ → Version: New version**.

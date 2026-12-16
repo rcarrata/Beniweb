@@ -92,8 +92,7 @@ The GitHub integration used by agents cannot re-run workflows or change Pages se
 
 ## Open questions (update when answered)
 
-- Guest area (ADR 0007): built with users `admin` and `invitado`. Phones, WiFi, concierge and check-in details
-  still to come from the owners.
-- Better photos of the living room and bedroom (current ones are 2023 phone shots, some 567 px wide).
+- Guest area (ADR 0007): users `admin` and `invitado`. WiFi, check-in times and gym access steps still to come.
+- Bathroom was just renovated: new photos pending (the old bathroom photos are deliberately not used).
 - Capacity "up to 4" assumes the bedroom's 2 beds + the trundle sofa bed.
 - Registration number was read from a screenshot; owners should confirm it.

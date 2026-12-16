@@ -101,14 +101,14 @@
       ],
       [
         "Baño",
-        "Completo."
+        "Completo y recién reformado."
       ]
     ],
     "specs_title": "Ficha",
     "specs": [
       [
         "Superficie",
-        "94 m² construidos"
+        "68 m² + 12 m² de terraza"
       ],
       [
         "Planta",
@@ -136,21 +136,22 @@
     "prev": "Anterior",
     "next": "Siguiente",
     "captions": {
-      "playa-2": "Playa de Heliópolis",
-      "playa-3": "Paseo marítimo de Heliópolis",
-      "playa-1": "Acceso directo a la playa desde la urbanización",
-      "vistas-1": "El mar desde el piso",
-      "vistas-2": "Vistas a la montaña desde la terraza",
-      "terraza-1": "Terraza",
-      "terraza-2": "Terraza de 12 m²",
-      "cocina-2": "Cocina",
-      "cocina-3": "Cocina",
-      "dormitorio-1": "Dormitorio",
-      "dormitorio-2": "Dormitorio",
-      "piscina-1": "Piscina grande y piscina infantil",
-      "piscina-2": "Piscina de la urbanización",
-      "piscina-3": "La piscina de noche",
-      "parking-1": "Plaza de garaje"
+      "playa-amanecer": "Amanecer en la playa de Heliópolis",
+      "terraza-mar": "El mar y la piscina desde la terraza",
+      "salon-1": "Salón luminoso con salida a la terraza",
+      "terraza-montana": "Vistas a la montaña desde la terraza",
+      "terraza-1": "Rincón para descansar en la terraza",
+      "terraza-2": "Terraza de 12 m² con mesa para comer fuera",
+      "salon-2": "Salón",
+      "cocina-1": "Cocina con vitrocerámica, lavavajillas y lavadora",
+      "salon-camas": "El salón con el sofá cama abierto: dos camas más",
+      "cocina-2": "Cocina independiente",
+      "dormitorio-1": "Dormitorio con dos camas",
+      "acceso-playa": "Acceso directo a la playa",
+      "piscina-1": "Piscina y piscina infantil de la urbanización",
+      "paseo": "Paseo marítimo junto a la playa",
+      "terraza-noche": "La terraza de noche",
+      "chiringuito": "Chiringuito en el paseo, al atardecer"
     }
   },
   "community": {
@@ -200,6 +201,25 @@
         "unos 10 min en coche"
       ]
     ],
+    "climate_title": "El clima",
+    "climate": [
+      [
+        "Invierno",
+        "15 °C",
+        "de máxima media en enero"
+      ],
+      [
+        "Verano",
+        "30 °C",
+        "de máxima media en agosto"
+      ],
+      [
+        "Sol",
+        "2.750 h",
+        "de sol al año"
+      ]
+    ],
+    "climate_source": "Medias de AEMET 1981–2010, estación de Castelló-Almassora.",
     "map_load": "Cargar mapa",
     "map_open": "Abrir en OpenStreetMap",
     "address": "Apartamentos Miraplaya · Playa Heliópolis, La Curva · 12560 Benicàssim",
@@ -340,7 +360,7 @@
     "sections": [
       [
         "Quiénes somos",
-        "Esta web informa sobre el alquiler de temporada de un piso en Apartamentos Miraplaya (Benicàssim), propiedad de Roberto y Raquel, que son los responsables del tratamiento de tus datos. Puedes contactar con nosotros con el formulario de solicitud o respondiendo a cualquiera de nuestros correos."
+        "Esta web informa sobre el alquiler de temporada de un piso en Apartamentos Miraplaya (Benicàssim), propiedad de Roberto y Raquel, que son los responsables del tratamiento de tus datos. Titular de la web y responsable del tratamiento: Roberto Carratalá Sánchez, NIF 48563374R. Puedes contactar con nosotros con el formulario de solicitud o respondiendo a cualquiera de nuestros correos."
       ],
       [
         "Qué datos tratamos",
