@@ -101,12 +101,12 @@
         {% for d in t.location.distances %}<div><dt>{{ d[0] }}</dt><dd>{{ d[1] }}</dd></div>{% endfor %}
       </dl>
     </div>
-    <div class="map" data-src="https://www.openstreetmap.org/export/embed.html?bbox={{ bbox }}&amp;layer=mapnik&amp;marker={{ site.map.lat }}%2C{{ site.map.lon }}">
+    <div class="map" data-src="https://www.openstreetmap.org/export/embed.html?bbox={{ bbox }}&amp;layer=mapnik">
       <figure class="map-photo rounded">{{ img(site.location_photo, "(min-width: 960px) 45vw, 100vw") }}</figure>
       <address class="addr">{{ icon("pin") }}{{ t.location.address }}</address>
       <div class="map-bar">
         <button type="button" class="btn btn-ghost map-load">{{ t.location.map_load }}</button>
-        <a href="https://www.openstreetmap.org/?mlat={{ site.map.lat }}&amp;mlon={{ site.map.lon }}#map={{ site.map.zoom }}/{{ site.map.lat }}/{{ site.map.lon }}" target="_blank" rel="noopener">{{ t.location.map_open }} ↗</a>
+        <a href="https://www.openstreetmap.org/#map={{ site.map.zoom }}/{{ site.map.lat }}/{{ site.map.lon }}" target="_blank" rel="noopener">{{ t.location.map_open }} ↗</a>
       </div>
     </div>
   </div>

@@ -15,7 +15,7 @@
   "map": {
     "lat": 40.0169,
     "lon": 0.0396,
-    "zoom": 17
+    "zoom": 15
   },
   "hero_photo": "playa-2",
   "photos": [
@@ -103,8 +103,7 @@
   ],
   "property": {
     "name": "Apartamentos Miraplaya",
-    "street": "Av. Ferrandis Salvador, 308",
-    "postal_code": "12560",
+        "postal_code": "12560",
     "locality": "Benicàssim",
     "region": "Castelló",
     "country": "ES",

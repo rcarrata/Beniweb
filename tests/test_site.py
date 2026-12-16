@@ -280,3 +280,11 @@ def test_guest_login_in_a_phone_browser(tmp_path, monkeypatch):
     assert "failed" not in res and not res["errors"], res
     assert {"tel:+34600000000", "https://wa.me/34600000000", "mailto:t@example.com"} <= set(res["links"])
     assert not res["overflow"], "guest page scrolls sideways on a phone"
+
+
+def test_public_pages_keep_private_details_out(out):
+    """Street number, floor, parking space and exact pin belong in the guest area only (AGENTS.md rule 3)."""
+    for page in out.rglob("*.html"):
+        html = page.read_text()
+        for bad in ("Salvador, 308", "Salvador 308", "marker=", "mlat=", "plaza 52", "nº 52"):
+            assert bad.lower() not in html.lower(), f"{page.relative_to(out)} shows private detail {bad!r}"

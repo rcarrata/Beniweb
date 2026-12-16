@@ -15,7 +15,7 @@ Any text can be a plain string (same in every language) or an object keyed by la
   ],
   "items": [
     {"icon": "wifi", "label": {"es": "WiFi", "en": "WiFi"}, "value": "Red: X · Clave: Y"},
-    {"icon": "home", "label": {"es": "Dirección"}, "value": "Av. Ferrandis Salvador 308…",
+    {"icon": "home", "label": {"es": "Dirección"}, "value": "Street, number, floor…",
      "href": "https://maps.google.com/?q=…"},
     {"icon": "alert", "label": {"es": "Emergencias"}, "value": "112", "href": "tel:112", "copy": false}
   ],

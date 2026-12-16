@@ -81,9 +81,9 @@ def jsonld(site: dict, t: dict, dims: dict) -> Markup:
         "name": t["pages"]["index"]["title"], "description": t["pages"]["index"]["description"],
         "url": f"{site['base_url']}/{t['path']}/",
         "image": f"{site['base_url']}/img/{site['hero_photo']}-1600.jpg",
-        "address": {"@type": "PostalAddress", "streetAddress": pr["street"], "postalCode": pr["postal_code"],
+        "address": {"@type": "PostalAddress", "postalCode": pr["postal_code"],
                     "addressLocality": pr["locality"], "addressRegion": pr["region"], "addressCountry": pr["country"]},
-        "geo": {"@type": "GeoCoordinates", "latitude": site["map"]["lat"], "longitude": site["map"]["lon"]},
+        "geo": {"@type": "GeoCoordinates", "latitude": round(site["map"]["lat"], 2), "longitude": round(site["map"]["lon"], 2)},
         "numberOfBedrooms": pr["bedrooms"], "numberOfBathroomsTotal": pr["bathrooms"],
         "floorSize": {"@type": "QuantitativeValue", "value": pr["floor_m2"], "unitCode": "MTK"},
         "occupancy": {"@type": "QuantitativeValue", "maxValue": pr["max_guests"]},
@@ -110,7 +110,7 @@ def build(src: Path = SRC, out: Path = OUT) -> dict:
     css = Markup(minify_css((src / "styles.css").read_text()))
 
     lat, lon = site["map"]["lat"], site["map"]["lon"]
-    bbox = Markup(f"{lon-0.006:.5f}%2C{lat-0.0035:.5f}%2C{lon+0.006:.5f}%2C{lat+0.0035:.5f}")
+    bbox = Markup(f"{lon-0.018:.5f}%2C{lat-0.01:.5f}%2C{lon+0.018:.5f}%2C{lat+0.01:.5f}")  # area, not the block
 
     env = Environment(loader=FileSystemLoader([src / "pages", src / "templates"]),
                       autoescape=True, undefined=StrictUndefined, trim_blocks=True, lstrip_blocks=True)

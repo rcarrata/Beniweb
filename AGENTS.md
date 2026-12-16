@@ -5,7 +5,7 @@ Read this first; it is enough to work without asking for context again.
 
 ## What this is
 
-Public website for a rental flat in **Apartamentos Miraplaya, Av. Ferrandis Salvador 308,
+Public website for a rental flat in **Apartamentos Miraplaya, Av. Ferrandis Salvador,
 Benicàssim** (Heliópolis beach, La Curva). Owners: Roberto and Raquel.
 Live at <https://rcarrata.github.io/Beniweb/> (repo `rcarrata/Beniweb`). Visitors read about the flat, check
 availability and send a **date request** (not an instant booking) that is emailed to both owners.
@@ -59,7 +59,8 @@ The GitHub integration used by agents cannot re-run workflows or change Pages se
 3. **No private data in the repo.** It is public. Owner emails, calendar ID and sheet ID live in
    Apps Script *Script properties*, never in code. Photos must have no EXIF (use `tools/add_photo.py`).
    Owner phones/emails for guests go only in the encrypted vault (`tools/guest_vault.py`); never commit
-   its plaintext or any password.
+   its plaintext or any password. The public pages show the area (Heliópolis, La Curva), never the
+   street number, floor, parking space or an exact map pin: those live in the guest area.
 4. **No new runtime dependencies** (no frameworks, no CDNs, no trackers). Fonts and images are self-hosted.
 5. **Keep it fast:** HTML < 70 KB per page, first view < 700 KB (tested). Images get `width`/`height`,
    `loading="lazy"` except the hero.
