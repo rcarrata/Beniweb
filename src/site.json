@@ -11,7 +11,7 @@
   ],
   "default_language": "es",
   "min_days": 11,
-  "form_endpoint": "https://script.google.com/macros/s/AKfycbxKt5wNhISujEMHK2cSRQsZlOyXVH3cW-ucNLcPFSz9XAiW9_YDFXGOtpODvU3IuxkQ/exec",
+  "form_endpoint": "https://script.google.com/macros/s/AKfycbw-aw141S_N_lXoIBepc5rjkmBuxoPJibTvRQuVExSG9z9kA1c8zaOeoJN5p7Rmy3B2/exec",
   "registration": "ESFCNT0000120200001000000000000000000000007",
   "map": {
     "lat": 40.0169,

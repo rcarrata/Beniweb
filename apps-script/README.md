@@ -38,7 +38,14 @@ Google Apps Script web app that runs under Roberto's Google account:
 - Private settings: the `LOCAL` block at the top of the deployed code and *Project settings → Script properties*.
   They exist only there. GitHub holds the same code without them.
 
-## Current deployment (2026-12-16)
+## Current deployment (2026-12-17)
+
+Since 2026-12-17 the code lives in one file `Beniweb.gs` (the `LOCAL` block on top, then this folder's `Code.gs`),
+deployed as a new **Web app** deployment (execute as Roberto, access: anyone). Its `/exec` URL is in
+`src/site.json › form_endpoint`; the earlier deployment was archived. To update it later use
+*Manage deployments → ✏️ → New version* on that same deployment so the URL stays.
+
+## First deployment (2026-12-16)
 
 Deployed from Roberto's account as one file: a `var LOCAL = {…}` block (OWNERS, CALENDAR_NAME,
 SHARE_WITH, SIGNATURE) pasted above `Code.gs`. That block lives only in the Apps Script project, never here.
