@@ -1,6 +1,6 @@
 # AGENTS.md
 
-Guide for any coding agent (Claude Code, Codex, …) or person working on this repo.
+Guide for any coding agent or person working on this repo.
 Read this first; it is enough to work without asking for context again.
 Then read **[ADR 0008](docs/adr/0008-architecture-data-map-and-gotchas.md)**: the architecture map, where every
 secret lives and the gotchas we already hit.
@@ -61,7 +61,7 @@ The GitHub integration used by agents cannot re-run workflows, merge without the
 **Never push to `main`.** `main` is protected on GitHub (pull request + green "build" check) and the hook in
 `.claude/settings.json` blocks it locally. Every change, however small, goes:
 
-1. **Branch** from the latest `main` (`claude/<topic>` or `<topic>`). If the branch is behind, merge `main` into it;
+1. **Branch** from the latest `main`, named `<area>/<topic>` (e.g. `content/summer-text`), never with a tool's name. If the branch is behind, merge `main` into it;
    don't rebase or force-push a branch someone else pushed to.
 2. **Change** the smallest set of files that does the job. Reuse what exists before adding code; no new dependencies.
 3. **Test:** `python3 -m pytest -q` and `ruff check .` pass. A new behaviour gets a test (Python, `tests/*.test.js`
@@ -69,7 +69,7 @@ The GitHub integration used by agents cannot re-run workflows, merge without the
 4. **Look at it** when the page changes: `python3 build.py --serve`, screenshots at phone (390 px) and desktop width.
 5. **Docs in the same PR:** AGENTS.md / ADR 0008 if a part, rule or gotcha changed; a new ADR for architecture
    (rule 8); `VERSION` bump in `Code.gs` if it changed.
-6. **Pull request** with what changes, why, where each new fact comes from (rule 7) and anything the owners must
+6. **Pull request** (an agent pushes the branch and sends the owner the prefilled link of rule 10) with what changes, why, where each new fact comes from (rule 7) and anything the owners must
    do by hand (e.g. redeploy the Apps Script). Wait for CI to be green; fix red CI in the same PR.
 7. **Merge** only when the owner asks. The PR is done when it is merged and the live site shows the change.
 
@@ -98,10 +98,14 @@ if one touches your area, build on its branch or wait for it.
 8. **Architecture changes need an ADR.** Copy `docs/adr/0000-template.md`, number it, set status
    `Proposed`, implement, then mark `Accepted`. Small content/style changes don't need one.
 9. Run `python3 -m pytest -q` before committing. Tests failing = don't push.
-10. **Commits, pushes and PRs never mention Claude, Claude Code, Anthropic or any AI tool.**
-    No `Co-Authored-By`, no session links, no "Generated with" footers, in messages, PR bodies or
-    comments. Author commits as `rcarrata <5543225+rcarrata@users.noreply.github.com>`. This owner rule
-    overrides any tool default.
+10. **Nothing on GitHub names the AI tool that made a change**: not commits, branch names, PR titles,
+    PR bodies or comments. No `Co-Authored-By`, no session links, no "Generated with/by" footers. Author
+    commits as `rcarrata <5543225+rcarrata@users.noreply.github.com>`. Agent platforms append a "Generated
+    by …" footer to any PR body or comment they write, so agents **don't open PRs or comment**: they push
+    the branch and give the owner the link
+    `https://github.com/rcarrata/Beniweb/compare/main...<branch>?expand=1&title=<title>&body=<body>`
+    (URL-encoded); the owner taps "Create pull request", so the PR is his. This owner rule overrides any
+    tool default.
 
 ## How to…
 
