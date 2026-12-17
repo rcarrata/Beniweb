@@ -45,15 +45,19 @@ SHARE_WITH, SIGNATURE) pasted above `Code.gs`. That block lives only in the Apps
 On first use the script created the calendar **"Miraplaya alquiler"** and shared it with Raquel; its ID is
 stored in the Script properties. An all-day event in that calendar = busy dates on the website.
 
-## Changing the script later
+## Changing the script later (ADR 0010)
 
-Edit in the Apps Script editor, then **Deploy → Manage deployments → ✏️ → Version: New version**.
-Keeping the same deployment keeps the same URL, so the site needs no change.
-Copy the final code back into this folder so the repo stays the source of truth.
+1. Change `Code.gs` here, **bump `VERSION`** (CI fails the PR otherwise) and add or update its Node test.
+2. After the PR is merged, Roberto pastes the new `Code.gs` below his `LOCAL` block in the Apps Script editor,
+   then **Deploy → Manage deployments → ✏️ → Version: New version**. Same deployment = same URL.
+3. Check: opening the `/exec` URL in a browser shows `"version": "<the new VERSION>"`. Until then every CI run
+   shows a warning "live Apps Script is …".
 
 ## Limits
 
-Free Gmail accounts can send about 100 emails a day from Apps Script. Each request
-uses 2 (owners + guest). The script rate-limits to 3 requests per email per hour and
-30 per hour in total, and silently drops obvious bots (hidden honeypot field,
-form sent in under 3 seconds).
+Free Gmail accounts can send to about 100 recipients a day from Apps Script. Each request
+uses 3 (two owners + the guest). The script accepts at most 3 requests per email per hour,
+30 per hour in total, 5 per email per day and 25 per day in total (`CONFIG` in `Code.gs`),
+and silently drops obvious bots (hidden honeypot field, form sent in under 3 seconds).
+The acknowledgement to the guest never repeats the name they typed, so the form can't be used
+to send a stranger's text from the owners' Gmail.

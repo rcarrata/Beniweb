@@ -29,3 +29,15 @@ def test_form_and_calendar_look_ahead_agree():
     gs = int(re.search(r"MONTHS_AHEAD:\s*(\d+)", CODE_GS).group(1))
     js = int(re.search(r"const MAX = (\d+);", (ROOT / "src" / "app.js").read_text()).group(1))
     assert gs >= js, f"calendar shows {js} months but the backend only returns {gs} months of busy dates"
+
+
+def test_generated_guest_passwords_resist_offline_guessing():
+    """The vault is public: 4 words from the list + 2 digits must give >= 40 bits (ADR 0007)."""
+    import math
+    import sys
+    sys.path.insert(0, str(ROOT / "tools"))
+    import guest_vault as gv
+    assert len(set(gv.WORDS)) == len(gv.WORDS), "duplicate words in tools/words.txt"
+    assert all(w.isalpha() and w.islower() for w in gv.WORDS), "words.txt: lowercase letters only"
+    bits = gv.MIN_WORDS * math.log2(len(gv.WORDS)) + math.log2(90)
+    assert bits >= 40, f"genpass gives only {bits:.0f} bits"

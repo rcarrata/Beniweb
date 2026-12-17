@@ -31,8 +31,8 @@ def main(argv=None):
     ap.add_argument("name", help="lowercase-with-dashes, e.g. salon-2")
     ap.add_argument("--layout", default="small", choices=["small", "big", "wide", "tall"])
     ap.add_argument("--replace", action="store_true", help="overwrite an existing photo with the same name")
-    for l in langs:
-        ap.add_argument(f"--caption-{l}", default="")
+    for lang in langs:
+        ap.add_argument(f"--caption-{lang}", default="")
     a = ap.parse_args(argv)
 
     if not all(c.isalnum() or c == "-" for c in a.name) or a.name != a.name.lower():
@@ -59,14 +59,14 @@ def main(argv=None):
     (SRC / "site.json").write_text(json.dumps(site, ensure_ascii=False, indent=2) + "\n")
 
     es_caption = getattr(a, f"caption_{site['default_language']}") or a.name
-    for l in langs:
-        f = SRC / "i18n" / f"{l}.json"
+    for lang in langs:
+        f = SRC / "i18n" / f"{lang}.json"
         t = json.loads(f.read_text())
-        cap = getattr(a, f"caption_{l}") or t["gallery"]["captions"].get(a.name) or f"TODO: {es_caption}"
+        cap = getattr(a, f"caption_{lang}") or t["gallery"]["captions"].get(a.name) or f"TODO: {es_caption}"
         t["gallery"]["captions"][a.name] = cap
         f.write_text(json.dumps(t, ensure_ascii=False, indent=2) + "\n")
 
-    total = sum(AREA[l] for _, l in site["photos"])
+    total = sum(AREA[layout] for _, layout in site["photos"])
     if total % 6:
         print(f"note: gallery area is {total}; add or resize photos until it is a multiple of 6 "
               f"(small=2, tall=4, wide=6, big=8) so the grid has no gaps")

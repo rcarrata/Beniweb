@@ -24,8 +24,10 @@ plain data in the repo would be readable by anyone. ADR 0005 postponed this unti
 ## Consequences
 - Works with no server and no new dependency; same speed budget.
 - Security rests on password strength: the vault is public, so anyone can try passwords offline.
-  Use long generated passphrases (`guest_vault.py genpass`, ≥ 12 chars enforced) and rotate the guest
-  password when it has been widely shared. Don't put door codes or anything critical here.
+  Use generated passphrases: `guest_vault.py genpass` picks 4 of 576 words + 2 digits (≈ 43 bits,
+  years for one GPU at 600,000 PBKDF2 iterations); ≥ 16 chars enforced. Until 2026-12-17 the list had
+  40 words (a 3-word password fell in hours), so passwords from before then must be rotated. Rotate the guest
+  password too when it has been widely shared. Don't put door codes or anything critical here.
 - Removing a user stops future logins, but someone who saved the old vault and knew the password could
   still read that old copy. For a real revocation, also change the data (and ideally the data key:
   re-run `init` with the current data and re-add users).
