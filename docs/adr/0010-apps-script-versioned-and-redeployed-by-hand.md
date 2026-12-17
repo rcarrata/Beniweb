@@ -20,6 +20,10 @@ Option 2.
 - CI, on a pull request: if `apps-script/Code.gs` changes, its `VERSION` line must change too, or the build fails.
 - CI, on every run: asks the live script for its version and adds a **warning** (not a failure) when it differs
   from the repo, so a pending redeploy never blocks a site deploy.
+- **End to end (`e2e` CI job, `tests/test_live.py`):** against the live script, it checks the version, the busy dates
+  and sends two requests in *test mode* (`test: "1"`): one straight to the API, one from the real built page in a
+  phone browser. Test mode sends both emails to the owners only, with `PRUEBA` in the subject, and touches nothing else.
+  It runs when the form path changes, every Monday and by hand; it doesn't block a deploy.
 - The PR that changes `Code.gs` says in its description that Roberto must paste the code and make a new version
   of the same deployment (steps in `apps-script/README.md`). The agent gives him the code in a Google Doc.
 
@@ -34,3 +38,4 @@ Option 2.
 - [x] `VERSION` in Code.gs, returned by `doGet`; Node test
 - [x] CI: version bump check on PRs, live version warning
 - [x] apps-script/README.md and ADR 0008 updated
+- [x] Live end-to-end job in test mode (2026-12-17)
