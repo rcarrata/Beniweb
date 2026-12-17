@@ -133,8 +133,6 @@ def build(src: Path = SRC, out: Path = OUT) -> dict:
     css = Markup(minify_css((src / "styles.css").read_text()))
     brand = brand_color(css)
 
-    lat, lon = site["map"]["lat"], site["map"]["lon"]
-    bbox = Markup(f"{lon-0.018:.5f}%2C{lat-0.01:.5f}%2C{lon+0.018:.5f}%2C{lat+0.01:.5f}")  # area, not the block
 
     env = Environment(loader=FileSystemLoader([src / "pages", src / "templates"]),
                       autoescape=True, undefined=StrictUndefined, trim_blocks=True, lstrip_blocks=True)
@@ -167,7 +165,7 @@ def build(src: Path = SRC, out: Path = OUT) -> dict:
             html = tpl.render(
                 t=t, p=t["pages"][page["id"]], page=page, site=site, langs=langs,
                 root=root, home="./" if page["id"] == "index" else "../",
-                css=page_css, brand=brand, bbox=bbox, img=img, srcset=srcset,
+                css=page_css, brand=brand, img=img, srcset=srcset,
                 jsonld=lambda tt: jsonld(site, tt, dims),
                 icon=lambda n: Markup(f'<svg class="i" aria-hidden="true"><use href="#i-{n}"/></svg>'),
                 js_config=Markup(json.dumps(js, ensure_ascii=False).replace("</", "<\\/")))

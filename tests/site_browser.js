@@ -42,7 +42,7 @@ const [base, ...langs] = process.argv.slice(2);
     await p.click(".lb-close");
     out.lbClosed = !(await p.$eval(".lightbox", d => d.open));
 
-    // map: only a photo until asked, then the OpenStreetMap iframe
+    // map: only a photo until asked, then the Google Maps iframe
     out.mapBefore = await p.$$eval(".map iframe", f => f.length);
     await p.click(".map-load");
     out.mapAfter = await p.$$eval(".map iframe", f => f.map(x => new URL(x.src).host));

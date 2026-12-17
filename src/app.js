@@ -101,7 +101,7 @@
   const map = $(".map");
   $(".map-load")?.addEventListener("click", e => {
     const f = document.createElement("iframe");
-    f.src = map.dataset.src; f.title = "OpenStreetMap"; f.loading = "lazy";
+    f.src = map.dataset.src; f.title = "Google Maps"; f.loading = "lazy";
     $(".map-photo", map).replaceWith(f);
     e.currentTarget.remove();
   });

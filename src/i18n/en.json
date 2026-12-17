@@ -397,7 +397,7 @@
       ],
       [
         "Cookies and storage",
-        "We use no analytics or advertising cookies. If you accept, your chosen language is saved in your browser (localStorage), along with your choice on this notice. Signing in to the guest area stores a temporary key that is deleted when you close the tab (sessionStorage); that service needs it. The OpenStreetMap map only loads if you press its button, and OpenStreetMap then receives your IP address under its own policy. Fonts and photos are served from this website."
+        "We use no analytics or advertising cookies. If you accept, your chosen language is saved in your browser (localStorage), along with your choice on this notice. Signing in to the guest area stores a temporary key that is deleted when you close the tab (sessionStorage); that service needs it. The Google Maps map only loads if you press its button; Google then receives your IP address and may use cookies under its own policy. Fonts and photos are served from this website."
       ]
     ]
   },

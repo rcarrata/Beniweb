@@ -365,6 +365,6 @@ def test_public_page_widgets_in_a_phone_browser(out):
     assert res["cookieShown"] and res["cookieHidden"] and res["consent"] == "yes" and not res["cookieAfterReload"]
     assert res["photos"] == len(SITE["photos"])
     assert res["lbOpen"] and res["lbNext"] and res["lbBack"] and res["lbClosed"], res
-    assert res["mapBefore"] == 0 and res["mapAfter"] == ["www.openstreetmap.org"], res
+    assert res["mapBefore"] == 0 and res["mapAfter"] == ["maps.google.com"], res
     assert res["langStored"] == LANGS[1]["path"]
     assert not res["overflow"], "home page scrolls sideways on a phone"
