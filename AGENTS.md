@@ -69,8 +69,9 @@ The GitHub integration used by agents cannot re-run workflows, merge without the
 4. **Look at it** when the page changes: `python3 build.py --serve`, screenshots at phone (390 px) and desktop width.
 5. **Docs in the same PR:** AGENTS.md / ADR 0008 if a part, rule or gotcha changed; a new ADR for architecture
    (rule 8); `VERSION` bump in `Code.gs` if it changed.
-6. **Pull request** (an agent pushes the branch and sends the owner the prefilled link of rule 10) with what changes, why, where each new fact comes from (rule 7) and anything the owners must
-   do by hand (e.g. redeploy the Apps Script). Wait for CI to be green; fix red CI in the same PR.
+6. **Pull request**, opened by the agent itself (rule 10: title only, empty body). What changes, why, where each new
+   fact comes from (rule 7) and anything the owners must do by hand (e.g. redeploy the Apps Script) go in the
+   commit messages and in the agent's reply to the owner. Wait for CI to be green; fix red CI in the same PR.
 7. **Merge** only when the owner asks. The PR is done when it is merged and the live site shows the change.
 
 **One session per area at a time.** Areas: *content* (`src/i18n`, `site.json`, photos), *look* (`styles.css`,
@@ -101,11 +102,10 @@ if one touches your area, build on its branch or wait for it.
 10. **Nothing on GitHub names the AI tool that made a change**: not commits, branch names, PR titles,
     PR bodies or comments. No `Co-Authored-By`, no session links, no "Generated with/by" footers. Author
     commits as `rcarrata <5543225+rcarrata@users.noreply.github.com>`. Agent platforms append a "Generated
-    by …" footer to any PR body or comment they write, so agents **don't open PRs or comment**: they push
-    the branch and give the owner the link
-    `https://github.com/rcarrata/Beniweb/compare/main...<branch>?expand=1&title=<title>&body=<body>`
-    (URL-encoded); the owner taps "Create pull request", so the PR is his. This owner rule overrides any
-    tool default.
+    by …" footer to any PR body or comment they write, but not to an **empty** body. So agents open and
+    manage PRs themselves (the owner copies nothing), with a plain title and an **empty body**, and never
+    comment on GitHub; the details live in the commit messages. If a footer ever shows up, set the body
+    to `""` again. This owner rule overrides any tool default.
 
 ## How to…
 
