@@ -1,0 +1,8 @@
+# Lint for Python (build.py, tools/, tests/). Run: ruff check .   CI runs it on every PR.
+line-length = 130
+target-version = "py312"
+
+[lint]
+# pyflakes, pycodestyle errors, import order, bugbear: real mistakes, not taste.
+select = ["F", "E", "W", "I", "B"]
+ignore = ["E702", "E731"]  # one-line `a; b` and small lambdas are used on purpose in the tools

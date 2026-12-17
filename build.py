@@ -29,12 +29,18 @@ OUT = ROOT / "_site"
 WIDTHS = (640, 1024, 1600)  # responsive widths; never upscaled
 
 
-def touch_icon(path, size=180):
+def brand_color(css: str) -> str:
+    """The brand blue has one source: the --blue token at the top of styles.css."""
+    return re.search(r"--blue:\s*(#[0-9a-fA-F]{6})", css).group(1)
+
+
+def touch_icon(path, color, size=180):
     """Home-screen / share icon: the favicon drawn at 180 px (iOS ignores SVG icons)."""
     import math
-    from PIL import Image, ImageDraw
+
+    from PIL import ImageDraw
     k = 4; s = size * k; u = s / 32
-    im = Image.new("RGB", (s, s), "#0e5a7a"); d = ImageDraw.Draw(im)
+    im = Image.new("RGB", (s, s), color); d = ImageDraw.Draw(im)
     d.ellipse([(16 - 3.6) * u, (11.5 - 3.6) * u, (16 + 3.6) * u, (11.5 + 3.6) * u], fill="#fff")
     pts = []
     for i in range(401):  # two half-waves like the SVG path
@@ -125,6 +131,7 @@ def build(src: Path = SRC, out: Path = OUT) -> dict:
     out.mkdir(parents=True)
     dims = process_photos(site, src, out)
     css = Markup(minify_css((src / "styles.css").read_text()))
+    brand = brand_color(css)
 
     lat, lon = site["map"]["lat"], site["map"]["lon"]
     bbox = Markup(f"{lon-0.018:.5f}%2C{lat-0.01:.5f}%2C{lon+0.018:.5f}%2C{lat+0.01:.5f}")  # area, not the block
@@ -154,12 +161,13 @@ def build(src: Path = SRC, out: Path = OUT) -> dict:
                 a += ' fetchpriority="high"' if eager else ' loading="lazy"'
                 return Markup(f"<img {a}>")
 
-            js = {"endpoint": site["form_endpoint"], "min": site["min_days"], "t": {"lang": t["lang"], **t["book"]}, "g": t["guest"], "c": {"saved": t["cookie"]["saved"]}}
+            js = {"endpoint": site["form_endpoint"], "min": site["min_days"], "t": {"lang": t["lang"], **t["book"]},
+                  "g": t["guest"], "c": {"saved": t["cookie"]["saved"]}}
             page_css = Markup(css.replace("url(../fonts/", f"url({root}fonts/"))
             html = tpl.render(
                 t=t, p=t["pages"][page["id"]], page=page, site=site, langs=langs,
                 root=root, home="./" if page["id"] == "index" else "../",
-                css=page_css, bbox=bbox, img=img, srcset=srcset,
+                css=page_css, brand=brand, bbox=bbox, img=img, srcset=srcset,
                 jsonld=lambda tt: jsonld(site, tt, dims),
                 icon=lambda n: Markup(f'<svg class="i" aria-hidden="true"><use href="#i-{n}"/></svg>'),
                 js_config=Markup(json.dumps(js, ensure_ascii=False).replace("</", "<\\/")))
@@ -167,12 +175,12 @@ def build(src: Path = SRC, out: Path = OUT) -> dict:
             d.mkdir(parents=True, exist_ok=True)
             (d / "index.html").write_text(html)
 
-    write_static(site, langs, pages, src, out)
+    write_static(site, langs, pages, src, out, brand)
     total = sum(f.stat().st_size for f in out.rglob("*") if f.is_file())
     return {"languages": len(langs), "pages": len(pages), "photos": len(dims), "bytes": total}
 
 
-def write_static(site, langs, pages, src, out):
+def write_static(site, langs, pages, src, out, brand):
     shutil.copytree(src / "fonts", out / "fonts")
     shutil.copy(src / "app.js", out / "app.js")
     shutil.copy(src / "guest.js", out / "guest.js")
@@ -181,10 +189,11 @@ def write_static(site, langs, pages, src, out):
         shutil.copy(src / "guest" / "vault.json", out / "guest" / "vault.json")
     (out / ".nojekyll").write_text("")
     (out / "favicon.svg").write_text(
-        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="6" fill="#0e5a7a"/>'
+        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">'
+        f'<rect width="32" height="32" rx="6" fill="{brand}"/>'
         '<path d="M5 20c3.5-3 7.5-3 11 0s7.5 3 11 0" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/>'
         '<circle cx="16" cy="11.5" r="3.6" fill="#fff"/></svg>')
-    touch_icon(out / "apple-touch-icon.png")
+    touch_icon(out / "apple-touch-icon.png", brand)
 
     default = site["default_language"]
     paths = [t["path"] for t in langs]

@@ -36,9 +36,10 @@ from cryptography.hazmat.primitives.kdf.pbkdf2 import PBKDF2HMAC
 ROOT = Path(__file__).resolve().parents[1]
 VAULT = ROOT / "src" / "guest" / "vault.json"
 ITERATIONS = 600_000
-WORDS = ("anchor beach breeze bay cliff coral dolphin dune harbor island lemon lime mango marina "
-         "ocean olive orange palm pearl pine port reef sail salt sand shell summer sunny sunset "
-         "tide wave wind blue golden green silver sky star cove lagoon").split()
+# 576 easy English words (tools/words.txt). 4 words + 2 digits ≈ 43 bits: the vault is public, so a
+# password must survive an offline GPU attack for years, not hours (docs/adr/0007).
+WORDS = (Path(__file__).with_name("words.txt")).read_text().split()
+MIN_WORDS = 4
 
 
 def b64(b: bytes) -> str:
@@ -65,7 +66,7 @@ def unwrap(vault: dict, user: str, password: str) -> bytes:
     try:
         return AESGCM(kek(password, unb64(u["salt"]), vault["iter"])).decrypt(unb64(u["iv"]), unb64(u["key"]), None)
     except Exception:
-        raise SystemExit("wrong password")
+        raise SystemExit("wrong password") from None
 
 
 def seal(vault: dict, dek: bytes, data: dict) -> None:
@@ -87,9 +88,14 @@ def save(vault: dict, path: Path = VAULT) -> None:
     path.write_text(json.dumps(vault, indent=2) + "\n")
 
 
-def genpass(words: int = 4) -> str:
+def genpass(words: int = MIN_WORDS) -> str:
     """English words in CamelCase plus two digits, no separators: easy to type on any keyboard."""
-    return "".join(secrets.choice(WORDS).capitalize() for _ in range(words)) + str(secrets.randbelow(90) + 10)
+    if words < MIN_WORDS:
+        raise SystemExit(f"use at least {MIN_WORDS} words")
+    while True:  # rare short draws are redrawn so check_new() always accepts the result
+        pw = "".join(secrets.choice(WORDS).capitalize() for _ in range(words)) + str(secrets.randbelow(90) + 10)
+        if len(pw) >= 16:
+            return pw
 
 
 def ask(env: str, prompt: str, confirm: bool = False) -> str:
@@ -104,8 +110,8 @@ def ask(env: str, prompt: str, confirm: bool = False) -> str:
 def check_new(user: str, pw: str) -> None:
     if not user or not user.replace("-", "").replace("_", "").isalnum():
         raise SystemExit("usernames: letters, digits, - and _")
-    if len(pw) < 12:
-        raise SystemExit("use at least 12 characters (try: genpass)")
+    if len(pw) < 16:
+        raise SystemExit("use at least 16 characters (try: genpass, 4 words)")
 
 
 def main(argv=None) -> None:
@@ -119,7 +125,7 @@ def main(argv=None) -> None:
     p = sub.add_parser("passwd"); p.add_argument("user"); p.add_argument("--as", dest="who", required=True)
     p = sub.add_parser("remove-user"); p.add_argument("user")
     sub.add_parser("users")
-    p = sub.add_parser("genpass"); p.add_argument("--words", type=int, default=4)
+    p = sub.add_parser("genpass"); p.add_argument("--words", type=int, default=MIN_WORDS)
     a = ap.parse_args(argv)
 
     if a.cmd == "genpass":

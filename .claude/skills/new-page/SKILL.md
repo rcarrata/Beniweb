@@ -33,5 +33,6 @@ A page = one template in `src/pages/<id>.html` + strings in every language. The 
    Use `t.x["items"]`, not `t.x.items` (Jinja would call dict.items).
 4. Navigation (optional): add `{"key": "guide", "href": "guia/"}` to `site.json › nav` and
    `"guide": "Guía"` to `nav` in every language. On the home page anchors look like `#piso`.
-5. If the page holds anything private (door codes, WiFi), stop: see ADR 0005 — GitHub Pages is public.
+5. If the page holds anything private (door codes, WiFi, phones, exact address), it does not go on a
+   public page: GitHub Pages is public. Put it in the encrypted guest area instead (skill `guest-area`, ADR 0007).
 6. `python3 -m pytest -q`, `python3 build.py --serve`, check `/es/guia/` and one other language.

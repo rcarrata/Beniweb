@@ -9,7 +9,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{{ p.title }}</title>
 <meta name="description" content="{{ p.description }}">
-<meta name="theme-color" content="#0e5a7a">
+<meta name="theme-color" content="{{ brand }}">
 <link rel="canonical" href="{{ site.base_url }}/{{ t.path }}/{{ page.url_path }}">
 {% for l in langs %}
 <link rel="alternate" hreflang="{{ l.lang }}" href="{{ site.base_url }}/{{ l.path }}/{{ page.url_path }}">

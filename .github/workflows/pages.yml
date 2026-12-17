@@ -11,15 +11,37 @@ permissions:
   pages: write
   id-token: write
 
+# One run per branch/PR: a PR push must never cancel a deploy of main.
 concurrency:
-  group: pages
-  cancel-in-progress: true
+  group: pages-${{ github.ref }}
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
 
 jobs:
   build:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      # AGENTS.md rule 10: commit messages never mention AI tools.
+      - name: Commit messages follow rule 10
+        run: |
+          range="${{ github.event_name == 'pull_request' && format('{0}..{1}', github.event.pull_request.base.sha, github.event.pull_request.head.sha) || format('{0}', github.sha) }}"
+          [ "${{ github.event_name }}" = pull_request ] || range="-1 $range"
+          # .claude/ paths are files of this repo, not a mention; the same regex is in .claude/hooks/guard_git.py
+          if git log --no-merges --format='%H %an <%ae>%n%B' $range | sed -E 's#\.claude/[A-Za-z0-9._/-]*##g' \
+             | grep -inE 'claude|anthropic|co-authored-by|generated with|openai|chatgpt|copilot|codex'; then
+            echo "::error::A commit message or author mentions an AI tool (AGENTS.md rule 10). Reword it."; exit 1
+          fi
+      # ADR 0010: a change to the Apps Script must bump its VERSION, so the live copy can be checked.
+      - name: Apps Script version bumped when its code changes
+        if: github.event_name == 'pull_request'
+        run: |
+          range="${{ github.event.pull_request.base.sha }}...${{ github.event.pull_request.head.sha }}"
+          if ! git diff --quiet "$range" -- apps-script/Code.gs \
+             && ! git diff "$range" -- apps-script/Code.gs | grep -qE "^\+const VERSION = "; then
+            echo "::error file=apps-script/Code.gs::Code.gs changed but VERSION did not. Bump it (ADR 0010)."; exit 1
+          fi
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
@@ -28,7 +50,26 @@ jobs:
         with:
           node-version: "22"
       - run: pip install -r requirements.txt
-      - run: python -m pytest -q
+      - name: Lint (ruff)
+        run: ruff check .
+      - name: Install a headless browser for the phone tests
+        run: |
+          npm install --no-save --no-package-lock playwright@1.63.0
+          npx playwright install --with-deps chromium
+      - name: Tests (Python, Node and phone browser)
+        run: python -m pytest -q
+        env:
+          REQUIRE_BROWSER: "1"
+      - name: Live Apps Script matches the repo
+        continue-on-error: true
+        run: |
+          url=$(python -c "import json;print(json.load(open('src/site.json'))['form_endpoint'])")
+          want=$(sed -nE "s/^const VERSION = '([^']+)'.*/\1/p" apps-script/Code.gs)
+          [ -n "$url" ] || exit 0
+          live=$(curl -fsSL --max-time 20 "$url" | python -c "import json,sys;print(json.load(sys.stdin).get('version','none'))" || echo unreachable)
+          if [ "$live" != "$want" ]; then
+            echo "::warning file=apps-script/Code.gs::Live Apps Script is $live, repo is $want. Paste Code.gs and deploy a new version (apps-script/README.md)."
+          fi
       - run: python build.py
       - uses: actions/upload-pages-artifact@v3
         if: github.ref == 'refs/heads/main'

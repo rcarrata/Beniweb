@@ -1,4 +1,7 @@
-jinja2>=3.1
-pillow>=10
-pytest>=8
-cryptography
+# Bounded to the major versions the tests pass with, so a new major release
+# can't break the deploy overnight. Raise a bound on purpose, run the tests, commit.
+jinja2~=3.1
+pillow~=13.0
+pytest~=9.1
+cryptography~=50.0
+ruff~=0.16.0

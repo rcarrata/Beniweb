@@ -31,10 +31,12 @@ src/guest.js             guest area: decrypts the vault with Web Crypto and rend
 src/guest/vault.json     ENCRYPTED guest data (phones, emails, WiFi…). Edit only with tools/guest_vault.py
 src/photos/<name>.jpg    original photos (EXIF-free). Resized to WebP at build time
 src/fonts/               self-hosted Plus Jakarta Sans (variable, latin subset)
-apps-script/Code.gs      Google Apps Script backend: emails + busy dates (deployed by hand)
+apps-script/Code.gs      Google Apps Script backend: emails + busy dates (deployed by hand; bump VERSION, ADR 0010)
 tools/add_photo.py       import a photo safely (strips GPS, resizes, registers, captions)
-tools/guest_vault.py     guest area: edit data, add/remove users, change passwords
-tests/                   pytest + node tests (+ Playwright phone tests: guest login, full request form). Must pass before every commit
+tools/guest_vault.py     guest area: edit data, add/remove users, change passwords (words in tools/words.txt)
+tests/                   pytest + node tests + Playwright phone tests (home widgets, guest login, request form). CI runs all
+ruff.toml                Python lint settings (CI runs `ruff check .`)
+.claude/settings.json    hook (.claude/hooks/guard_git.py): blocks pushes to main, AI mentions in commits, red tests
 docs/adr/                Architecture Decision Records. Read before changing architecture
 GLOSSARY.md              domain words (Spanish ↔ English) used in code and copy
 .claude/skills/          step-by-step skills: add-photos, edit-content, new-page, guest-area
@@ -46,12 +48,35 @@ GLOSSARY.md              domain words (Spanish ↔ English) used in code and cop
 pip install -r requirements.txt   # jinja2, pillow, pytest
 python3 build.py                  # → _site/
 python3 build.py --serve          # → http://localhost:8000/es/
-python3 -m pytest -q              # all tests (Python + node)
+python3 -m pytest -q              # all tests (Python + node; phone tests need: npm i --no-save playwright)
+ruff check .                      # lint (pip install ruff)
 ```
 
-Deploy = push to `main`. `.github/workflows/pages.yml` runs the tests, builds and publishes
-`_site/` to GitHub Pages (Settings → Pages → Source: GitHub Actions). `_site/` is never committed.
-The GitHub integration used by agents cannot re-run workflows or change Pages settings; a new push re-deploys.
+Deploy = merge a pull request into `main`. `.github/workflows/pages.yml` checks commit messages, lints, runs every
+test (phone browser included), builds and publishes `_site/` to GitHub Pages. `_site/` is never committed.
+The GitHub integration used by agents cannot re-run workflows, merge without the owner's ask, or change settings.
+
+## Workflow and definition of done
+
+**Never push to `main`.** `main` is protected on GitHub (pull request + green "build" check) and the hook in
+`.claude/settings.json` blocks it locally. Every change, however small, goes:
+
+1. **Branch** from the latest `main` (`claude/<topic>` or `<topic>`). If the branch is behind, merge `main` into it;
+   don't rebase or force-push a branch someone else pushed to.
+2. **Change** the smallest set of files that does the job. Reuse what exists before adding code; no new dependencies.
+3. **Test:** `python3 -m pytest -q` and `ruff check .` pass. A new behaviour gets a test (Python, `tests/*.test.js`
+   for Code.gs, or a phone check in `tests/*_browser.js`). Never skip or weaken a test to get green.
+4. **Look at it** when the page changes: `python3 build.py --serve`, screenshots at phone (390 px) and desktop width.
+5. **Docs in the same PR:** AGENTS.md / ADR 0008 if a part, rule or gotcha changed; a new ADR for architecture
+   (rule 8); `VERSION` bump in `Code.gs` if it changed.
+6. **Pull request** with what changes, why, where each new fact comes from (rule 7) and anything the owners must
+   do by hand (e.g. redeploy the Apps Script). Wait for CI to be green; fix red CI in the same PR.
+7. **Merge** only when the owner asks. The PR is done when it is merged and the live site shows the change.
+
+**One session per area at a time.** Areas: *content* (`src/i18n`, `site.json`, photos), *look* (`styles.css`,
+templates), *browser code* (`app.js`, `guest.js`), *backend* (`apps-script/`), *build & CI* (`build.py`, `tests/`,
+`.github/`, `tools/`), *guest data* (vault). Before starting, check open PRs (`gh api repos/rcarrata/Beniweb/pulls`):
+if one touches your area, build on its branch or wait for it.
 
 ## Rules
 

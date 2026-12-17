@@ -1,5 +1,6 @@
 """Site checks. Run with:  python3 -m pytest -q"""
 import json
+import os
 import re
 import shutil
 import subprocess
@@ -79,7 +80,7 @@ def test_every_page_has_strings_in_every_language():
 
 def test_gallery_rows_fill_the_grid():
     area = {"": 2, "big": 8, "wide": 6, "tall": 4}  # 6-column grid, cells of 1 row
-    total = sum(area[l] for _, l in SITE["photos"])
+    total = sum(area[layout] for _, layout in SITE["photos"])
     assert total % 6 == 0, f"gallery leaves a gap: area {total} is not a multiple of 6 (see AGENTS.md › Photos)"
 
 
@@ -185,6 +186,26 @@ def test_adding_a_page_is_just_a_template_and_strings(tmp_path):
 
 # ---------- JavaScript ----------
 
+def need_playwright(exe):
+    """Skip where Playwright is missing, except in CI (REQUIRE_BROWSER=1), where a skip would hide a failure."""
+    if subprocess.run([exe, "-e", "require('playwright')"], capture_output=True, cwd=ROOT).returncode:
+        if os.environ.get("REQUIRE_BROWSER"):
+            pytest.fail("Playwright is required here (REQUIRE_BROWSER=1) but not installed")
+        pytest.skip("playwright is not installed")
+
+
+def serve(site):
+    """Serve a built site on a free local port. Returns (base_url, server)."""
+    import functools
+    import http.server
+    import threading
+    handler = functools.partial(http.server.SimpleHTTPRequestHandler, directory=str(site))
+    handler.log_message = lambda *a: None
+    srv = http.server.ThreadingHTTPServer(("127.0.0.1", 0), handler)
+    threading.Thread(target=srv.serve_forever, daemon=True).start()
+    return f"http://127.0.0.1:{srv.server_port}/", srv
+
+
 def node():
     exe = shutil.which("node")
     if not exe:
@@ -213,10 +234,10 @@ def test_guest_vault_roundtrip_python_and_browser(tmp_path, monkeypatch):
     vault = tmp_path / "vault.json"
     data = tmp_path / "data.json"
     data.write_text(json.dumps({"contacts": [{"name": "Test", "email": "t@example.com"}], "items": [], "notes": {}}))
-    monkeypatch.setenv("GUEST_VAULT_NEW_PASSWORD", "admin-pass-1234")
+    monkeypatch.setenv("GUEST_VAULT_NEW_PASSWORD", "admin-pass-123456")
     gv.main(["--vault", str(vault), "init", "--user", "Admin", str(data)])
-    monkeypatch.setenv("GUEST_VAULT_PASSWORD", "admin-pass-1234")
-    monkeypatch.setenv("GUEST_VAULT_NEW_PASSWORD", "guest-pass-5678")
+    monkeypatch.setenv("GUEST_VAULT_PASSWORD", "admin-pass-123456")
+    monkeypatch.setenv("GUEST_VAULT_NEW_PASSWORD", "guest-pass-567890")
     gv.main(["--vault", str(vault), "add-user", "invitado", "--as", "admin"])
     raw = vault.read_text()
     assert "t@example.com" not in raw and "Test" not in raw, "vault must not contain plaintext"
@@ -224,7 +245,7 @@ def test_guest_vault_roundtrip_python_and_browser(tmp_path, monkeypatch):
     assert set(v["users"]) == {"admin", "invitado"}
     # the browser code opens it with either user, and rejects a wrong password
     exe = node()
-    for user, pw in (("invitado", "guest-pass-5678"), ("ADMIN", "admin-pass-1234")):
+    for user, pw in (("invitado", "guest-pass-567890"), ("ADMIN", "admin-pass-123456")):
         out = subprocess.run([exe, str(ROOT / "tests" / "guest_open.js"), str(vault), user, pw],
                              check=True, capture_output=True, text=True).stdout
         assert json.loads(out)["contacts"][0]["email"] == "t@example.com"
@@ -248,12 +269,8 @@ def test_committed_vault_is_encrypted_and_published(out):
 
 def test_guest_login_in_a_phone_browser(tmp_path, monkeypatch):
     """Real login on the built page (skipped where Playwright isn't installed, e.g. CI)."""
-    import functools
-    import http.server
-    import threading
     exe = node()
-    if subprocess.run([exe, "-e", "require('playwright')"], capture_output=True).returncode:
-        pytest.skip("playwright is not installed")
+    need_playwright(exe)
     sys.path.insert(0, str(ROOT / "tools"))
     import guest_vault as gv
     site = tmp_path / "site"
@@ -263,17 +280,14 @@ def test_guest_login_in_a_phone_browser(tmp_path, monkeypatch):
         "contacts": [{"name": "Test", "phone": "+34 600 000 000", "email": "t@example.com"}],
         "items": [{"icon": "wifi", "label": {"es": "WiFi"}, "value": "clave"}],
         "notes": {"es": ["Hola"]}}))
-    monkeypatch.setenv("GUEST_VAULT_NEW_PASSWORD", "guest-pass-5678")
+    monkeypatch.setenv("GUEST_VAULT_NEW_PASSWORD", "guest-pass-567890")
     (site / "guest" / "vault.json").unlink()
     gv.main(["--vault", str(site / "guest" / "vault.json"), "init", "--user", "invitado", str(data)])
-    handler = functools.partial(http.server.SimpleHTTPRequestHandler, directory=str(site))
-    handler.log_message = lambda *a: None
-    srv = http.server.ThreadingHTTPServer(("127.0.0.1", 0), handler)
-    threading.Thread(target=srv.serve_forever, daemon=True).start()
+    base, srv = serve(site)
     try:
-        url = f"http://127.0.0.1:{srv.server_port}/es/huespedes/"
+        url = f"{base}es/huespedes/"
         res = json.loads(subprocess.run([exe, str(ROOT / "tests" / "guest_browser.js"), url, "invitado",
-                                         "guest-pass-5678"], capture_output=True, text=True,
+                                         "guest-pass-567890"], capture_output=True, text=True,
                                         timeout=90, cwd=ROOT).stdout)
     finally:
         srv.shutdown()
@@ -303,21 +317,14 @@ def test_privacy_page_and_cookie_notice_everywhere(out):
 def test_request_form_in_a_phone_browser(tmp_path):
     """Fill in name, email, phone, guests, dates, type and message and send the form, with the
     Apps Script endpoint faked (skipped where Playwright isn't installed, e.g. CI)."""
-    import functools
-    import http.server
-    import threading
     exe = node()
-    if subprocess.run([exe, "-e", "require('playwright')"], capture_output=True).returncode:
-        pytest.skip("playwright is not installed")
+    need_playwright(exe)
     site = tmp_path / "site"
     build.build(SRC, site)
-    handler = functools.partial(http.server.SimpleHTTPRequestHandler, directory=str(site))
-    handler.log_message = lambda *a: None
-    srv = http.server.ThreadingHTTPServer(("127.0.0.1", 0), handler)
-    threading.Thread(target=srv.serve_forever, daemon=True).start()
+    base, srv = serve(site)
     try:
         res = json.loads(subprocess.run([exe, str(ROOT / "tests" / "form_browser.js"),
-                                         f"http://127.0.0.1:{srv.server_port}/es/"],
+                                         f"{base}es/"],
                                         capture_output=True, text=True, timeout=90, cwd=ROOT).stdout)
     finally:
         srv.shutdown()
@@ -338,4 +345,26 @@ def test_request_form_in_a_phone_browser(tmp_path):
     assert sent["consent"] == "on" and sent["website"] == "" and sent["lang"] == "es"
     assert res["done"] == es["book"]["ok_title"]
     assert res["busyShown"], "busy days from the calendar are not marked"
+    assert not res["overflow"], "home page scrolls sideways on a phone"
+
+
+def test_public_page_widgets_in_a_phone_browser(out):
+    """Every language loads without script errors; cookie notice, lightbox, map and language memory work."""
+    exe = node()
+    need_playwright(exe)
+    base, srv = serve(out)
+    try:
+        res = json.loads(subprocess.run([exe, str(ROOT / "tests" / "site_browser.js"), base,
+                                         *[t["path"] for t in LANGS]],
+                                        capture_output=True, text=True, timeout=120, cwd=ROOT).stdout)
+    finally:
+        srv.shutdown()
+    assert "failed" not in res and not res["errors"], res
+    for t in LANGS:
+        assert res["pages"][t["path"]]["lang"] == t["lang"], t["path"]
+    assert res["cookieShown"] and res["cookieHidden"] and res["consent"] == "yes" and not res["cookieAfterReload"]
+    assert res["photos"] == len(SITE["photos"])
+    assert res["lbOpen"] and res["lbNext"] and res["lbBack"] and res["lbClosed"], res
+    assert res["mapBefore"] == 0 and res["mapAfter"] == ["www.openstreetmap.org"], res
+    assert res["langStored"] == LANGS[1]["path"]
     assert not res["overflow"], "home page scrolls sideways on a phone"

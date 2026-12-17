@@ -43,14 +43,16 @@ Tests check that the public pages hold no street number, floor, parking space or
 
 ### How the owners update things (iPhone only)
 - **Text, prices, photos:** they write the change in a Claude session (or upload photos to their Drive
-  folder and say so). The agent edits, runs the tests and pushes; Pages redeploys in about a minute.
+  folder and say so). The agent edits on a branch, runs the tests and opens a PR; the owner merges it from the
+  GitHub app and Pages redeploys in about a minute.
 - **Busy dates:** add an event to "Miraplaya alquiler" in the Google Calendar app.
-- **Form backend:** the agent changes `Code.gs` here, Roberto pastes it in script.google.com and makes a
-  new version of the same deployment (same URL).
+- **Form backend:** the agent changes `Code.gs` here (bumping `VERSION`), Roberto pastes it in script.google.com
+  and makes a new version of the same deployment (same URL). CI warns while the live version differs (ADR 0010).
 
 ## Gotchas
 - **Never mention Claude or any AI tool** in commits, PRs or comments; author as rcarrata noreply (AGENTS.md rule 10).
-- **Pages only deploys if the tests pass.** A red push leaves the old site live. Run `python3 -m pytest -q` and check
+- **`main` only changes through pull requests** (ruleset on GitHub, plus a hook in `.claude/settings.json`).
+- **Pages only deploys if the tests pass.** A red run leaves the old site live. Run `python3 -m pytest -q` and check
   its *exit code*, not just the last line.
 - Agents' GitHub access can't re-run workflows or change Pages settings: push again instead.
 - Agents' sandbox can't reach `rcarrata.github.io` or `script.google.com` directly. Use WebFetch for the site, or a
@@ -62,8 +64,8 @@ Tests check that the public pages hold no street number, floor, parking space or
 - **Date fields are not native `type=date`.** iOS Safari draws empty date inputs blank and picks one date at a time,
   so the site uses its own range picker (ADR 0009). The form posts ISO dates from hidden inputs `from`/`to`.
 - Busy data from the script is a list of `[start, end)` pairs (end = check-out day, not a busy night).
-- `tests/*_browser.js` need Playwright and are skipped in CI; run them locally before changing app.js or guest.js.
-- Free Gmail sends ~100 emails/day from Apps Script; each request uses 2.
+- `tests/*_browser.js` drive a real phone browser (Playwright). CI installs it, so they run on every PR.
+- Free Gmail sends to ~100 recipients/day from Apps Script; each request uses 3. Daily and hourly caps in `Code.gs`.
 - Photos: no EXIF (GPS), gallery areas must add up to a multiple of 6, old bathroom photos are deliberately not used.
 - The hero photo is the owner's sunrise shot; the Drive photo zoomed to the beach was too low-res.
 

@@ -6,8 +6,12 @@
  *   GET  ?action=busy   -> {"busy": [["2027-07-01","2027-07-16"], ...]}  (end date exclusive)
  *   POST (JSON body)    -> emails the owners + sends the guest an acknowledgement
  *
- * Setup and redeploy steps: apps-script/README.md. Decision record: docs/adr/0002.
+ * Setup and redeploy steps: apps-script/README.md. Decision records: docs/adr/0002, 0010.
  */
+
+// Bump on every change to this file (CI checks it). After redeploying, GET ?action=version must
+// return this value; CI warns while the live script is behind the repo (ADR 0010).
+const VERSION = '2026-12-17.1';
 
 // Private values (never in this public repo) come from, in order:
 //   1. Project Settings > Script properties
@@ -37,11 +41,15 @@ const CONFIG = {
   // Shortest stay accepted, in days (departure - arrival). Same value as site.json › min_days.
   MIN_DAYS: 11,
   SITE_NAME: 'Miraplaya · Benicàssim',
+  MAIL_TAG: 'Beniweb',  // first word of every subject the owners get, easy to filter in Gmail
   MONTHS_AHEAD: 18,
   // Anti-spam
   MIN_FILL_MS: 3000,        // humans take longer than this to fill the form
   MAX_PER_EMAIL_HOUR: 3,
   MAX_TOTAL_HOUR: 30,
+  // Daily caps keep Gmail's ~100 recipients/day for real guests. Each request = 2 owners + 1 guest.
+  MAX_PER_EMAIL_DAY: 5,
+  MAX_TOTAL_DAY: 25,
 };
 
 /* ------------------------------------------------------------------ GET */
@@ -49,7 +57,7 @@ const CONFIG = {
 function doGet(e) {
   const action = (e && e.parameter && e.parameter.action) || '';
   if (action === 'busy') return json_({ busy: busyRanges_() });
-  return json_({ ok: true, service: CONFIG.SITE_NAME });
+  return json_({ ok: true, service: CONFIG.SITE_NAME, version: VERSION });
 }
 
 /** Busy date ranges [start, endExclusive] as YYYY-MM-DD, cached for 10 minutes. */
@@ -128,8 +136,15 @@ function doPost(e) {
     if (problem) return json_({ ok: false, error: problem });
     if (!rateOk_(r.email)) return json_({ ok: false, error: 'rate' });
 
-    notifyOwners_(r);
-    acknowledgeGuest_(r);
+    notifyOwners_(r);  // owners first: if anything fails later, they still have the request
+    try {
+      acknowledgeGuest_(r);
+    } catch (err) {
+      console.error('ack: ' + err);
+      MailApp.sendEmail({ to: CONFIG.OWNERS.join(','), name: CONFIG.SITE_NAME,
+        subject: CONFIG.MAIL_TAG + ' · No se pudo enviar el acuse a ' + r.email,
+        body: 'La solicitud llegó bien, pero el acuse automático al huésped falló (' + err + '). Escribidle vosotros.' });
+    }
     if (CONFIG.ADD_PENDING_EVENTS && CONFIG.CALENDAR_ID) addPendingEvent_(r);
     if (CONFIG.SHEET_ID) logRow_(r);
 
@@ -141,11 +156,13 @@ function doPost(e) {
 }
 
 function clean_(d) {
-  const s = (v, n) => String(v == null ? '' : v).trim().slice(0, n);
+  // One line per field (no line breaks reach a mail header); only the message keeps its lines.
+  const s = (v, n) => String(v == null ? '' : v).replace(/[\r\n\t]+/g, ' ').trim().slice(0, n);
+  const text = (v, n) => String(v == null ? '' : v).trim().slice(0, n);
   return {
     name: s(d.name, 120), email: s(d.email, 160).toLowerCase(), phone: s(d.phone, 40),
     from: s(d.from, 10), to: s(d.to, 10), guests: s(d.guests, 2), type: s(d.type, 80),
-    message: s(d.message, 3000), lang: s(d.lang, 5) || 'es', page: s(d.page, 300),
+    message: text(d.message, 3000), lang: s(d.lang, 5) || 'es', page: s(d.page, 300),
   };
 }
 
@@ -158,37 +175,73 @@ function validate_(r) {
   return '';
 }
 
+/** Hourly limits in the cache; daily limits in Script properties (the cache keeps at most 6 h). */
 function rateOk_(email) {
   const cache = CacheService.getScriptCache();
   const bump = key => { const n = Number(cache.get(key) || 0) + 1; cache.put(key, String(n), 3600); return n; };
-  return bump('e:' + email) <= CONFIG.MAX_PER_EMAIL_HOUR && bump('all') <= CONFIG.MAX_TOTAL_HOUR;
+  if (bump('e:' + email) > CONFIG.MAX_PER_EMAIL_HOUR || bump('all') > CONFIG.MAX_TOTAL_HOUR) return false;
+
+  const props = PropertiesService.getScriptProperties();
+  const lock = LockService.getScriptLock();
+  lock.waitLock(10000);
+  try {
+    const key = 'day:' + fmt_(new Date(), Session.getScriptTimeZone());
+    let day = {};
+    try { day = JSON.parse(props.getProperty(key) || '{}'); } catch (err) { day = {}; }
+    const mine = (day[email] || 0) + 1, total = (day['*'] || 0) + 1;
+    if (mine > CONFIG.MAX_PER_EMAIL_DAY || total > CONFIG.MAX_TOTAL_DAY) return false;
+    day[email] = mine; day['*'] = total;
+    Object.keys(props.getProperties()).forEach(k => { if (k.indexOf('day:') === 0 && k !== key) props.deleteProperty(k); });
+    props.setProperty(key, JSON.stringify(day));
+    return true;
+  } finally { lock.releaseLock(); }
 }
 
 /* --------------------------------------------------------------- emails */
 
+const MONTHS_ES = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'];
+/** '2027-01-11' → '11 ene 2027' */
+function dayEs_(iso) { const p = iso.split('-').map(Number); return p[2] + ' ' + MONTHS_ES[p[1] - 1] + ' ' + p[0]; }
+
+/** e.g. "Beniweb · Solicitud de reserva · 11 ene → 18 ene 2027 · 7 noches · Ana García" */
+function ownerSubject_(r) {
+  const a = dayEs_(r.from), b = dayEs_(r.to), sameYear = r.from.slice(0, 4) === r.to.slice(0, 4);
+  return [CONFIG.MAIL_TAG, 'Solicitud de reserva',
+    (sameYear ? a.slice(0, -5) : a) + ' → ' + b, nights_(r.from, r.to) + ' noches', r.name].join(' · ');
+}
+
 function notifyOwners_(r) {
-  const nights = nights_(r.from, r.to);
+  const tz = Session.getScriptTimeZone();
+  const received = Utilities.formatDate(new Date(), tz, 'dd/MM/yyyy HH:mm');
+  const tel = r.phone.replace(/[^\d+]/g, '');
+  const page = /^https:\/\//.test(r.page) ? r.page : '';
+  const link = (href, text) => '<a href="' + esc_(href) + '">' + esc_(text) + '</a>';
+  // [label, plain value, html value]
   const rows = [
-    ['Nombre', r.name], ['Email', r.email], ['Teléfono', r.phone || '—'],
-    ['Llegada', r.from], ['Salida', r.to], ['Noches', String(nights)],
-    ['Personas', r.guests], ['Tipo', r.type], ['Idioma', r.lang],
+    ['Nombre', r.name], ['Email', r.email, link('mailto:' + r.email, r.email)],
+    ['Teléfono', r.phone || '—', tel ? link('tel:' + tel, r.phone) : '—'],
+    ['Llegada', dayEs_(r.from)], ['Salida', dayEs_(r.to)], ['Noches', String(nights_(r.from, r.to))],
+    ['Personas', r.guests], ['Tipo', r.type || '—'], ['Idioma', r.lang],
+    ['Recibida', received], ['Enviada desde', page || '—', page ? link(page, page) : '—'],
   ];
   const overlap = overlapsBusy_(r.from, r.to);
   const html =
     '<div style="font:15px/1.5 -apple-system,Segoe UI,sans-serif;color:#1c1a17">' +
-    (overlap ? '<p style="color:#b0532f"><b>Ojo:</b> las fechas coinciden con días ocupados en el calendario.</p>' : '') +
+    (overlap ? '<p style="color:#b0532f"><b>Fechas ocupadas:</b> coinciden con días ya bloqueados en el calendario.</p>' : '') +
     '<table cellpadding="6" style="border-collapse:collapse">' +
-    rows.map(([k, v]) => '<tr><td style="color:#6a6358">' + k + '</td><td><b>' + esc_(v) + '</b></td></tr>').join('') +
+    rows.map(([k, v, h]) => '<tr><td style="color:#6a6358">' + k + '</td><td><b>' + (h || esc_(v)) + '</b></td></tr>').join('') +
     '</table><p style="white-space:pre-wrap;border-left:3px solid #d8cfbf;padding-left:12px">' + esc_(r.message || '(sin mensaje)') + '</p>' +
-    '<p style="color:#6a6358;font-size:13px">Responde a este correo para contestar directamente a ' + esc_(r.name) + '.</p></div>';
+    '<p style="color:#6a6358;font-size:13px">Al huésped le llega ahora un acuse automático en su idioma (si falla, os llega otro aviso). ' +
+    'Responde a este correo para contestar directamente a ' + esc_(r.name) + '.</p></div>';
 
   MailApp.sendEmail({
     to: CONFIG.OWNERS.join(','),
     replyTo: r.email,
     name: CONFIG.SITE_NAME,
-    subject: 'Solicitud ' + r.from + ' → ' + r.to + ' · ' + r.name,
+    subject: ownerSubject_(r),
     htmlBody: html,
-    body: rows.map(([k, v]) => k + ': ' + v).join('\n') + '\n\n' + r.message,
+    body: (overlap ? 'FECHAS OCUPADAS: coinciden con días bloqueados en el calendario.\n\n' : '') +
+      rows.map(([k, v]) => k + ': ' + v).join('\n') + '\n\n' + (r.message || '(sin mensaje)'),
   });
 }
 
@@ -202,14 +255,16 @@ const REPLY = {
 
 function acknowledgeGuest_(r) {
   const t = REPLY[r.lang] || REPLY.es;
-  const body = t.h + ' ' + r.name + ',\n\n' + t.b + '\n\n' +
+  // The guest's name is not repeated: anyone can type any name and address, and this mail goes
+  // out from the owners' Gmail, so it must not carry text chosen by a stranger.
+  const body = t.h + ',\n\n' + t.b + '\n\n' +
     t.d + ': ' + r.from + ' → ' + r.to + '\n' + t.g + ': ' + r.guests + '\n\n' +
     t.bye + '\n' + (PROPS.SIGNATURE || CONFIG.SITE_NAME);
   MailApp.sendEmail({
     to: r.email,
     replyTo: CONFIG.OWNERS.join(','),
     name: CONFIG.SITE_NAME,
-    subject: t.s + ' · ' + CONFIG.SITE_NAME,
+    subject: CONFIG.SITE_NAME + ' · ' + t.s,
     body: body,
   });
 }
@@ -257,5 +312,5 @@ function selfTest() {
 
 // Exported for the Node unit tests (ignored by Apps Script).
 if (typeof module !== 'undefined') {
-  module.exports = { clean_, validate_, nights_, esc_, REPLY, CONFIG };
+  module.exports = { clean_, validate_, nights_, esc_, ownerSubject_, REPLY, CONFIG, VERSION, doGet, doPost };
 }
