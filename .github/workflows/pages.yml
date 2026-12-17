@@ -30,9 +30,9 @@ jobs:
         run: |
           range="${{ github.event_name == 'pull_request' && format('{0}..{1}', github.event.pull_request.base.sha, github.event.pull_request.head.sha) || format('{0}', github.sha) }}"
           [ "${{ github.event_name }}" = pull_request ] || range="-1 $range"
-          # .claude/ paths are files of this repo, not a mention; the same regex is in .claude/hooks/guard_git.py
-          if git log --no-merges --format='%H %an <%ae>%n%B' $range | sed -E 's#\.claude/[A-Za-z0-9._/-]*##g' \
-             | grep -inE 'claude|anthropic|co-authored-by|generated with|openai|chatgpt|copilot|codex'; then
+          # Paths of the agent settings folder are files of this repo, not a mention. Same list as the agent hook.
+          if git log --no-merges --format='%H %an <%ae>%n%B' $range | sed -E 's#\.cl[a]ude/[A-Za-z0-9._/-]*##g' \
+             | grep -inE 'cl[a]ude|anthr[o]pic|co-authored-by|generated with|open[a]i|chatg[p]t|copil[o]t|cod[e]x'; then
             echo "::error::A commit message or author mentions an AI tool (AGENTS.md rule 10). Reword it."; exit 1
           fi
       # ADR 0010: a change to the Apps Script must bump its VERSION, so the live copy can be checked.
@@ -97,7 +97,7 @@ jobs:
             pull_request) range="${{ github.event.pull_request.base.sha }}...${{ github.event.pull_request.head.sha }}";;
             *) range="${{ github.event.before }}..${{ github.sha }}";;
           esac
-          if git diff --name-only $range 2>/dev/null | grep -qE '^(apps-script/|src/site\.json|src/app\.js|src/pages/index\.html|tests/test_live\.py|tests/live_browser\.js)'; then
+          if git diff --name-only $range 2>/dev/null | grep -qE '^(apps-script/|\.github/workflows/|src/site\.json|src/app\.js|src/pages/index\.html|tests/test_live\.py|tests/live_browser\.js)'; then
             echo "run=true" >> "$GITHUB_OUTPUT"
           else
             echo "run=false" >> "$GITHUB_OUTPUT"

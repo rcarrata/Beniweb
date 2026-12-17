@@ -2,7 +2,7 @@
 """Agent PreToolUse hook for Bash: enforces AGENTS.md before git commit / git push.
 
 - No push to main: every change goes through a pull request.
-- Commit messages never mention an AI tool (rule 10); `.claude/` paths are fine.
+- Commit messages never mention an AI tool (rule 10); paths inside the agent settings folder are fine.
 - Fast tests (no phone browser) must pass before a commit (rule 9).
 Exit code 2 blocks the command and shows the reason to the agent.
 """
@@ -13,7 +13,8 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-AI = re.compile(r"claude|anthropic|co-authored-by|generated with|openai|chatgpt|copilot|codex", re.I)
+# Written with [x] classes so the tool names themselves never appear in this repo.
+AI = re.compile(r"cl[a]ude|anthr[o]pic|co-authored-by|generated with|open[a]i|chatg[p]t|copil[o]t|cod[e]x", re.I)
 
 
 def block(msg: str) -> None:
@@ -33,7 +34,7 @@ def main() -> None:
         if to_main or (branch == "main" and ":" not in cmd):
             block("Blocked: never push to main. Push your branch and open a pull request (AGENTS.md › Definition of done).")
     if re.search(r"\bgit\b[^|;&]*\bcommit\b", cmd):
-        if AI.search(re.sub(r"\.claude/[\w./-]*", "", cmd)):
+        if AI.search(re.sub(r"\.cl[a]ude/[\w./-]*", "", cmd)):
             block("Blocked: the commit command mentions an AI tool (AGENTS.md rule 10). "
                   "Remove it, including any Co-Authored-By or session link.")
         r = subprocess.run([sys.executable, "-m", "pytest", "-q", "-x", "-k", "not browser"],

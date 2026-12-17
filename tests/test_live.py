@@ -73,14 +73,14 @@ def test_live_request_from_the_real_page_in_a_phone_browser(tmp_path):
     site = tmp_path / "site"
     build.build(ROOT / "src", site)
     base, srv = serve(site)
-    a, b = stay(days_ahead=320)
     try:
         res = json.loads(subprocess.run([exe, str(ROOT / "tests" / "live_browser.js"), f"{base}es/",
-                                         f"e2e-web-{int(time.time())}@example.com", a, b],
+                                         f"e2e-web-{int(time.time())}@example.com", str(SITE["min_days"] + 3)],
                                         capture_output=True, text=True, timeout=120, cwd=ROOT).stdout)
     finally:
         srv.shutdown()
     es = json.loads((ROOT / "src" / "i18n" / "es.json").read_text())
     assert "failed" not in res and not res["errors"], res
     assert res["calStatus"].strip() != es["book"]["cal_offline"], "the calendar could not load busy dates"
+    assert res["sentDates"]["from"] == res["picked"][0] and res["sentDates"]["to"] == res["picked"][1], res
     assert res["done"] == es["book"]["ok_title"], res
