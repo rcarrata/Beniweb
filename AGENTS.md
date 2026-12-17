@@ -125,5 +125,4 @@ if one touches your area, build on its branch or wait for it.
 
 - Guest area (ADR 0007): users `admin` and `invitado`. WiFi, check-in times and gym access steps still to come.
 - Bathroom was just renovated: new photos pending (the old bathroom photos are deliberately not used).
-- Capacity "up to 4" assumes the bedroom's 2 beds + the trundle sofa bed.
 - Registration number was read from a screenshot; owners should confirm it.

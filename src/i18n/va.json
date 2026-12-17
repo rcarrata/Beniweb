@@ -64,7 +64,7 @@
     [
       "guests",
       "Fins a 4 persones",
-      "Dormitori i saló amb sofà-llit"
+      "Dos llits al dormitori i dos al saló"
     ]
   ],
   "eyebrow": {
@@ -85,7 +85,7 @@
     "rooms": [
       [
         "Saló-dormitori",
-        "Sofà-llit niu per a dos i eixida a la terrassa."
+        "Dos llits individuals nous, sofà i eixida a la terrassa."
       ],
       [
         "Terrassa",
@@ -144,7 +144,7 @@
       "terraza-2": "Terrassa de 12 m² amb taula per a menjar fora",
       "salon-2": "Saló",
       "cocina-1": "Cuina amb vitroceràmica, rentaplats i rentadora",
-      "salon-camas": "El saló amb el sofà llit obert: dos llits més",
+      "salon-camas": "El saló amb els seus dos llits individuals",
       "cocina-2": "Cuina independent",
       "dormitorio-1": "Dormitori amb dos llits",
       "acceso-playa": "Accés directe a la platja",
