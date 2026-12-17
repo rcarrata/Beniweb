@@ -48,7 +48,15 @@ def test_live_busy_dates_are_well_formed():
         assert re.fullmatch(r"\d{4}-\d{2}-\d{2}", a) and re.fullmatch(r"\d{4}-\d{2}-\d{2}", b) and a < b, (a, b)
 
 
+def require_current_script():
+    """Older scripts ignore test mode and would email the fake guest address: don't send then."""
+    live = call(ENDPOINT).get("version")
+    if live != VERSION:
+        pytest.skip(f"live script is {live!r}, not {VERSION!r}: test mode not available yet")
+
+
 def test_live_request_sends_test_emails():
+    require_current_script()
     a, b = stay()
     res = call(ENDPOINT, {"name": "Prueba automática (API)", "email": f"e2e-api-{int(time.time())}@example.com",
                           "from": a, "to": b, "guests": "2", "type": "Vacaciones", "lang": "es",
@@ -59,6 +67,7 @@ def test_live_request_sends_test_emails():
 
 def test_live_request_from_the_real_page_in_a_phone_browser(tmp_path):
     from test_site import build, need_playwright, node, serve  # test_site puts the repo root on sys.path
+    require_current_script()
     exe = node()
     need_playwright(exe)
     site = tmp_path / "site"
