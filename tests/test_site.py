@@ -53,7 +53,7 @@ def test_no_empty_strings(t):
             for i, v in enumerate(x):
                 walk(v, f"{path}[{i}]")
         elif isinstance(x, str) and path not in {".prices.rows[1][2]"}:
-            assert x.strip() or path.endswith("[2]"), f"empty string at {path}"
+            assert x.strip() or path.endswith(("[2]", "[4]")), f"empty string at {path}"  # [2] unit, [4] price tag: optional
             assert not x.startswith("TODO"), f"untranslated text at {path}: {x}"
     walk(t, "")
 
