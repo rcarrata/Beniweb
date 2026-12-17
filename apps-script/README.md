@@ -30,8 +30,8 @@ Google Apps Script web app that runs under Roberto's Google account:
 
 ## Where the live script is
 
-- Apps Script project **"Beniweb"** (until 2026-12-17 "Proyecto sin título"), standalone, in the *My Drive* root of
-  Roberto's Google account. Open it (only works logged in as him):
+- Apps Script project **"Beniweb"** (until 2026-12-17 "Proyecto sin título"), standalone, in Roberto's Google Drive, folder
+  *Piso_Benicassim › Beniweb* (next to the "Fotos nuevas Beniweb" folder). Open it (only works logged in as him):
   <https://script.google.com/d/10CAj8vgZo7Z-fTy9gUU5HN7vI60dtPYPv5UrRX49SsST8vfgi9mbVHDv/edit>
 - Or: <https://script.google.com> → *My projects*, or Google Drive → search "Beniweb".
 - Web app URL: `src/site.json › form_endpoint`. Renaming the project doesn't change it.

@@ -81,8 +81,8 @@ The GitHub integration used by agents cannot re-run workflows or change Pages se
 ## How to…
 
 - **Change text / prices** → skill `edit-content` (`.claude/skills/edit-content/SKILL.md`).
-- **Add or replace photos** → skill `add-photos`. The owners upload originals to their Google Drive photo folder
-  (its ID is in the agent's project memory, never in the repo) and ask a session to update the site.
+- **Add or replace photos** → skill `add-photos`. The owners upload originals to the Drive folder
+  **Piso_Benicassim › Beniweb › Fotos nuevas Beniweb** (its ID is in the agent's project memory, never in the repo) and ask a session to update the site.
 - **Add a page** (e.g. guest guide, house rules) → skill `new-page`.
 - **Guest area** (private contacts, WiFi, users/passwords) → skill `guest-area`, ADR 0007, `docs/guest-data.md`.
 - **Connect the form / calendar** → `apps-script/README.md`, then set `form_endpoint` in `src/site.json`.
