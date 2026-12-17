@@ -316,7 +316,16 @@
     "err_dates": "L'eixida ha de ser posterior a l'arribada.",
     "err_min": "L'estada mínima és de {n} dies.",
     "err_busy": "Eixes dates inclouen dies ocupats. Pots enviar-la igualment i ho mirem.",
-    "f_privacy": "Política de privacitat"
+    "f_privacy": "Política de privacitat",
+    "f_date_ph": "Tria la data",
+    "pick_title": "Tria les teues dates",
+    "pick_from": "Toca el dia d'arribada",
+    "pick_to": "Ara toca el dia d'eixida (mínim {n} dies)",
+    "pick_short": "Mínim {n} dies: tria una eixida més avant",
+    "pick_clear": "Esborrar",
+    "pick_done": "Fet",
+    "pick_close": "Tancar",
+    "nights": "{n} nits"
   },
   "footer": {
     "reg": "Núm. de registre de lloguer de temporada",

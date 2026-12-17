@@ -298,3 +298,44 @@ def test_privacy_page_and_cookie_notice_everywhere(out):
             assert 'class="cookie"' in html and "privacidad/" in html, f"{page} lacks notice or privacy link"
         home = (out / t["path"] / "index.html").read_text()
         assert re.search(r'name="consent".*?privacidad/', home, re.S), "form consent must link the privacy policy"
+
+
+def test_request_form_in_a_phone_browser(tmp_path):
+    """Fill in name, email, phone, guests, dates, type and message and send the form, with the
+    Apps Script endpoint faked (skipped where Playwright isn't installed, e.g. CI)."""
+    import functools
+    import http.server
+    import threading
+    exe = node()
+    if subprocess.run([exe, "-e", "require('playwright')"], capture_output=True).returncode:
+        pytest.skip("playwright is not installed")
+    site = tmp_path / "site"
+    build.build(SRC, site)
+    handler = functools.partial(http.server.SimpleHTTPRequestHandler, directory=str(site))
+    handler.log_message = lambda *a: None
+    srv = http.server.ThreadingHTTPServer(("127.0.0.1", 0), handler)
+    threading.Thread(target=srv.serve_forever, daemon=True).start()
+    try:
+        res = json.loads(subprocess.run([exe, str(ROOT / "tests" / "form_browser.js"),
+                                         f"http://127.0.0.1:{srv.server_port}/es/"],
+                                        capture_output=True, text=True, timeout=90, cwd=ROOT).stdout)
+    finally:
+        srv.shutdown()
+    es = json.loads((SRC / "i18n" / "es.json").read_text())
+    assert "failed" not in res and not res["errors"], res
+    assert res["emptyBefore"] and not res["emptyAfter"], "date fields don't show the picked range"
+    assert res["emptyInvalid"] == "true", "an empty form must flag the name field"
+    assert "11" in res["shortMsg"] and res["shortTo"] == "", "a departure under the minimum stay must be refused"
+    assert res["picked"] == res["expect"], res["picked"]
+    assert all(res["heroShows"]), "the hero search must show the picked range too"
+    assert res["postsBefore"] == 0
+    assert len(res["posts"]) == 1, res["posts"]
+    sent = res["posts"][0]
+    assert sent["name"] == "Ana Prueba" and sent["email"] == "ana@example.com"
+    assert sent["phone"] == "+34 600 000 000" and sent["guests"] == "3"
+    assert sent["from"] == res["expect"]["from"] and sent["to"] == res["expect"]["to"]
+    assert sent["type"] == es["book"]["f_types"][1] and "niño" in sent["message"]
+    assert sent["consent"] == "on" and sent["website"] == "" and sent["lang"] == "es"
+    assert res["done"] == es["book"]["ok_title"]
+    assert res["busyShown"], "busy days from the calendar are not marked"
+    assert not res["overflow"], "home page scrolls sideways on a phone"

@@ -316,7 +316,16 @@
     "err_dates": "La salida tiene que ser posterior a la llegada.",
     "err_min": "La estancia mínima es de {n} días.",
     "err_busy": "Esas fechas incluyen días ocupados. Puedes enviarla igualmente y lo miramos.",
-    "f_privacy": "Política de privacidad"
+    "f_privacy": "Política de privacidad",
+    "f_date_ph": "Elige fecha",
+    "pick_title": "Elige tus fechas",
+    "pick_from": "Toca el día de llegada",
+    "pick_to": "Ahora toca el día de salida (mínimo {n} días)",
+    "pick_short": "Mínimo {n} días: elige una salida más adelante",
+    "pick_clear": "Borrar",
+    "pick_done": "Listo",
+    "pick_close": "Cerrar",
+    "nights": "{n} noches"
   },
   "footer": {
     "reg": "Nº de registro de alquiler de temporada",

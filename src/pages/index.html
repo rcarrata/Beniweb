@@ -18,8 +18,8 @@
     <p class="hero-lead">{{ t.hero.lead }}</p>
     </div>
     <form class="search" action="#solicitar" aria-label="{{ t.hero.search }}">
-      <label><span>{{ t.book.f_from }}</span><input type="date" name="from"></label>
-      <label><span>{{ t.book.f_to }}</span><input type="date" name="to"></label>
+      <label><span>{{ t.book.f_from }}</span><input class="dt" data-k="a" readonly placeholder="{{ t.book.f_date_ph }}" aria-haspopup="dialog"></label>
+      <label><span>{{ t.book.f_to }}</span><input class="dt" data-k="b" readonly placeholder="{{ t.book.f_date_ph }}" aria-haspopup="dialog"></label>
       <label class="s-guests"><span>{{ t.book.f_guests }}</span><select name="guests">{% for n in range(1,5) %}<option{% if n == 2 %} selected{% endif %}>{{ n }}</option>{% endfor %}</select></label>
       <button class="btn" type="submit">{{ t.hero.cta }}</button>
     </form>
@@ -140,6 +140,23 @@
 </section>
 </div>
 
+<dialog class="picker" aria-labelledby="pk-title">
+  <div class="pk-box">
+    <div class="pk-head">
+      <h3 id="pk-title">{{ t.book.pick_title }}</h3>
+      <button type="button" class="pk-x" aria-label="{{ t.book.pick_close }}">×</button>
+    </div>
+    <p class="pk-hint" aria-live="polite"></p>
+    <div class="pk-wd" aria-hidden="true">{% for w in t.book.weekdays %}<span>{{ w }}</span>{% endfor %}</div>
+    <div class="pk-months cal-grid"></div>
+    <div class="pk-foot">
+      <p class="pk-sum"></p>
+      <button type="button" class="btn btn-ghost btn-sm pk-clear">{{ t.book.pick_clear }}</button>
+      <button type="button" class="btn btn-sm pk-done">{{ t.book.pick_done }}</button>
+    </div>
+  </div>
+</dialog>
+
 <section class="sec book" id="solicitar" aria-labelledby="h-sol">
   <div class="sec-head"><div><p class="eyebrow">{{ t.eyebrow.book }}</p><h2 id="h-sol">{{ t.book.title }}</h2></div></div>
   <p class="body-lg book-lead">{{ t.book.lead }}</p>
@@ -150,7 +167,7 @@
         <p class="cal-status">{{ t.book.cal_loading }}</p>
         <button type="button" class="cal-nav cal-next" aria-label="{{ t.book.cal_next }}">›</button>
       </div>
-      <div class="cal-months"></div>
+      <div class="cal-months cal-grid"></div>
       <ul class="legend">
         <li><i class="k-free"></i>{{ t.book.legend_free }}</li>
         <li><i class="k-busy"></i>{{ t.book.legend_busy }}</li>
@@ -168,8 +185,8 @@
         <label>{{ t.book.f_guests }}<select name="guests">{% for n in range(1,5) %}<option{% if n == 2 %} selected{% endif %}>{{ n }}</option>{% endfor %}</select></label>
       </div>
       <div class="row2">
-        <label>{{ t.book.f_from }}<input name="from" type="date" required></label>
-        <label>{{ t.book.f_to }}<input name="to" type="date" required></label>
+        <label>{{ t.book.f_from }}<input class="dt" data-k="a" readonly required placeholder="{{ t.book.f_date_ph }}" aria-haspopup="dialog"><input type="hidden" name="from"></label>
+        <label>{{ t.book.f_to }}<input class="dt" data-k="b" readonly required placeholder="{{ t.book.f_date_ph }}" aria-haspopup="dialog"><input type="hidden" name="to"></label>
       </div>
       <label>{{ t.book.f_type }}<select name="type">{% for o in t.book.f_types %}<option>{{ o }}</option>{% endfor %}</select></label>
       <label>{{ t.book.f_message }}<textarea name="message" rows="4" maxlength="3000" placeholder="{{ t.book.f_message_ph }}"></textarea></label>

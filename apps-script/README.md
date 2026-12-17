@@ -28,6 +28,16 @@ Google Apps Script web app that runs under Roberto's Google account:
 6. Copy the web app URL (`https://script.google.com/macros/s/…/exec`) into
    `src/site.json` → `form_endpoint`, commit and push. The site redeploys itself.
 
+## Where the live script is
+
+- Apps Script project **"Beniweb"** (until 2026-12-17 "Proyecto sin título"), standalone, in the *My Drive* root of
+  Roberto's Google account. Open it (only works logged in as him):
+  <https://script.google.com/d/10CAj8vgZo7Z-fTy9gUU5HN7vI60dtPYPv5UrRX49SsST8vfgi9mbVHDv/edit>
+- Or: <https://script.google.com> → *My projects*, or Google Drive → search "Beniweb".
+- Web app URL: `src/site.json › form_endpoint`. Renaming the project doesn't change it.
+- Private settings: the `LOCAL` block at the top of the deployed code and *Project settings → Script properties*.
+  They exist only there. GitHub holds the same code without them.
+
 ## Current deployment (2026-12-16)
 
 Deployed from Roberto's account as one file: a `var LOCAL = {…}` block (OWNERS, CALENDAR_NAME,
