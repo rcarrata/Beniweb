@@ -316,7 +316,16 @@
     "err_dates": "Die Abreise muss nach der Anreise liegen.",
     "err_min": "Der Mindestaufenthalt beträgt {n} Tage.",
     "err_busy": "Diese Daten enthalten belegte Tage. Sie können trotzdem senden, wir schauen es uns an.",
-    "f_privacy": "Datenschutzerklärung"
+    "f_privacy": "Datenschutzerklärung",
+    "f_date_ph": "Datum wählen",
+    "pick_title": "Reisedaten wählen",
+    "pick_from": "Tippen Sie auf den Anreisetag",
+    "pick_to": "Jetzt den Abreisetag wählen (mindestens {n} Tage)",
+    "pick_short": "Mindestens {n} Tage: bitte eine spätere Abreise wählen",
+    "pick_clear": "Löschen",
+    "pick_done": "Fertig",
+    "pick_close": "Schließen",
+    "nights": "{n} Nächte"
   },
   "footer": {
     "reg": "Registrierungsnummer Saisonvermietung",

@@ -2,6 +2,8 @@
 
 Guide for any coding agent (Claude Code, Codex, …) or person working on this repo.
 Read this first; it is enough to work without asking for context again.
+Then read **[ADR 0008](docs/adr/0008-architecture-data-map-and-gotchas.md)**: the architecture map, where every
+secret lives and the gotchas we already hit.
 
 ## What this is
 
@@ -24,7 +26,7 @@ src/pages/<id>.html      one Jinja template per page. index.html = home, huesped
                          privacidad = privacy/cookies/legal. New file = new page
 src/templates/base.html  shared <head>, header (nav, language tabs), footer
 src/styles.css           all CSS (inlined into each page at build time)
-src/app.js               lightbox, availability calendar, request form (no dependencies)
+src/app.js               lightbox, range date picker, availability calendar, request form (no dependencies)
 src/guest.js             guest area: decrypts the vault with Web Crypto and renders it
 src/guest/vault.json     ENCRYPTED guest data (phones, emails, WiFi…). Edit only with tools/guest_vault.py
 src/photos/<name>.jpg    original photos (EXIF-free). Resized to WebP at build time
@@ -32,7 +34,7 @@ src/fonts/               self-hosted Plus Jakarta Sans (variable, latin subset)
 apps-script/Code.gs      Google Apps Script backend: emails + busy dates (deployed by hand)
 tools/add_photo.py       import a photo safely (strips GPS, resizes, registers, captions)
 tools/guest_vault.py     guest area: edit data, add/remove users, change passwords
-tests/                   pytest + node tests. Must pass before every commit
+tests/                   pytest + node tests (+ Playwright phone tests: guest login, full request form). Must pass before every commit
 docs/adr/                Architecture Decision Records. Read before changing architecture
 GLOSSARY.md              domain words (Spanish ↔ English) used in code and copy
 .claude/skills/          step-by-step skills: add-photos, edit-content, new-page, guest-area
@@ -79,10 +81,14 @@ The GitHub integration used by agents cannot re-run workflows or change Pages se
 ## How to…
 
 - **Change text / prices** → skill `edit-content` (`.claude/skills/edit-content/SKILL.md`).
-- **Add or replace photos** → skill `add-photos`.
+- **Add or replace photos** → skill `add-photos`. The owners upload originals to their Google Drive photo folder
+  (its ID is in the agent's project memory, never in the repo) and ask a session to update the site.
 - **Add a page** (e.g. guest guide, house rules) → skill `new-page`.
 - **Guest area** (private contacts, WiFi, users/passwords) → skill `guest-area`, ADR 0007, `docs/guest-data.md`.
 - **Connect the form / calendar** → `apps-script/README.md`, then set `form_endpoint` in `src/site.json`.
+  The live backend is the Apps Script project **"Beniweb"** in Roberto's Google account (link in that README).
+  Its private settings (owner emails, share list) live only there, never in this repo.
+- **Dates** → the range picker in `app.js` (ADR 0009). Don't go back to `type=date` inputs: iOS renders them badly.
 - **Minimum stay** → `site.json › min_days` (form + calendar) and `MIN_DAYS` in `apps-script/Code.gs`; the
   text "mínimo 11 días" in `prices.rows` mentions it too. Keep all three in sync. Don't explain *why* on the site.
 - **Privacy / cookies** → page `privacidad`, strings `legal` and `cookie`. The site only uses technical storage

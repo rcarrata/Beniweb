@@ -106,7 +106,11 @@
     e.currentTarget.remove();
   });
 
-  /* ---------- availability calendar ---------- */
+  /* ---------- availability calendar + range picker ----------
+     One booking range for the whole page (hero search, picker dialog, inline calendar, form).
+     First tap = arrival; the next tap at least S.min days later = departure (like airline and
+     hotel sites). Earlier days restart the selection; days too close are greyed out; a
+     departure can't jump over a taken night. */
   const pad = n => String(n).padStart(2, "0");
   const iso = d => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
   const parse = s => { const [y, m, d] = s.split("-").map(Number); return new Date(y, m - 1, d); };
@@ -115,76 +119,119 @@
 
   const form = $(".form");
   if (!form) return; // pages without the request form (e.g. guest area)
-  const inFrom = form.elements.from, inTo = form.elements.to;
-  inFrom.min = inTo.min = todayIso;
+  const inFrom = form.elements.from, inTo = form.elements.to; // hidden ISO values
 
   let busy = new Set();          // ISO dates of taken nights
   let pickA = null, pickB = null; // ISO strings
-  let offset = 0;                // first visible month, relative to now
+  let offset = 0;                // first month of the inline calendar, relative to now
   const MAX = 18;
   const monthsEl = $(".cal-months"), status = $(".cal-status");
   const prevBtn = $(".cal-prev"), nextBtn = $(".cal-next");
   const fmtMonth = new Intl.DateTimeFormat(T.lang, { month: "long", year: "numeric" });
   const fmtDay = new Intl.DateTimeFormat(T.lang, { weekday: "long", day: "numeric", month: "long", year: "numeric" });
+  const fmtShort = new Intl.DateTimeFormat(T.lang, { day: "numeric", month: "short", year: "numeric" });
+  const days = (a, b) => Math.round((parse(b) - parse(a)) / 864e5);
+  const plusMin = a => { const d = parse(a); d.setDate(d.getDate() + S.min); return iso(d); };
+  // last possible departure after arrival a: the first taken night after it (check-out that morning)
+  const lastEnd = a => { const d = parse(a); for (let i = 0; i < 400; i++) { d.setDate(d.getDate() + 1); if (busy.has(iso(d))) return iso(d); } return null; };
+  const canEnd = id => pickA && !pickB && id >= plusMin(pickA) && (!lastEnd(pickA) || id <= lastEnd(pickA));
 
-  function render() {
-    monthsEl.textContent = "";
-    for (let k = 0; k < 2; k++) {
-      const first = new Date(today.getFullYear(), today.getMonth() + offset + k, 1);
-      const m = document.createElement("div"); m.className = "m";
-      const h = document.createElement("h4"); const mt = fmtMonth.format(first); h.textContent = mt.charAt(0).toUpperCase() + mt.slice(1); m.append(h);
-      const g = document.createElement("div"); g.className = "m-grid";
-      T.weekdays.forEach(w => { const c = document.createElement("span"); c.className = "wd"; c.textContent = w; g.append(c); });
-      const lead = (first.getDay() + 6) % 7;
-      for (let i = 0; i < lead; i++) g.append(document.createElement("span"));
-      const days = new Date(first.getFullYear(), first.getMonth() + 1, 0).getDate();
-      for (let d = 1; d <= days; d++) {
-        const date = new Date(first.getFullYear(), first.getMonth(), d), id = iso(date);
-        const b = document.createElement("button");
-        b.type = "button"; b.className = "d"; b.textContent = d; b.dataset.d = id;
-        let label = fmtDay.format(date);
-        if (id < todayIso) { b.classList.add("past"); b.tabIndex = -1; }
-        else if (busy.has(id)) { b.classList.add("busy"); label += ` · ${T.legend_busy}`; }
-        if (id === pickA || id === pickB) b.classList.add("sel");
-        else if (pickA && pickB && id > pickA && id < pickB) b.classList.add("in");
-        b.setAttribute("aria-label", label);
-        g.append(b);
-      }
-      m.append(g); monthsEl.append(m);
+  function month(first) {
+    const m = document.createElement("div"); m.className = "m";
+    const h = document.createElement("h4"); const mt = fmtMonth.format(first); h.textContent = mt.charAt(0).toUpperCase() + mt.slice(1); m.append(h);
+    const g = document.createElement("div"); g.className = "m-grid";
+    T.weekdays.forEach(w => { const c = document.createElement("span"); c.className = "wd"; c.textContent = w; g.append(c); });
+    const lead = (first.getDay() + 6) % 7;
+    for (let i = 0; i < lead; i++) g.append(document.createElement("span"));
+    const n = new Date(first.getFullYear(), first.getMonth() + 1, 0).getDate();
+    const choosingEnd = pickA && !pickB, minEnd = choosingEnd && plusMin(pickA), maxEnd = choosingEnd && lastEnd(pickA);
+    for (let d = 1; d <= n; d++) {
+      const date = new Date(first.getFullYear(), first.getMonth(), d), id = iso(date);
+      const b = document.createElement("button");
+      b.type = "button"; b.className = "d"; b.textContent = d; b.dataset.d = id;
+      let label = fmtDay.format(date);
+      if (id < todayIso) { b.classList.add("past"); b.tabIndex = -1; }
+      else if (busy.has(id) && !(choosingEnd && id === maxEnd)) { b.classList.add("busy"); label += ` · ${T.legend_busy}`; }
+      else if (choosingEnd && id > pickA && id < minEnd) b.classList.add("short");
+      else if (choosingEnd && id >= minEnd && (!maxEnd || id <= maxEnd)) b.classList.add("end-ok");
+      if (id === pickA) b.classList.add("sel", ...(pickB ? ["a"] : []));
+      if (id === pickB) b.classList.add("sel", "z");
+      else if (pickA && pickB && id > pickA && id < pickB) b.classList.add("in");
+      b.setAttribute("aria-label", label);
+      if (id === pickA || id === pickB) b.setAttribute("aria-pressed", "true");
+      g.append(b);
     }
-    prevBtn.disabled = offset <= 0;
-    nextBtn.disabled = offset >= MAX - 2;
+    m.append(g); return m;
   }
 
-  monthsEl.addEventListener("click", e => {
-    const b = e.target.closest(".d"); if (!b || b.classList.contains("past")) return;
-    const id = b.dataset.d;
-    if (!pickA || pickB || id <= pickA) {
-      if (busy.has(id)) return;
-      pickA = id; pickB = null;
-    } else {
-      pickB = id;
+  const picker = $(".picker"), pkMonths = $(".pk-months"), pkHint = $(".pk-hint"), pkSum = $(".pk-sum");
+  const fields = $$(".dt");
+  function render() {
+    monthsEl.textContent = "";
+    for (let k = 0; k < 2; k++) monthsEl.append(month(new Date(today.getFullYear(), today.getMonth() + offset + k, 1)));
+    prevBtn.disabled = offset <= 0;
+    nextBtn.disabled = offset >= MAX - 2;
+    if (picker && picker.open) {
+      const top = pkMonths.scrollTop; pkMonths.textContent = "";
+      for (let k = 0; k < 12; k++) pkMonths.append(month(new Date(today.getFullYear(), today.getMonth() + k, 1)));
+      pkMonths.scrollTop = top;
+      pkHint.classList.remove("warn");
+      pkHint.textContent = !pickA ? T.pick_from : !pickB ? T.pick_to.replace("{n}", S.min) : "";
+      pkSum.textContent = pickA && pickB ? `${fmtShort.format(parse(pickA))} → ${fmtShort.format(parse(pickB))} · ${T.nights.replace("{n}", days(pickA, pickB))}` : "";
     }
+    // every date field on the page shows the same range
     inFrom.value = pickA || ""; inTo.value = pickB || "";
-    checkRange(); render();
-    if (pickA && pickB) { const r = monthsEl.querySelector(`[data-d="${id}"]`); r && r.focus(); }
-  });
+    fields.forEach(f => {
+      const v = f.dataset.k === "a" ? pickA : pickB;
+      f.value = v ? fmtShort.format(parse(v)) : "";
+      if (v) f.removeAttribute("aria-invalid");
+    });
+  }
+
+  function pick(id, b) {
+    if (canEnd(id)) { pickB = id; checkRange(); render(); if (picker?.open) setTimeout(() => picker.close(), 350); return; }
+    if (pickA && !pickB && id > pickA && id < plusMin(pickA)) {
+      if (picker?.open) { pkHint.textContent = T.pick_short.replace("{n}", S.min); pkHint.classList.add("warn"); }
+      else say(T.err_min.replace("{n}", S.min), true);
+      return;
+    }
+    if (b.classList.contains("busy")) return;
+    pickA = id; pickB = null; say(""); render();
+  }
+  const onDay = e => { const b = e.target.closest(".d"); if (b && !b.classList.contains("past")) pick(b.dataset.d, b); };
+  monthsEl.addEventListener("click", onDay);
+  pkMonths?.addEventListener("click", onDay);
+  // desktop: preview the range under the pointer while choosing the departure
+  const preview = e => {
+    const box = e.currentTarget, b = e.target.closest(".d");
+    $$(".in-hover", box).forEach(x => x.classList.remove("in-hover"));
+    if (!b || !pickA || pickB || !canEnd(b.dataset.d)) return;
+    $$(".d", box).forEach(x => { if (x.dataset.d > pickA && x.dataset.d < b.dataset.d) x.classList.add("in-hover"); });
+  };
+  [monthsEl, pkMonths].forEach(box => box?.addEventListener("pointerover", preview));
   prevBtn.onclick = () => { offset = Math.max(0, offset - 1); render(); };
   nextBtn.onclick = () => { offset = Math.min(MAX - 2, offset + 1); render(); };
 
-  [inFrom, inTo].forEach(inp => inp.addEventListener("change", () => {
-    pickA = inFrom.value || null; pickB = inTo.value || null;
-    if (pickA) {
-      const a = parse(pickA);
-      const o = (a.getFullYear() - today.getFullYear()) * 12 + a.getMonth() - today.getMonth();
-      offset = Math.min(Math.max(0, o), MAX - 2);
-    }
-    if (pickA) inTo.min = plusMin(pickA);
-    checkRange(); render();
-  }));
+  function openPicker(k) {
+    if (!picker) return;
+    if (k === "a" && pickA && pickB) { pickA = pickB = null; } // tapping arrival again starts over
+    picker.showModal(); render();
+    const target = pkMonths.querySelector(`[data-d="${pickA || todayIso}"]`);
+    if (target) pkMonths.scrollTop = target.closest(".m").offsetTop - pkMonths.offsetTop;
+  }
+  fields.forEach(f => {
+    f.addEventListener("click", () => openPicker(f.dataset.k));
+    f.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " " || e.key === "ArrowDown") { e.preventDefault(); openPicker(f.dataset.k); } });
+  });
+  $(".pk-x")?.addEventListener("click", () => picker.close());
+  $(".pk-done")?.addEventListener("click", () => picker.close());
+  $(".pk-clear")?.addEventListener("click", () => { pickA = pickB = null; say(""); render(); });
+  picker?.addEventListener("click", e => { if (e.target === picker) picker.close(); });
+  picker?.addEventListener("close", () => {
+    if (pickA) { const a = parse(pickA); offset = Math.min(Math.max(0, (a.getFullYear() - today.getFullYear()) * 12 + a.getMonth() - today.getMonth()), MAX - 2); }
+    render();
+  });
 
-  const days = (a, b) => Math.round((parse(b) - parse(a)) / 864e5);
-  const plusMin = a => { const d = parse(a); d.setDate(d.getDate() + S.min); return iso(d); };
   function overlapsBusy(a, b) {
     for (let d = parse(a); iso(d) < b; d.setDate(d.getDate() + 1)) if (busy.has(iso(d))) return true;
     return false;
@@ -198,18 +245,12 @@
     say(""); return true;
   }
 
-  /* hero search bar: carry dates and guests into the request form */
+  /* hero search bar: dates are already shared; carry the guests and go to the form */
   const search = $(".search");
   if (search) {
-    search.elements.from.min = search.elements.to.min = todayIso;
-    search.elements.from.addEventListener("change", () => { const f = search.elements.from.value; search.elements.to.min = f ? plusMin(f) : todayIso; });
     search.addEventListener("submit", e => {
       e.preventDefault();
-      const s = search.elements;
-      if (s.from.value) inFrom.value = s.from.value;
-      if (s.to.value) inTo.value = s.to.value;
-      form.elements.guests.value = s.guests.value;
-      inFrom.dispatchEvent(new Event("change"));
+      form.elements.guests.value = search.elements.guests.value;
       $("#solicitar").scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
       setTimeout(() => form.elements.name.focus({ preventScroll: true }), 600);
     });
@@ -229,6 +270,7 @@
   } else {
     status.textContent = "";
   }
+
 
   /* ---------- request form ---------- */
   const started = Date.now();

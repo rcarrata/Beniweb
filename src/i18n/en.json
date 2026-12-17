@@ -316,7 +316,16 @@
     "err_dates": "Departure must be after arrival.",
     "err_min": "The minimum stay is {n} days.",
     "err_busy": "Those dates include taken days. You can still send it and we will look into it.",
-    "f_privacy": "Privacy policy"
+    "f_privacy": "Privacy policy",
+    "f_date_ph": "Choose a date",
+    "pick_title": "Choose your dates",
+    "pick_from": "Tap your arrival day",
+    "pick_to": "Now tap your departure day ({n}-day minimum)",
+    "pick_short": "{n}-day minimum: pick a later departure",
+    "pick_clear": "Clear",
+    "pick_done": "Done",
+    "pick_close": "Close",
+    "nights": "{n} nights"
   },
   "footer": {
     "reg": "Seasonal rental registration no.",
