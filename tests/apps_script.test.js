@@ -138,3 +138,18 @@ test("if the guest's acknowledgement fails, the owners still have the request an
   assert.ok(b.sent[0].subject.includes("Solicitud de reserva"));
   assert.ok(b.sent[1].subject.includes("No se pudo enviar el acuse"));
 });
+
+test("test mode: both emails go only to the owners, marked PRUEBA, and the answer says so", () => {
+  const b = backend();
+  assert.deepStrictEqual(b.post({ ...req, email: "e2e@example.com", test: "1" }), { ok: true, test: true });
+  assert.strictEqual(b.sent.length, 2);
+  for (const m of b.sent) assert.strictEqual(m.to, "a@example.com,b@example.com");
+  assert.ok(b.sent[0].subject.startsWith("Beniweb · PRUEBA · Solicitud de reserva"), b.sent[0].subject);
+  assert.ok(b.sent[1].subject.startsWith("[PRUEBA acuse para e2e@example.com]"), b.sent[1].subject);
+});
+
+test("test mode is off unless asked", () => {
+  const b = backend();
+  assert.deepStrictEqual(b.post({ ...req, test: "no" }), { ok: true });
+  assert.strictEqual(b.sent[1].to, "ana@example.com");
+});

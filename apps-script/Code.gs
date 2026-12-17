@@ -11,7 +11,7 @@
 
 // Bump on every change to this file (CI checks it). After redeploying, GET ?action=version must
 // return this value; CI warns while the live script is behind the repo (ADR 0010).
-const VERSION = '2026-12-17.1';
+const VERSION = '2026-12-17.2';
 
 // Private values (never in this public repo) come from, in order:
 //   1. Project Settings > Script properties
@@ -138,13 +138,14 @@ function doPost(e) {
 
     notifyOwners_(r);  // owners first: if anything fails later, they still have the request
     try {
-      acknowledgeGuest_(r);
+      acknowledgeGuest_(r, r.test ? CONFIG.OWNERS.join(',') : r.email);
     } catch (err) {
       console.error('ack: ' + err);
       MailApp.sendEmail({ to: CONFIG.OWNERS.join(','), name: CONFIG.SITE_NAME,
         subject: CONFIG.MAIL_TAG + ' · No se pudo enviar el acuse a ' + r.email,
         body: 'La solicitud llegó bien, pero el acuse automático al huésped falló (' + err + '). Escribidle vosotros.' });
     }
+    if (r.test) return json_({ ok: true, test: true });  // end-to-end check: nothing else to touch
     if (CONFIG.ADD_PENDING_EVENTS && CONFIG.CALENDAR_ID) addPendingEvent_(r);
     if (CONFIG.SHEET_ID) logRow_(r);
 
@@ -163,6 +164,8 @@ function clean_(d) {
     name: s(d.name, 120), email: s(d.email, 160).toLowerCase(), phone: s(d.phone, 40),
     from: s(d.from, 10), to: s(d.to, 10), guests: s(d.guests, 2), type: s(d.type, 80),
     message: text(d.message, 3000), lang: s(d.lang, 5) || 'es', page: s(d.page, 300),
+    // Test mode (tests/test_live.py): both emails go to the owners only, marked PRUEBA.
+    test: d.test === true || d.test === '1' || d.test === 'true',
   };
 }
 
@@ -206,8 +209,8 @@ function dayEs_(iso) { const p = iso.split('-').map(Number); return p[2] + ' ' +
 /** e.g. "Beniweb · Solicitud de reserva · 11 ene → 18 ene 2027 · 7 noches · Ana García" */
 function ownerSubject_(r) {
   const a = dayEs_(r.from), b = dayEs_(r.to), sameYear = r.from.slice(0, 4) === r.to.slice(0, 4);
-  return [CONFIG.MAIL_TAG, 'Solicitud de reserva',
-    (sameYear ? a.slice(0, -5) : a) + ' → ' + b, nights_(r.from, r.to) + ' noches', r.name].join(' · ');
+  return [CONFIG.MAIL_TAG].concat(r.test ? ['PRUEBA'] : []).concat(['Solicitud de reserva',
+    (sameYear ? a.slice(0, -5) : a) + ' → ' + b, nights_(r.from, r.to) + ' noches', r.name]).join(' · ');
 }
 
 function notifyOwners_(r) {
@@ -253,7 +256,7 @@ const REPLY = {
   ca: { s: 'Hem rebut la teua sol·licitud', h: 'Hola', b: 'Gràcies per escriure’ns. Hem rebut la teua sol·licitud i et respondrem com més prompte millor.', d: 'Dates', g: 'Persones', bye: 'Una salutació,' },
 };
 
-function acknowledgeGuest_(r) {
+function acknowledgeGuest_(r, to) {
   const t = REPLY[r.lang] || REPLY.es;
   // The guest's name is not repeated: anyone can type any name and address, and this mail goes
   // out from the owners' Gmail, so it must not carry text chosen by a stranger.
@@ -261,10 +264,10 @@ function acknowledgeGuest_(r) {
     t.d + ': ' + r.from + ' → ' + r.to + '\n' + t.g + ': ' + r.guests + '\n\n' +
     t.bye + '\n' + (PROPS.SIGNATURE || CONFIG.SITE_NAME);
   MailApp.sendEmail({
-    to: r.email,
+    to: to,
     replyTo: CONFIG.OWNERS.join(','),
     name: CONFIG.SITE_NAME,
-    subject: CONFIG.SITE_NAME + ' · ' + t.s,
+    subject: (r.test ? '[PRUEBA acuse para ' + r.email + '] ' : '') + CONFIG.SITE_NAME + ' · ' + t.s,
     body: body,
   });
 }
