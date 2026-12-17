@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Claude Code PreToolUse hook for Bash: enforces AGENTS.md before git commit / git push.
+"""Agent PreToolUse hook for Bash: enforces AGENTS.md before git commit / git push.
 
 - No push to main: every change goes through a pull request.
 - Commit messages never mention an AI tool (rule 10); `.claude/` paths are fine.
