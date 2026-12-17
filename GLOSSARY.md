@@ -10,7 +10,6 @@ Words used in the code, the copy and conversations with the owners.
 | **Benicàssim** | The town (Castelló province, Valencian Community). Spanish spelling *Benicasim* also seen. |
 | **Urbanización** | Private residential complex with shared pool, gardens and concierge. In code: `community`. |
 | **Conserjería** | Concierge / porter service of the complex. |
-| **Sofá-cama nido** | Trundle sofa bed (a second bed slides out underneath); sleeps two in the living room. |
 | **Alquiler de temporada** | Seasonal (mid-term) rental under Spanish law: stays with a stated non-holiday reason (work, study…). Used October–June. |
 | **Registro (número de registro)** | Official seasonal-rental registration number; must be shown on any listing. In `site.json › registration`. |
 | **Quincena** | A fortnight (1st–15th or 16th–end of month). Summer lets are by quincena or full month. |

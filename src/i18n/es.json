@@ -64,7 +64,7 @@
     [
       "guests",
       "Hasta 4 personas",
-      "Dormitorio y salón con sofá-cama"
+      "Dos camas en el dormitorio y dos en el salón"
     ]
   ],
   "eyebrow": {
@@ -85,7 +85,7 @@
     "rooms": [
       [
         "Salón-dormitorio",
-        "Sofá-cama nido para dos y salida a la terraza."
+        "Dos camas individuales nuevas, sofá y salida a la terraza."
       ],
       [
         "Terraza",
@@ -144,7 +144,7 @@
       "terraza-2": "Terraza de 12 m² con mesa para comer fuera",
       "salon-2": "Salón",
       "cocina-1": "Cocina con vitrocerámica, lavavajillas y lavadora",
-      "salon-camas": "El salón con el sofá cama abierto: dos camas más",
+      "salon-camas": "El salón con sus dos camas individuales",
       "cocina-2": "Cocina independiente",
       "dormitorio-1": "Dormitorio con dos camas",
       "acceso-playa": "Acceso directo a la playa",
