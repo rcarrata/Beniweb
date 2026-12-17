@@ -9,18 +9,33 @@
   const onScroll = () => bar.classList.toggle("scrolled", scrollY > 8);
   addEventListener("scroll", onScroll, { passive: true }); onScroll();
 
-  /* mobile request button: hide it once the form is on screen */
-  /* (hidden while the hero button or the form itself is on screen) */
-  const sticky = $(".sticky-cta"), watch = [$(".hero .btn"), $("#solicitar")].filter(Boolean);
-  if (sticky && "IntersectionObserver" in window) {
-    const seen = new Map();
-    sticky.classList.add("hide");
+  /* mobile booking bar: shown once the hero search is off screen, hidden at the form
+     and while the cookie notice is open */
+  const mbar = $(".mbar"), watch = [$(".hero .search"), $("#solicitar")].filter(Boolean);
+  if (mbar && "IntersectionObserver" in window) {
+    const seen = new Map(watch.map(el => [el, true]));
+    const sync = () => {
+      const on = ![...seen.values()].some(Boolean) && ($(".cookie")?.hidden ?? true);
+      mbar.classList.toggle("on", on);
+      mbar.setAttribute("aria-hidden", on ? "false" : "true");
+      $("a", mbar).tabIndex = on ? 0 : -1;
+    };
     const io = new IntersectionObserver(entries => {
-      entries.forEach(e => seen.set(e.target, e.isIntersecting));
-      sticky.classList.toggle("hide", [...seen.values()].some(Boolean));
+      entries.forEach(e => seen.set(e.target, e.isIntersecting)); sync();
     }, { threshold: 0 });
     watch.forEach(el => io.observe(el));
+    const c = $(".cookie"); if (c) new MutationObserver(sync).observe(c, { attributes: true, attributeFilter: ["hidden"] });
   }
+
+  /* footer share: native share sheet on phones, copy the link elsewhere */
+  $$(".share").forEach(b => b.addEventListener("click", async () => {
+    const url = b.dataset.url, title = b.dataset.title, label = $("span", b), was = label.textContent;
+    try {
+      if (navigator.share) { await navigator.share({ title, url }); return; }
+      await navigator.clipboard.writeText(url);
+      label.textContent = b.dataset.done; setTimeout(() => { label.textContent = was; }, 2000);
+    } catch (e) { /* share cancelled */ }
+  }));
 
   /* cookie / storage notice. Only technical storage exists; the language is remembered only after "accept". */
   const store = {

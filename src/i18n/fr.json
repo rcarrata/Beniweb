@@ -221,7 +221,7 @@
     ],
     "climate_source": "Moyennes AEMET 1981–2010, station de Castelló-Almassora.",
     "map_load": "Afficher la carte",
-    "map_open": "Ouvrir dans OpenStreetMap",
+    "map_open": "Ouvrir dans Google Maps",
     "address": "Résidence Miraplaya · Plage Heliópolis, La Curva · 12560 Benicàssim, Espagne",
     "food_title": "Où manger à côté",
     "food": [
@@ -320,7 +320,9 @@
     "reg": "N° d'enregistrement de location saisonnière",
     "contact": "Contact",
     "made": "Benicàssim, Castelló, Espagne",
-    "privacy": "Confidentialité et cookies"
+    "privacy": "Confidentialité et cookies",
+    "share": "Partager",
+    "copied": "Lien copié"
   },
   "guest": {
     "eyebrow": "Accès privé",
@@ -387,5 +389,10 @@
         "Aucun cookie de statistiques ni de publicité. Si vous acceptez, la langue choisie est enregistrée dans votre navigateur (localStorage), ainsi que votre choix sur cet avis. La connexion à l'espace invités enregistre une clé temporaire supprimée à la fermeture de l'onglet (sessionStorage) ; elle est indispensable à ce service. La carte OpenStreetMap ne se charge que si vous cliquez sur son bouton ; OpenStreetMap reçoit alors votre adresse IP selon sa propre politique. Les polices et les photos sont servies par ce site."
       ]
     ]
-  }
+  },
+  "mbar": {
+    "price": "700 € par mois",
+    "note": "Octobre – juin · 11 jours minimum"
+  },
+  "og_locale": "fr_FR"
 }

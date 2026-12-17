@@ -239,13 +239,8 @@ dd{margin:2px 0 0;color:var(--muted);font-size:15px;line-height:1.5}
 .foot .langs a[aria-current]{color:#fff}
 @media (max-width:760px){.foot{grid-template-columns:1fr}.foot .langs{flex-direction:row;flex-wrap:wrap;gap:16px}}
 
-/* mobile: keep the request button in reach */
-.sticky-cta{display:none}
-@media (max-width:600px){
-  .sticky-cta{display:block;position:fixed;left:14px;right:14px;bottom:14px;z-index:30;text-align:center;font:600 16px/1 var(--font);padding:18px;background:var(--blue);color:#fff;text-decoration:none;border-radius:999px;box-shadow:0 10px 30px rgba(8,26,36,.3);transition:transform .25s,opacity .25s}
-  .sticky-cta.hide{transform:translateY(160%);opacity:0}
-  .foot{padding-bottom:110px}
-}
+/* mobile: leave room under the footer for the booking bar */
+@media (max-width:900px){.home .foot{padding-bottom:110px}}
 
 /* header: guest area link (always visible, icon-only on small screens) */
 .guest-link{display:inline-flex;align-items:center;gap:6px;font-size:14px;font-weight:600;text-decoration:none;padding:8px 12px;border-radius:999px;border:1.5px solid currentColor;opacity:.9}
@@ -325,3 +320,18 @@ a.g-value{color:var(--blue)}
 .clima strong{font-size:26px;letter-spacing:-.02em;color:var(--blue)}
 .clima small{font-size:13px;line-height:1.35;color:var(--text)}
 .clima-src{font-size:12px;color:var(--muted);margin:8px 0 0}
+
+/* footer share button */
+.share{display:inline-flex;align-items:center;gap:6px;margin-top:10px;padding:0;background:none;border:0;color:inherit;font:inherit;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.share .i{width:16px;height:16px}
+.foot-links{display:flex;flex-direction:column;align-items:flex-start}
+/* mobile booking bar: appears after the hero, hides at the form */
+.mbar{display:none}
+@media (max-width:900px){
+  .mbar{display:flex;position:fixed;z-index:50;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));align-items:center;justify-content:space-between;gap:12px;padding:10px 10px 10px 18px;background:#fff;border-radius:18px;box-shadow:0 10px 36px rgba(8,26,36,.22);transform:translateY(140%);transition:transform .25s ease}
+  .mbar.on{transform:none}
+  .mbar p{margin:0;display:flex;flex-direction:column;line-height:1.25}
+  .mbar strong{color:var(--ink);font-size:16px}
+  .mbar span{color:var(--muted);font-size:12.5px}
+  .mbar .btn{white-space:nowrap;min-height:44px}
+}

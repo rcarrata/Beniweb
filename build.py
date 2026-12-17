@@ -29,6 +29,23 @@ OUT = ROOT / "_site"
 WIDTHS = (640, 1024, 1600)  # responsive widths; never upscaled
 
 
+def touch_icon(path, size=180):
+    """Home-screen / share icon: the favicon drawn at 180 px (iOS ignores SVG icons)."""
+    import math
+    from PIL import Image, ImageDraw
+    k = 4; s = size * k; u = s / 32
+    im = Image.new("RGB", (s, s), "#0e5a7a"); d = ImageDraw.Draw(im)
+    d.ellipse([(16 - 3.6) * u, (11.5 - 3.6) * u, (16 + 3.6) * u, (11.5 + 3.6) * u], fill="#fff")
+    pts = []
+    for i in range(401):  # two half-waves like the SVG path
+        x = 5 + 22 * i / 400
+        pts.append((x * u, (20 - 2.25 * math.sin(math.pi * (x - 5) / 11)) * u))
+    r = 1.2 * u  # round brush along the wave
+    for x, y in pts:
+        d.ellipse([x - r, y - r, x + r, y + r], fill="#fff")
+    im.resize((size, size), Image.LANCZOS).save(path, optimize=True)
+
+
 def load_site(src: Path = SRC) -> tuple[dict, list[dict]]:
     site = json.loads((src / "site.json").read_text())
     langs = []
@@ -164,9 +181,10 @@ def write_static(site, langs, pages, src, out):
         shutil.copy(src / "guest" / "vault.json", out / "guest" / "vault.json")
     (out / ".nojekyll").write_text("")
     (out / "favicon.svg").write_text(
-        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="6" fill="#1e4a56"/>'
-        '<path d="M5 20c3.5-3 7.5-3 11 0s7.5 3 11 0" fill="none" stroke="#f3eee5" stroke-width="2.4" stroke-linecap="round"/>'
-        '<circle cx="16" cy="11.5" r="3.6" fill="#f3eee5"/></svg>')
+        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="6" fill="#0e5a7a"/>'
+        '<path d="M5 20c3.5-3 7.5-3 11 0s7.5 3 11 0" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/>'
+        '<circle cx="16" cy="11.5" r="3.6" fill="#fff"/></svg>')
+    touch_icon(out / "apple-touch-icon.png")
 
     default = site["default_language"]
     paths = [t["path"] for t in langs]

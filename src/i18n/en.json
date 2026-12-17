@@ -221,7 +221,7 @@
     ],
     "climate_source": "AEMET averages 1981–2010, Castelló-Almassora station.",
     "map_load": "Load map",
-    "map_open": "Open in OpenStreetMap",
+    "map_open": "Open in Google Maps",
     "address": "Miraplaya apartments · Heliópolis beach, La Curva · 12560 Benicàssim, Spain",
     "food_title": "Eating nearby",
     "food": [
@@ -320,7 +320,9 @@
     "reg": "Seasonal rental registration no.",
     "contact": "Contact",
     "made": "Benicàssim, Castelló, Spain",
-    "privacy": "Privacy and cookies"
+    "privacy": "Privacy and cookies",
+    "share": "Share",
+    "copied": "Link copied"
   },
   "guest": {
     "eyebrow": "Private access",
@@ -387,5 +389,10 @@
         "We use no analytics or advertising cookies. If you accept, your chosen language is saved in your browser (localStorage), along with your choice on this notice. Signing in to the guest area stores a temporary key that is deleted when you close the tab (sessionStorage); that service needs it. The OpenStreetMap map only loads if you press its button, and OpenStreetMap then receives your IP address under its own policy. Fonts and photos are served from this website."
       ]
     ]
-  }
+  },
+  "mbar": {
+    "price": "€700 a month",
+    "note": "October – June · 11-day minimum"
+  },
+  "og_locale": "en_GB"
 }

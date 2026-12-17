@@ -221,7 +221,7 @@
     ],
     "climate_source": "Medias de AEMET 1981–2010, estación de Castelló-Almassora.",
     "map_load": "Cargar mapa",
-    "map_open": "Abrir en OpenStreetMap",
+    "map_open": "Abrir en Google Maps",
     "address": "Apartamentos Miraplaya · Playa Heliópolis, La Curva · 12560 Benicàssim",
     "food_title": "Para comer cerca",
     "food": [
@@ -320,7 +320,9 @@
     "reg": "Nº de registro de alquiler de temporada",
     "contact": "Contacto",
     "made": "Benicàssim, Castelló",
-    "privacy": "Privacidad y cookies"
+    "privacy": "Privacidad y cookies",
+    "share": "Compartir",
+    "copied": "Enlace copiado"
   },
   "guest": {
     "eyebrow": "Acceso privado",
@@ -387,5 +389,10 @@
         "No usamos cookies de analítica ni de publicidad. Si aceptas, guardamos en tu navegador el idioma que eliges (localStorage). Tu elección sobre este aviso también se guarda ahí. Al entrar en la zona de huéspedes se guarda una clave temporal que se borra al cerrar la pestaña (sessionStorage); es imprescindible para ese servicio. El mapa de OpenStreetMap solo se carga si pulsas su botón, y entonces OpenStreetMap recibe tu dirección IP según su propia política. Las fuentes y las fotos se sirven desde esta misma web."
       ]
     ]
-  }
+  },
+  "mbar": {
+    "price": "700 € al mes",
+    "note": "Octubre – junio · mínimo 11 días"
+  },
+  "og_locale": "es_ES"
 }

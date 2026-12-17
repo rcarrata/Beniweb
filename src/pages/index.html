@@ -111,7 +111,7 @@
       <address class="addr">{{ icon("pin") }}{{ t.location.address }}</address>
       <div class="map-bar">
         <button type="button" class="btn btn-ghost map-load">{{ t.location.map_load }}</button>
-        <a href="https://www.openstreetmap.org/#map={{ site.map.zoom }}/{{ site.map.lat }}/{{ site.map.lon }}" target="_blank" rel="noopener">{{ t.location.map_open }} ↗</a>
+        <a href="{{ site.map.gmaps }}" target="_blank" rel="noopener">{{ t.location.map_open }} ↗</a>
       </div>
     </div>
   </div>
@@ -180,5 +180,4 @@
   </div>
 </section>
 
-<a class="sticky-cta" href="#solicitar">{{ t.nav.book }}</a>
 {% endblock %}
