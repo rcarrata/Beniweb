@@ -1,3 +1,3 @@
 @AGENTS.md
 
-Claude-specific: skills for common jobs are in `.claude/skills/`. Use them.
+Skills for common jobs are in `.claude/skills/`. Use them.
