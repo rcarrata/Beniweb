@@ -106,7 +106,7 @@
       </ul>
       <p class="clima-src">{{ t.location.climate_source }}</p>
     </div>
-    <div class="map" data-src="https://www.openstreetmap.org/export/embed.html?bbox={{ bbox }}&amp;layer=mapnik">
+    <div class="map" data-src="{{ site.map.embed }}">
       <figure class="map-photo rounded">{{ img(site.location_photo, "(min-width: 960px) 45vw, 100vw") }}</figure>
       <address class="addr">{{ icon("pin") }}{{ t.location.address }}</address>
       <div class="map-bar">

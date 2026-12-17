@@ -397,7 +397,7 @@
       ],
       [
         "Cookies y almacenamiento",
-        "No usamos cookies de analítica ni de publicidad. Si aceptas, guardamos en tu navegador el idioma que eliges (localStorage). Tu elección sobre este aviso también se guarda ahí. Al entrar en la zona de huéspedes se guarda una clave temporal que se borra al cerrar la pestaña (sessionStorage); es imprescindible para ese servicio. El mapa de OpenStreetMap solo se carga si pulsas su botón, y entonces OpenStreetMap recibe tu dirección IP según su propia política. Las fuentes y las fotos se sirven desde esta misma web."
+        "No usamos cookies de analítica ni de publicidad. Si aceptas, guardamos en tu navegador el idioma que eliges (localStorage). Tu elección sobre este aviso también se guarda ahí. Al entrar en la zona de huéspedes se guarda una clave temporal que se borra al cerrar la pestaña (sessionStorage); es imprescindible para ese servicio. El mapa de Google Maps solo se carga si pulsas su botón; entonces Google recibe tu dirección IP y puede usar cookies según su propia política. Las fuentes y las fotos se sirven desde esta misma web."
       ]
     ]
   },

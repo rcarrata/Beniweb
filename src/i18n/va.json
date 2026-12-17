@@ -397,7 +397,7 @@
       ],
       [
         "Galetes i emmagatzematge",
-        "No fem servir galetes d'analítica ni de publicitat. Si acceptes, guardem al teu navegador l'idioma que tries (localStorage), i també la teua elecció sobre aquest avís. En entrar a la zona d'hostes es guarda una clau temporal que s'esborra en tancar la pestanya (sessionStorage); és imprescindible per a aquest servei. El mapa d'OpenStreetMap només es carrega si prems el seu botó, i llavors OpenStreetMap rep la teua adreça IP segons la seua pròpia política. Les fonts i les fotos se serveixen des d'aquesta mateixa web."
+        "No fem servir galetes d'analítica ni de publicitat. Si acceptes, guardem al teu navegador l'idioma que tries (localStorage), i també la teua elecció sobre aquest avís. En entrar a la zona d'hostes es guarda una clau temporal que s'esborra en tancar la pestanya (sessionStorage); és imprescindible per a aquest servei. El mapa de Google Maps només es carrega si prems el seu botó; llavors Google rep la teua adreça IP i pot fer servir galetes segons la seua pròpia política. Les fonts i les fotos se serveixen des d'aquesta mateixa web."
       ]
     ]
   },

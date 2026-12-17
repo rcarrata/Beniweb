@@ -16,8 +16,8 @@
   "map": {
     "lat": 40.0169,
     "lon": 0.0396,
-    "zoom": 15,
-    "gmaps": "https://www.google.com/maps/search/?api=1&query=Playa%20Heli%C3%B3polis%2C%20Benic%C3%A0ssim"
+    "gmaps": "https://www.google.com/maps/search/?api=1&query=Playa%20Heli%C3%B3polis%2C%20Benic%C3%A0ssim",
+    "embed": "https://maps.google.com/maps?q=Playa%20Heli%C3%B3polis%2C%20Benic%C3%A0ssim&z=15&output=embed"
   },
   "hero_photo": "playa-amanecer",
   "photos": [

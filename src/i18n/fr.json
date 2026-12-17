@@ -397,7 +397,7 @@
       ],
       [
         "Cookies et stockage",
-        "Aucun cookie de statistiques ni de publicité. Si vous acceptez, la langue choisie est enregistrée dans votre navigateur (localStorage), ainsi que votre choix sur cet avis. La connexion à l'espace invités enregistre une clé temporaire supprimée à la fermeture de l'onglet (sessionStorage) ; elle est indispensable à ce service. La carte OpenStreetMap ne se charge que si vous cliquez sur son bouton ; OpenStreetMap reçoit alors votre adresse IP selon sa propre politique. Les polices et les photos sont servies par ce site."
+        "Aucun cookie de statistiques ni de publicité. Si vous acceptez, la langue choisie est enregistrée dans votre navigateur (localStorage), ainsi que votre choix sur cet avis. La connexion à l'espace invités enregistre une clé temporaire supprimée à la fermeture de l'onglet (sessionStorage) ; elle est indispensable à ce service. La carte Google Maps ne se charge que si vous cliquez sur son bouton ; Google reçoit alors votre adresse IP et peut utiliser des cookies selon sa propre politique. Les polices et les photos sont servies par ce site."
       ]
     ]
   },
