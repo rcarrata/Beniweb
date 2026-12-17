@@ -254,13 +254,15 @@
         "Octubre – juny",
         "700 €",
         "al mes",
-        "Estades de temporada, mínim 11 dies."
+        "Estades de temporada, mínim 11 dies.",
+        ""
       ],
       [
         "Juliol, agost i setembre",
         "Consultar",
         "",
-        "Per quinzenes o per mes complet."
+        "Per quinzenes o per mes complet.",
+        "Temporada alta"
       ]
     ],
     "notes": [

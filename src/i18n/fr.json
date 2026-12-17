@@ -254,13 +254,15 @@
         "Octobre – juin",
         "700 €",
         "par mois",
-        "Location saisonnière, minimum 11 jours."
+        "Location saisonnière, minimum 11 jours.",
+        ""
       ],
       [
         "Juillet, août et septembre",
         "Sur demande",
         "",
-        "À la quinzaine ou au mois."
+        "À la quinzaine ou au mois.",
+        "Haute saison"
       ]
     ],
     "notes": [

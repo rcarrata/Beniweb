@@ -125,7 +125,8 @@
 <section class="sec" id="precios" aria-labelledby="h-pre">
   <div class="sec-head"><div><p class="eyebrow">{{ t.eyebrow.prices }}</p><h2 id="h-pre">{{ t.prices.title }}</h2></div></div>
   <div class="prices">
-    {% for r in t.prices.rows %}<div class="price card">
+    {% for r in t.prices.rows %}<div class="price card{% if r[4] %} high{% endif %}">
+      {% if r[4] %}<p class="tag">{{ icon("sun") }}{{ r[4] }}</p>{% endif %}
       <h3>{{ r[0] }}</h3>
       <p class="amount">{{ r[1] }}{% if r[2] %}<small> {{ r[2] }}</small>{% endif %}</p>
       <p>{{ r[3] }}</p>

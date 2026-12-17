@@ -335,3 +335,8 @@ a.g-value{color:var(--blue)}
   .mbar span{color:var(--muted);font-size:12.5px}
   .mbar .btn{white-space:nowrap;min-height:44px}
 }
+
+/* high-season price card: tagged and tinted, no figure on purpose */
+.price.high{background:linear-gradient(160deg,#fff 40%,var(--sea-l));border:1px solid #cfe7eb}
+.price .tag{display:inline-flex;align-items:center;gap:6px;margin:0 0 12px;padding:5px 12px 5px 9px;border-radius:999px;background:var(--blue);color:#fff;font-size:12.5px;font-weight:700;letter-spacing:.02em}
+.price .tag .i{width:15px;height:15px}
