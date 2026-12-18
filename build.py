@@ -73,8 +73,8 @@ def discover_pages(src: Path = SRC) -> list[dict]:
     return pages
 
 
-def process_photos(site: dict, src: Path, out: Path) -> dict:
-    """Resize every photo listed in site.json to WebP. Returns {name: (w, h, [widths])}."""
+def process_photos(site: dict, src: Path, out: Path) -> tuple[dict, tuple[int, int]]:
+    """Resize every photo listed in site.json to WebP. Returns ({name: (w, h, [widths])}, share-JPEG size)."""
     (out / "img").mkdir(parents=True, exist_ok=True)
     dims = {}
     for name, _layout in site["photos"]:
@@ -93,26 +93,37 @@ def process_photos(site: dict, src: Path, out: Path) -> dict:
     hero = ImageOps.exif_transpose(Image.open(src / "photos" / f"{site['hero_photo']}.jpg")).convert("RGB")
     hero.thumbnail((1600, 1600))
     hero.save(out / "img" / f"{site['hero_photo']}-1600.jpg", "JPEG", quality=82, optimize=True, progressive=True)
-    return dims
+    return dims, hero.size
 
 
 def jsonld(site: dict, t: dict, dims: dict) -> Markup:
-    """schema.org description of the flat, so search engines understand the page."""
-    pr = site["property"]
-    data = {
-        "@context": "https://schema.org", "@type": "Apartment",
+    """schema.org description of the site and the flat (Google's VacationRental shape), so search
+    engines understand the page. Coordinates are rounded to ~1 km: no exact pin in public (AGENTS rule 3)."""
+    pr, base = site["property"], site["base_url"]
+    home = f"{base}/{t['path']}/"
+    images = [f"{base}/img/{site['hero_photo']}-1600.jpg"] + [
+        f"{base}/img/{name}-{dims[name][2][-1]}.webp" for name, _ in site["photos"] if name != site["hero_photo"]]
+    rental = {
+        "@type": "VacationRental", "@id": f"{home}#rental",
         "name": t["pages"]["index"]["title"], "description": t["pages"]["index"]["description"],
-        "url": f"{site['base_url']}/{t['path']}/",
-        "image": f"{site['base_url']}/img/{site['hero_photo']}-1600.jpg",
+        "url": home, "image": images, "identifier": site["registration"],
+        "brand": {"@type": "Brand", "name": site["brand"]},
         "address": {"@type": "PostalAddress", "postalCode": pr["postal_code"],
                     "addressLocality": pr["locality"], "addressRegion": pr["region"], "addressCountry": pr["country"]},
         "geo": {"@type": "GeoCoordinates", "latitude": round(site["map"]["lat"], 2), "longitude": round(site["map"]["lon"], 2)},
-        "numberOfBedrooms": pr["bedrooms"], "numberOfBathroomsTotal": pr["bathrooms"],
-        "floorSize": {"@type": "QuantitativeValue", "value": pr["floor_m2"], "unitCode": "MTK"},
-        "occupancy": {"@type": "QuantitativeValue", "maxValue": pr["max_guests"]},
-        "petsAllowed": pr["pets_allowed"],
-        "amenityFeature": [{"@type": "LocationFeatureSpecification", "name": a, "value": True} for a in pr["amenities"]],
+        "containsPlace": {
+            "@type": "Accommodation", "additionalType": "EntirePlace",
+            "numberOfBedrooms": pr["bedrooms"], "numberOfBathroomsTotal": pr["bathrooms"],
+            "floorSize": {"@type": "QuantitativeValue", "value": pr["floor_m2"], "unitCode": "MTK"},
+            "occupancy": {"@type": "QuantitativeValue", "value": pr["max_guests"]},
+            "petsAllowed": pr["pets_allowed"], "smokingAllowed": pr["smoking_allowed"],
+            "amenityFeature": [{"@type": "LocationFeatureSpecification", "name": a, "value": True}
+                               for a in pr["amenities"]],
+        },
     }
+    website = {"@type": "WebSite", "@id": f"{base}/#website", "name": site["brand"], "url": f"{base}/",
+               "inLanguage": t["lang"], "about": {"@id": f"{home}#rental"}}
+    data = {"@context": "https://schema.org", "@graph": [website, rental]}
     return Markup(json.dumps(data, ensure_ascii=False).replace("</", "<\\/"))
 
 
@@ -129,7 +140,7 @@ def build(src: Path = SRC, out: Path = OUT) -> dict:
     if out.exists():
         shutil.rmtree(out)
     out.mkdir(parents=True)
-    dims = process_photos(site, src, out)
+    dims, og_size = process_photos(site, src, out)
     css = Markup(minify_css((src / "styles.css").read_text()))
     brand = brand_color(css)
 
@@ -165,7 +176,7 @@ def build(src: Path = SRC, out: Path = OUT) -> dict:
             html = tpl.render(
                 t=t, p=t["pages"][page["id"]], page=page, site=site, langs=langs,
                 root=root, home="./" if page["id"] == "index" else "../",
-                css=page_css, brand=brand, img=img, srcset=srcset,
+                css=page_css, brand=brand, og_size=og_size, img=img, srcset=srcset,
                 jsonld=lambda tt: jsonld(site, tt, dims),
                 icon=lambda n: Markup(f'<svg class="i" aria-hidden="true"><use href="#i-{n}"/></svg>'),
                 js_config=Markup(json.dumps(js, ensure_ascii=False).replace("</", "<\\/")))
@@ -216,11 +227,25 @@ location.replace("{prefix}"+s+"/"+location.hash)}})();</script>
 
     (out / "index.html").write_text(chooser(""))
     (out / "404.html").write_text(chooser(base_path))
-    (out / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {site['base_url']}/sitemap.xml\n")
-    urls = "".join(f"<url><loc>{site['base_url']}/{t['path']}/{p['url_path']}</loc></url>"
-                   for p in pages if p["id"] not in site.get("private_pages", []) for t in langs)
-    (out / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>'
-                                     '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + urls + "</urlset>")
+    (out / "robots.txt").write_text(f"User-agent: *\nDisallow: {base_path}guest/\nAllow: /\n"
+                                    f"Sitemap: {site['base_url']}/sitemap.xml\n")
+    (out / "sitemap.xml").write_text(sitemap(site, langs, pages))
+
+
+def sitemap(site: dict, langs: list[dict], pages: list[dict]) -> str:
+    """Every public page in every language, each listing its translations (hreflang) as Google asks."""
+    base, default = site["base_url"], site["default_language"]
+    rows = []
+    for p in pages:
+        if p["id"] in site.get("private_pages", []):
+            continue
+        alts = "".join(f'<xhtml:link rel="alternate" hreflang="{t["lang"]}" href="{base}/{t["path"]}/{p["url_path"]}"/>'
+                       for t in langs)
+        alts += f'<xhtml:link rel="alternate" hreflang="x-default" href="{base}/{default}/{p["url_path"]}"/>'
+        rows += [f"<url><loc>{base}/{t['path']}/{p['url_path']}</loc>{alts}</url>" for t in langs]
+    return ('<?xml version="1.0" encoding="UTF-8"?>\n'
+            '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">'
+            + "".join(rows) + "</urlset>\n")
 
 
 if __name__ == "__main__":

@@ -70,6 +70,9 @@ Tests check that the public pages hold no street number, floor, parking space or
   (`test_live.py`, CI job `e2e`, `LIVE=1`): real script, test mode, two `Beniweb · PRUEBA` emails to the owners per run.
 - Free Gmail sends to ~100 recipients/day from Apps Script; each request uses 3. Daily and hourly caps in `Code.gs`.
 - Photos: no EXIF (GPS), gallery areas must add up to a multiple of 6, old bathroom photos are deliberately not used.
+- **Host name lives only in `site.json › base_url`** (canonical, hreflang, sitemap, JSON-LD, share links, 404
+  path). Never write `github.io` or the domain anywhere else; ADR 0012 has the switch to `miraplaya.com`.
+- Structured data keeps coordinates rounded to two decimals and no street: same privacy rule as the pages.
 - The hero photo is the owner's sunrise shot; the Drive photo zoomed to the beach was too low-res.
 
 ## Consequences
