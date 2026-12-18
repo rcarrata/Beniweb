@@ -119,6 +119,9 @@ if one touches your area, build on its branch or wait for it.
 - **Privacy / cookies** → page `privacidad`, strings `legal` and `cookie`. The site only uses technical storage
   (consent choice, language after "accept", guest key in sessionStorage). Adding any tracker, embed or
   third-party request needs an update of that page and an ADR.
+- **SEO / custom domain** → ADR 0012. `site.json › base_url` is the only place with the host; titles ≤ 70 and
+  descriptions ≤ 160 characters (`tests/test_seo.py`). Moving to `miraplaya.com` = DNS + Pages settings by the
+  owner, then a one-line PR changing `base_url`.
 - **Change the look** → `src/styles.css`. Tokens are CSS variables at the top (`--blue`, `--ink`, `--tint`, `--sea`). Look: white + light aqua bands, deep Mediterranean blue, rounded photos, line icons (SVG sprite in base.html, `icon("name")`).
 
 ## Open questions (update when answered)

@@ -14,15 +14,20 @@
 {% for l in langs %}
 <link rel="alternate" hreflang="{{ l.lang }}" href="{{ site.base_url }}/{{ l.path }}/{{ page.url_path }}">
 {% endfor %}
-<link rel="alternate" hreflang="x-default" href="{{ site.base_url }}/">
+<link rel="alternate" hreflang="x-default" href="{{ site.base_url }}/{{ site.default_language }}/{{ page.url_path }}">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="{{ site.brand }}">
 <meta property="og:title" content="{{ p.title }}">
 <meta property="og:description" content="{{ p.description }}">
 <meta property="og:image" content="{{ site.base_url }}/img/{{ site.hero_photo }}-1600.jpg">
 <meta property="og:locale" content="{{ t.og_locale }}">
+{% for l in langs if l.lang != t.lang %}
+<meta property="og:locale:alternate" content="{{ l.og_locale }}">
+{% endfor %}
 <meta property="og:url" content="{{ site.base_url }}/{{ t.path }}/{{ page.url_path }}">
-<meta property="og:image:width" content="1600">
+<meta property="og:image:width" content="{{ og_size[0] }}">
+<meta property="og:image:height" content="{{ og_size[1] }}">
+<meta property="og:image:alt" content="{{ t.gallery.captions[site.hero_photo] }}">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="{{ root }}fonts/jakarta.woff2" as="font" type="font/woff2" crossorigin>
 {% block preload %}{% endblock %}

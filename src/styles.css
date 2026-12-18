@@ -33,15 +33,15 @@ figure{margin:0}
 .brand-name{font-weight:800;font-size:21px;letter-spacing:-.03em;margin:0}
 .brand-sub{font-size:13px;opacity:.75}
 .nav{display:flex;gap:26px;font-size:15px;font-weight:500}
-.nav a{text-decoration:none;opacity:.85}
+.nav a{text-decoration:none;opacity:.85;white-space:nowrap}
 .nav a:hover{opacity:1}
 .langs{display:flex;gap:2px;font-size:13px;font-weight:600}
 .bar .langs a{display:inline-block;padding:6px 8px;border-radius:8px;text-decoration:none;opacity:.7}
 .bar .langs a[aria-current]{opacity:1;background:rgba(127,127,127,.16)}
 .bar .langs a:hover{opacity:1}
-.bar-cta{font-size:14px;font-weight:600;text-decoration:none;padding:10px 18px;background:var(--blue);color:#fff;border-radius:999px}
+.bar-cta{font-size:14px;font-weight:600;text-decoration:none;padding:10px 18px;background:var(--blue);color:#fff;border-radius:999px;white-space:nowrap}
 .bar-cta:hover{background:var(--blue-d)}
-@media (max-width:1000px){.nav{display:none}}
+@media (max-width:1180px){.nav{display:none}}
 @media (max-width:600px){.bar{gap:10px}.brand-sub,.bar-cta{display:none}.bar .langs a{padding:6px 6px}}
 
 /* buttons */
@@ -309,6 +309,8 @@ a.g-value{color:var(--blue)}
 .cookie p{margin:0;flex:1 1 260px}
 .cookie a{color:var(--blue);font-weight:600}
 .cookie-btns{display:flex;gap:8px;margin-left:auto}
+/* wide screens: a small card in the corner, clear of the hero date search */
+@media (min-width:1380px){.cookie{left:auto;right:24px;bottom:24px;max-width:360px;margin:0}.cookie-btns{margin-left:0}}
 
 
 /* climate */
