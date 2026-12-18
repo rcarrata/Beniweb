@@ -304,6 +304,19 @@ def test_public_pages_keep_private_details_out(out):
             assert bad.lower() not in html.lower(), f"{page.relative_to(out)} shows private detail {bad!r}"
 
 
+def test_only_external_script_is_the_cookieless_analytics_beacon(out):
+    """ADR 0013: Cloudflare Web Analytics is the one third-party script, and the privacy page names it."""
+    token = SITE["analytics_token"]
+    assert re.fullmatch(r"[0-9a-f]{32}", token)
+    for page in (p for t in LANGS for p in (out / t["path"]).rglob("*.html")):
+        html = page.read_text()
+        srcs = re.findall(r'<script[^>]*\bsrc="(https?://[^"]+)"', html)
+        assert srcs == ["https://static.cloudflareinsights.com/beacon.min.js"], f"{page.relative_to(out)}: {srcs}"
+        assert f'data-cf-beacon=\'{{"token": "{token}"}}\'' in html
+    for t in LANGS:
+        assert "Cloudflare Web Analytics" in (out / t["path"] / "privacidad" / "index.html").read_text()
+
+
 def test_privacy_page_and_cookie_notice_everywhere(out):
     for t in LANGS:
         assert (out / t["path"] / "privacidad" / "index.html").exists()

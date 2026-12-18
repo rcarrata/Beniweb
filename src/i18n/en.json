@@ -369,7 +369,7 @@
   "legal": {
     "eyebrow": "Legal information",
     "title": "Privacy and cookies",
-    "updated": "Last updated: 16 December 2026",
+    "updated": "Last updated: 18 December 2026",
     "sections": [
       [
         "Who we are",
@@ -397,7 +397,7 @@
       ],
       [
         "Cookies and storage",
-        "We use no analytics or advertising cookies. If you accept, your chosen language is saved in your browser (localStorage), along with your choice on this notice. Signing in to the guest area stores a temporary key that is deleted when you close the tab (sessionStorage); that service needs it. The Google Maps map only loads if you press its button; Google then receives your IP address and may use cookies under its own policy. Fonts and photos are served from this website."
+        "We use no analytics or advertising cookies. If you accept, your chosen language is saved in your browser (localStorage), along with your choice on this notice. Signing in to the guest area stores a temporary key that is deleted when you close the tab (sessionStorage); that service needs it. The Google Maps map only loads if you press its button; Google then receives your IP address and may use cookies under its own policy. Fonts and photos are served from this website. To count visits we use Cloudflare Web Analytics (Cloudflare, Inc.), which uses no cookies and does not store your IP address: it only collects aggregate data such as page views, country, device type and loading speed."
       ]
     ]
   },

@@ -23,6 +23,9 @@ const BUSY = [day(25), day(32)];  // nights 25..31 taken (check-out style end)
       }
       return route.fulfill({ contentType: "application/json", body: JSON.stringify({ busy: [BUSY] }) });
     });
+    // The analytics beacon (ADR 0013) is a script: answer it with empty JS, not the JSON stub.
+    await ctx.route("https://static.cloudflareinsights.com/**", route =>
+      route.fulfill({ contentType: "application/javascript", body: "" }));
     const p = await ctx.newPage();
     p.on("pageerror", e => errors.push(e.message));
     p.on("response", r => { if (r.url().startsWith(base) && r.status() >= 400) missing.push(`${r.status()} ${r.url()}`); });

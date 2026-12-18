@@ -90,6 +90,7 @@ if one touches your area, build on its branch or wait for it.
    its plaintext or any password. The public pages show the area (Heliópolis, La Curva), never the
    street number, floor, parking space or an exact map pin: those live in the guest area.
 4. **No new runtime dependencies** (no frameworks, no CDNs, no trackers). Fonts and images are self-hosted.
+   The one exception is the cookieless Cloudflare Web Analytics beacon (ADR 0013).
 5. **Keep it fast:** HTML < 70 KB per page, first view < 700 KB (tested). Images get `width`/`height`,
    `loading="lazy"` except the hero.
 6. **Accessible:** one `<h1>` per page, every image has alt text (the caption), visible focus, labels on inputs.
@@ -117,7 +118,8 @@ if one touches your area, build on its branch or wait for it.
 - **Minimum stay** → `site.json › min_days` (form + calendar) and `MIN_DAYS` in `apps-script/Code.gs`; the
   text "mínimo 11 días" in `prices.rows` mentions it too. Keep all three in sync. Don't explain *why* on the site.
 - **Privacy / cookies** → page `privacidad`, strings `legal` and `cookie`. The site only uses technical storage
-  (consent choice, language after "accept", guest key in sessionStorage). Adding any tracker, embed or
+  (consent choice, language after "accept", guest key in sessionStorage) plus cookieless visit counts
+  (Cloudflare Web Analytics, ADR 0013; stats in Roberto's Cloudflare dashboard). Adding any tracker, embed or
   third-party request needs an update of that page and an ADR.
 - **SEO / custom domain** → ADR 0012. `site.json › base_url` is the only place with the host; titles ≤ 70 and
   descriptions ≤ 160 characters (`tests/test_seo.py`). Moving to `miraplaya.com` = DNS + Pages settings by the
