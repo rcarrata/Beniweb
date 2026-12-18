@@ -369,7 +369,7 @@
   "legal": {
     "eyebrow": "Rechtliche Hinweise",
     "title": "Datenschutz und Cookies",
-    "updated": "Zuletzt aktualisiert: 16. Dezember 2026",
+    "updated": "Zuletzt aktualisiert: 18. Dezember 2026",
     "sections": [
       [
         "Wer wir sind",
@@ -397,7 +397,7 @@
       ],
       [
         "Cookies und Speicher",
-        "Wir verwenden keine Analyse- oder Werbe-Cookies. Wenn Sie zustimmen, wird Ihre gewählte Sprache in Ihrem Browser gespeichert (localStorage), ebenso Ihre Wahl zu diesem Hinweis. Die Anmeldung im Gästebereich speichert einen temporären Schlüssel, der beim Schließen des Tabs gelöscht wird (sessionStorage); dieser Dienst benötigt ihn. Die Google-Maps-Karte lädt nur, wenn Sie auf ihre Schaltfläche drücken; dann erhält Google Ihre IP-Adresse und kann gemäß seiner eigenen Richtlinie Cookies verwenden. Schriften und Fotos kommen von dieser Website."
+        "Wir verwenden keine Analyse- oder Werbe-Cookies. Wenn Sie zustimmen, wird Ihre gewählte Sprache in Ihrem Browser gespeichert (localStorage), ebenso Ihre Wahl zu diesem Hinweis. Die Anmeldung im Gästebereich speichert einen temporären Schlüssel, der beim Schließen des Tabs gelöscht wird (sessionStorage); dieser Dienst benötigt ihn. Die Google-Maps-Karte lädt nur, wenn Sie auf ihre Schaltfläche drücken; dann erhält Google Ihre IP-Adresse und kann gemäß seiner eigenen Richtlinie Cookies verwenden. Schriften und Fotos kommen von dieser Website. Zum Zählen der Besuche nutzen wir Cloudflare Web Analytics (Cloudflare, Inc.), das keine Cookies verwendet und Ihre IP-Adresse nicht speichert: Es erfasst nur zusammengefasste Daten wie Seitenaufrufe, Land, Gerätetyp und Ladezeit."
       ]
     ]
   },

@@ -134,5 +134,6 @@
   },
   "private_pages": [
     "huespedes"
-  ]
+  ],
+  "analytics_token": "24c6f7e63ea94259aab3d3279dab9d8e"
 }

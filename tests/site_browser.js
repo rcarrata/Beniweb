@@ -11,6 +11,9 @@ const [base, ...langs] = process.argv.slice(2);
     const ctx = await b.newContext({ ...devices["iPhone 13"] });
     await ctx.route(url => !url.href.startsWith(base), route =>
       route.fulfill({ contentType: "application/json", body: '{"busy":[]}' }));
+    // The analytics beacon (ADR 0013) is a script: answer it with empty JS, not the JSON stub.
+    await ctx.route("https://static.cloudflareinsights.com/**", route =>
+      route.fulfill({ contentType: "application/javascript", body: "" }));
     const p = await ctx.newPage();
     p.on("pageerror", e => errors.push(e.message));
 

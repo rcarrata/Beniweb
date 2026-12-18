@@ -369,7 +369,7 @@
   "legal": {
     "eyebrow": "Información legal",
     "title": "Privacidad y cookies",
-    "updated": "Última actualización: 16 de diciembre de 2026",
+    "updated": "Última actualización: 18 de diciembre de 2026",
     "sections": [
       [
         "Quiénes somos",
@@ -397,7 +397,7 @@
       ],
       [
         "Cookies y almacenamiento",
-        "No usamos cookies de analítica ni de publicidad. Si aceptas, guardamos en tu navegador el idioma que eliges (localStorage). Tu elección sobre este aviso también se guarda ahí. Al entrar en la zona de huéspedes se guarda una clave temporal que se borra al cerrar la pestaña (sessionStorage); es imprescindible para ese servicio. El mapa de Google Maps solo se carga si pulsas su botón; entonces Google recibe tu dirección IP y puede usar cookies según su propia política. Las fuentes y las fotos se sirven desde esta misma web."
+        "No usamos cookies de analítica ni de publicidad. Si aceptas, guardamos en tu navegador el idioma que eliges (localStorage). Tu elección sobre este aviso también se guarda ahí. Al entrar en la zona de huéspedes se guarda una clave temporal que se borra al cerrar la pestaña (sessionStorage); es imprescindible para ese servicio. El mapa de Google Maps solo se carga si pulsas su botón; entonces Google recibe tu dirección IP y puede usar cookies según su propia política. Las fuentes y las fotos se sirven desde esta misma web. Para contar visitas usamos Cloudflare Web Analytics (Cloudflare, Inc.), que no usa cookies ni guarda tu dirección IP: solo recoge datos agregados como las páginas vistas, el país, el tipo de dispositivo y la velocidad de carga."
       ]
     ]
   },

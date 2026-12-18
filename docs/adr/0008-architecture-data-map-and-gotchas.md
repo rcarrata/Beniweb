@@ -18,6 +18,7 @@ Visitor's browser ─┬─ GitHub Pages: miraplaya.com (custom domain; github.i
                    │     /es /en /fr /de /va  ← build.py renders src/pages × src/i18n
                    │     app.js: gallery, range picker, availability calendar, request form
                    │     guest.js: guest area, decrypts guest/vault.json in the browser (ADR 0007)
+                   ├─ Cloudflare Web Analytics beacon: cookieless visit counts (ADR 0013)
                    │
                    └─ Apps Script web app (…/macros/s/…/exec, URL in src/site.json › form_endpoint)
                          GET  ?action=busy → busy nights from the "Miraplaya alquiler" calendar

@@ -115,6 +115,9 @@
 
 <script>window.SITE={{ js_config }};</script>
 <script src="{{ root }}app.js" defer></script>
+{% if site.analytics_token %}
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "{{ site.analytics_token }}"}'></script>
+{% endif %}
 {% block scripts %}{% endblock %}
 </body>
 </html>
