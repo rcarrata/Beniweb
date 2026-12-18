@@ -9,7 +9,7 @@ secret lives and the gotchas we already hit.
 
 Public website for a rental flat in **Apartamentos Miraplaya, Av. Ferrandis Salvador,
 Benicàssim** (Heliópolis beach, La Curva). Owners: Roberto and Raquel.
-Live at <https://rcarrata.github.io/Beniweb/> (repo `rcarrata/Beniweb`). Visitors read about the flat, check
+Live at <https://miraplaya.com/> (repo `rcarrata/Beniweb`). Visitors read about the flat, check
 availability and send a **date request** (not an instant booking) that is emailed to both owners.
 
 Design goals, in order: **fast** (static, no framework, < 700 KB first view),

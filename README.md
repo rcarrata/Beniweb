@@ -1,7 +1,7 @@
 # Miraplaya · Benicàssim
 
 Website for our flat in Apartamentos Miraplaya, on Heliópolis beach (Benicàssim).
-Live: **https://rcarrata.github.io/Beniweb/**
+Live: **https://miraplaya.com/** (also rcarrata.github.io/Beniweb, which redirects)
 
 - Static, fast, five languages (es · en · fr · de · va).
 - Request form emails both owners and replies to the guest automatically (Google Apps Script).

@@ -14,7 +14,7 @@ decisions. This one is the map that ties them together. Read it first, then the 
 ### Parts
 
 ```
-Visitor's browser ─┬─ GitHub Pages: rcarrata.github.io/Beniweb  (static, built by Actions from main)
+Visitor's browser ─┬─ GitHub Pages: miraplaya.com (custom domain; github.io/Beniweb redirects)
                    │     /es /en /fr /de /va  ← build.py renders src/pages × src/i18n
                    │     app.js: gallery, range picker, availability calendar, request form
                    │     guest.js: guest area, decrypts guest/vault.json in the browser (ADR 0007)
